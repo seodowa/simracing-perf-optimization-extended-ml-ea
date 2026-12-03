@@ -1,12 +1,12 @@
 """
-Step 2: Performance stratification (Section III.D).
+Step 2 - Performance stratification (Section III.D).
 
 K-Means clustering of the lap times of all valid laps of the main dataset.
 The fastest cluster is the Fast reference whatever the value of k.
 
 Only lap time is clustered, so labelling the test laps passes no KPI
 information into training. Every Fast value that the GA uses is computed by
-fast_reference() from the Fast-cluster training laps only.
+fast_reference() from the Fast-cluster TRAINING laps only.
 """
 
 from dataclasses import dataclass
@@ -135,7 +135,7 @@ def cluster_laps(rows, k):
 
 @dataclass
 class FastReference:
-    """Values taken from the Fast-cluster training laps (Section III.D)."""
+    """Values taken from the Fast-cluster TRAINING laps (Section III.D)."""
     kpis: list
     n_laps: int
     v_entry_mean: np.ndarray        # (19,)   mean entry speed per microsector
@@ -158,10 +158,10 @@ def fast_reference(rows, kpis, scaler):
     """
     Compute the Fast reference from the Fast-cluster training laps:
 
-      mean entry speed of every microsector (Equations 3.5 and 3.8);
-      median and quartiles of every selected KPI in every microsector
+      - mean entry speed of every microsector (Equations 3.5 and 3.8);
+      - median and quartiles of every selected KPI in every microsector
         (coaching targets and heat map);
-      m[n, k]: the median change of scaled KPI k from microsector n to n+1
+      - m[n, k]: the median change of scaled KPI k from microsector n to n+1
         (penalty term, Equation 3.7).
     """
     fast = rows[(rows["subset"] == "train") & rows["is_fast"]]

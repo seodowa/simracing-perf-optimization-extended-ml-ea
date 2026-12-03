@@ -19,6 +19,7 @@ All results are written to the --out folder (CSV, JSON and PNG).
 import argparse
 import json
 import os
+import pickle
 import platform
 import sys
 import time
@@ -108,7 +109,7 @@ def main():
                "processor": platform.processor(), "cpu_count": os.cpu_count(),
                "quick_mode": args.quick}
 
-    # Step 1
+    # ------------------------------------------------------------------ Step 1
     log("Step 1  Data preprocessing (III.C)")
     rows = s1.load_segment_table(args.data)
     rows, filter_report = s1.filter_laps(rows)
@@ -128,7 +129,7 @@ def main():
 
     consistency = s1.kpi_consistency(rows, cfg.CANDIDATE_KPIS)
 
-    # Step 2
+    # ------------------------------------------------------------------ Step 2
     log("Step 2  Performance stratification (III.D)")
     lap_times = rows.drop_duplicates("lap_id")["lap_time"]
     if isinstance(cfg.K_SELECTION, int):
@@ -148,7 +149,7 @@ def main():
     summary["clusters"] = {"k": k, "rule": str(cfg.K_SELECTION),
                            "tiers": tiers.to_dict(orient="records")}
 
-    # Step 3
+    # ------------------------------------------------------------------ Step 3
     log("Step 3  Feature selection (III.E), training laps only")
     selection = s3.run(train)
     kpis = selection["selected_kpis"]
@@ -164,7 +165,7 @@ def main():
     save(consistency, args.out, "step1_kpi_consistency_cv.csv")
     summary["selected_kpis"] = kpis
 
-    # Step 4
+    # ------------------------------------------------------------------ Step 4
     log("Step 4  Surrogate model (III.F)")
     if args.params:
         with open(args.params, encoding="utf-8") as fh:
@@ -220,7 +221,7 @@ def main():
     else:
         log("    external test set not given (--external); skipped")
 
-    # Step 5
+    # ------------------------------------------------------------------ Step 5
     log("Step 5  Encoding, Fast reference and fitness functions (III.G)")
     scaler = s1.GeneScaler.fit(train, kpis)
     fast_ref = s2.fast_reference(rows, kpis, scaler)
@@ -252,6 +253,17 @@ def main():
                                   "percentile": closure.percentile,
                                   "recorded_gap_median_kmh": float(np.median(closure.recorded_gap)),
                                   "recorded_abs_gap_median_kmh": float(np.median(np.abs(closure.recorded_gap)))}
+    # Everything the prototype (coach.py, Section III.G.8) needs, so that it
+    # uses the trained model and tolerances without refitting them.
+    with open(os.path.join(args.out, "prototype_bundle.pkl"), "wb") as fh:
+        pickle.dump({"surrogate": surrogate, "scaler": scaler, "fast_ref": fast_ref,
+                     "guard": guard, "closure": closure, "kpis": kpis,
+                     "epsilon_s": epsilon,
+                     "test_mae_dt_per_ms": test_per_ms["mae_dt"].to_numpy(),
+                     "train_ranges": train[["ms"] + kpis + ["v_entry"]].copy(),
+                     "generations": args.generations}, fh)
+    log("    saved prototype_bundle.pkl for coach.py (III.G.8)")
+
     initial_pool = (scaler.encode(s1.to_lap_array(train, kpis))
                     if cfg.GA_INITIALIZATION == "recorded_laps" else None)
     log(f"    time target: {surrogate.time_target}; support guard: "
@@ -267,7 +279,7 @@ def main():
                      "support_percentile": cfg.SUPPORT_PERCENTILE,
                      "initialization": cfg.GA_INITIALIZATION}
 
-    # Step 6
+    # ------------------------------------------------------------------ Step 6
     log(f"Step 6  {args.seeds} seeds x 2 fitness functions (III.H)")
     results = s6.run_all(surrogate, scaler, fast_ref, n_seeds=args.seeds,
                          generations=args.generations, n_jobs=args.jobs, log=log,

@@ -1,12 +1,12 @@
 """
-Step 6: Experimental comparison and statistical analysis (Section III.H)
+Step 6 - Experimental comparison and statistical analysis (Section III.H)
 and the coaching targets (Section III.G.7).
 
     H.1  30 paired seeds x 2 fitness functions = 60 GA runs
     H.2  re-scoring of every best lap by the chained surrogate model,
          overstatement gap of the independent runs
     H.3  lap-time comparison: Wilcoxon signed-rank, rank-biserial effect size,
-         a difference counts only if significant and |median| exceeds epsilon
+         a difference counts only if significant AND |median| exceeds epsilon
     H.4  target comparison: one Wilcoxon test per gene, Holm adjustment,
          heat map of median differences / Fast-lap IQR
     H.5  uncertainty band: ten fold models as judges, H.3 rule in each
@@ -32,7 +32,9 @@ from step5_ga_fitness import CoupledFitness, IndependentFitness, run_and_rescore
 VARIANTS = ("coupled", "independent")
 
 
+# ---------------------------------------------------------------------------
 # H.1  Runs (in parallel worker processes)
+# ---------------------------------------------------------------------------
 _WORKER = {}
 
 
@@ -53,14 +55,15 @@ def _run_one(task):
 
 def run_all(surrogate, scaler, fast_ref, n_seeds=cfg.N_SEEDS,
             generations=cfg.GA_GENERATIONS, n_jobs=cfg.N_JOBS, log=print,
-            guard=None, initial_pool=None, closure=None):
+            guard=None, initial_pool=None, closure=None, variants=VARIANTS):
     """
-    Run both variants with the same seeds. Returns a list of run results.
-    guard: a SupportGuard or None; initial_pool: scaled genes of recorded
-    training laps to start from, or None for a uniform random start.
+    Run the given variants (default: both) with the same seeds. Returns a list
+    of run results. guard: a SupportGuard or None; initial_pool: scaled genes
+    of recorded laps to start from (training laps in Section H, the driver's
+    own laps in the prototype, G.8), or None for a uniform random start.
     """
     seeds = list(range(cfg.FIRST_SEED, cfg.FIRST_SEED + n_seeds))
-    tasks = [(variant, seed) for seed in seeds for variant in VARIANTS]
+    tasks = [(variant, seed) for seed in seeds for variant in variants]
     workers = os.cpu_count() if n_jobs in (-1, None) else max(1, n_jobs)
 
     results = []
@@ -102,7 +105,9 @@ def convergence_table(results):
     return pd.DataFrame(records)
 
 
+# ---------------------------------------------------------------------------
 # Effect size
+# ---------------------------------------------------------------------------
 def rank_biserial(differences):
     """
     Matched-pairs rank-biserial correlation (Kerby, 2014): the share of the
@@ -125,7 +130,9 @@ def _wilcoxon_p(differences):
     return float(wilcoxon(d, zero_method="wilcox", alternative="two-sided").pvalue)
 
 
+# ---------------------------------------------------------------------------
 # H.3  Lap-time comparison
+# ---------------------------------------------------------------------------
 def lap_time_comparison(runs, epsilon):
     """
     Paired difference per seed: re-scored lap time of the independent run
@@ -146,7 +153,7 @@ def lap_time_comparison(runs, epsilon):
         "rank_biserial": rank_biserial(diff),
         "epsilon_rollout_lap_time_mae_s": float(epsilon),
         "significant": bool(p < cfg.ALPHA) if not np.isnan(p) else False,
-        # Section III.H.3 (decided by fas, 2026-12-03): the absolute value of the
+        # Section III.H.3 (decided by fas, 2026-12-03): the ABSOLUTE value of the
         # median must exceed epsilon, matching the two-sided Wilcoxon test.
         "median_exceeds_epsilon": bool(abs(median) > epsilon),
         "median_overstatement_gap_s": float(gaps.median()),
@@ -157,7 +164,9 @@ def lap_time_comparison(runs, epsilon):
     return summary, paired
 
 
+# ---------------------------------------------------------------------------
 # H.4  Target comparison
+# ---------------------------------------------------------------------------
 def _targets_by_variant(results):
     """Decoded best laps, shape (seeds, 19, K) per variant, in seed order."""
     out = {}
@@ -212,14 +221,16 @@ def target_comparison(results, scaler, fast_ref):
     return table, per_microsector, heat
 
 
+# ---------------------------------------------------------------------------
 # G.7  Coaching targets
-def _instruction(ms, kpi, difference, unit):
+# ---------------------------------------------------------------------------
+def _instruction(ms, kpi, difference, unit, reference="the fast-lap median"):
     if difference == 0:
-        return f"Microsector {ms} ({cfg.MICROSECTOR_ORDER[ms - 1]}): keep {kpi} at the fast-lap median."
+        return f"Microsector {ms} ({cfg.MICROSECTOR_ORDER[ms - 1]}): keep {kpi} at {reference}."
     direction = "above" if difference > 0 else "below"
     amount = f"{abs(difference):.3g}{(' ' + unit) if unit else ''}"
     return (f"Microsector {ms} ({cfg.MICROSECTOR_ORDER[ms - 1]}): "
-            f"{kpi} {amount} {direction} the fast-lap median.")
+            f"{kpi} {amount} {direction} {reference}.")
 
 
 def coaching_targets(results, scaler, fast_ref):
@@ -304,7 +315,9 @@ def best_genes_table(results, scaler):
     return pd.DataFrame(records)
 
 
+# ---------------------------------------------------------------------------
 # H.6  Plausibility of the best laps, and gain over the initial population
+# ---------------------------------------------------------------------------
 def plausibility_checks(results, train_rows):
     """
     Compares the chained prediction of every best lap with two limits recorded
@@ -334,7 +347,9 @@ def plausibility_checks(results, train_rows):
     return per_run, summary
 
 
+# ---------------------------------------------------------------------------
 # H.7  Both fitness functions scored on recorded laps
+# ---------------------------------------------------------------------------
 def scoring_on_recorded_laps(surrogate, scaler, fast_ref, rows, label):
     """
     Scores the recorded KPI values of every lap in `rows` with both fitness
@@ -367,7 +382,9 @@ def scoring_on_recorded_laps(surrogate, scaler, fast_ref, rows, label):
     return pd.DataFrame(records)
 
 
+# ---------------------------------------------------------------------------
 # H.5  Uncertainty band from the cross-validation fold models
+# ---------------------------------------------------------------------------
 def fold_models(train_rows, kpis, params):
     """Surrogate models fitted on the training part of each driver-grouped fold."""
     from sklearn.model_selection import GroupKFold
@@ -383,7 +400,7 @@ def fold_uncertainty(results, models, fast_ref, epsilon):
     """
     Re-scores (chained) every best lap with every fold model.
 
-    Returns (per-run table, per-seed table, per-model table, summary):
+    Returns (per-run table, per-seed table, summary):
       per run  : median, min, max and SD of the fold lap times
       per seed : in how many fold models the coupled lap is faster than the
                  independent lap of the same seed, and the fold median difference
@@ -415,7 +432,7 @@ def fold_uncertainty(results, models, fast_ref, epsilon):
 
     # Section III.H.5 (decided by fas, 2026-12-03): the H.3 rule is repeated
     # with each fold model as the judge. A difference is robust only if it is
-    # meaningful (significant and |median| > epsilon) under every fold model.
+    # meaningful (significant AND |median| > epsilon) under every fold model.
     seeds = sorted({r["seed"] for r in results})
     per_model = []
     for m in range(len(models)):

@@ -1,7 +1,7 @@
 """
-Step 3: Microsector-level feature selection (Section III.E, Specific Objective 1).
+Step 3 - Microsector-level feature selection (Section III.E, Specific Objective 1).
 
-All functions here use the training laps only.
+All functions here use the TRAINING laps only.
 
     E.1  Pearson correlation filter
     E.2  one screening XGBoost model and TreeSHAP importance
@@ -22,12 +22,14 @@ import config as cfg
 TARGETS = ["dt", "v_exit"]          # microsector time and exit speed
 
 
+# ---------------------------------------------------------------------------
 # E.1  Correlation filter
+# ---------------------------------------------------------------------------
 def pearson_filter(train_rows, candidates):
     """
     Pearson correlation of every candidate KPI with microsector time and with
     exit speed over all training rows. A candidate is removed when |r| < 0.1
-    for both targets. A KPI that never varies has no correlation and is removed.
+    for BOTH targets. A KPI that never varies has no correlation and is removed.
 
     Returns (table, list of KPIs that pass).
     """
@@ -44,7 +46,9 @@ def pearson_filter(train_rows, candidates):
     return table, kept
 
 
+# ---------------------------------------------------------------------------
 # E.2  Screening model and TreeSHAP importance
+# ---------------------------------------------------------------------------
 def fit_screening_model(train_rows, kpis):
     """
     One XGBoost model with default hyperparameters (not tuned, no CV).
@@ -119,7 +123,9 @@ def select_top_kpis(normalized, kpis):
     return ranking, selected
 
 
+# ---------------------------------------------------------------------------
 # E.3  Table of per-microsector importance
+# ---------------------------------------------------------------------------
 def per_microsector_table(normalized, kpis, columns):
     """I~[n, k] of the given KPIs: one row per microsector, one column per KPI."""
     table = pd.DataFrame(normalized, columns=list(kpis))[list(columns)]

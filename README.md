@@ -13,7 +13,8 @@ One entry point (`main.py`) runs every step; each step is its own module.
 | `step5_ga_fitness.py` | G | Hojaji et al. (2026) GA in DEAP, penalty P (Eq. 3.7), coupled fitness (Eq. 3.5, 3.6), microsector-independent fitness (Eq. 3.8), feasibility constraints shared by both (support constraint `SupportGuard`, Eq. 3.9; lap closure `LapClosure`, Eq. 3.10; Deb's feasibility rule) |
 | `step6_comparison.py` | H, G.7 | 30 paired seeds x 2 fitness functions, re-scoring by the chained surrogate model, overstatement gap, Wilcoxon + rank-biserial, per-gene Wilcoxon + Holm, uncertainty band with the H.3 rule repeated in each fold model (H.5), plausibility checks (H.6), both fitness functions scored on recorded test laps (H.7), coaching targets |
 | `plots.py` | IV | Figures drawn from the saved CSVs |
-| `main.py` | all | Runs steps 1 to 6 and writes every table, figure and the model to `--out` |
+| `main.py` | all | Runs steps 1 to 6 and writes every table, figure and the model to `--out`, plus `prototype_bundle.pkl` for the prototype |
+| `coach.py` | G.8 | Prototype: coaching report for one driver from their own laps (needs `prototype_bundle.pkl` from `main.py`) |
 
 The surrogate model (`SurrogateModel` in step 4) only predicts one microsector.
 The two fitness functions (`CoupledFitness`, `IndependentFitness` in step 5) are
@@ -59,6 +60,95 @@ Other options: `--seeds` (default 30), `--generations` (default 200), `--jobs`
 (parallel GA processes, default all cores).
 
 Written with Python 3.13; library versions are in `requirements.txt`.
+
+## Prototype: coaching report for one driver (Section G.8)
+
+`coach.py` takes one driver's laps, searches for an optimized lap with the GA
+and the trained surrogate model, and reports where in the lap the driver can
+gain time and which inputs to change.
+
+### 1. Set up (once)
+
+```bash
+cd chained_surrogate_pipeline
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+### 2. Train the model with main.py (once)
+
+```bash
+python main.py --data "segment level data behaviour.csv"
+```
+
+This also saves `results/prototype_bundle.pkl`: the trained surrogate model,
+gene scaling, Fast reference, support and closure tolerances, epsilon and the
+per-microsector test MAE. Nothing is refitted by `coach.py`. Results folders
+made before 2026-12-03 do not contain this file, so `main.py` must be run again
+with this code. `python main.py --quick` makes a bundle in about 15 s for
+trying the prototype out; its numbers are only rough.
+
+### 3. Run the coach on a driver's laps
+
+```bash
+python coach.py --driver D_071_test_laps.csv                 # example: held-out test driver D_071
+python coach.py --driver my_laps.csv --model results/prototype_bundle.pkl --out coach_report
+python coach.py --driver all_laps.csv --driver-id D_071      # file with several drivers
+```
+
+The input is a segment-level CSV with the same columns as the main dataset,
+exported and processed like the external test set (Section B.2). Give the full
+path if the file is not in the code folder. A run takes about a minute on four
+cores.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--driver` | (required) | the driver's segment-level CSV |
+| `--driver-id` | none | which driver to coach, if the CSV holds several |
+| `--model` | `results/prototype_bundle.pkl` | bundle saved by `main.py` |
+| `--out` | `coach_report` | output folder |
+| `--jobs` | `N_JOBS` in config.py | parallel processes; `-1` = all cores |
+| `--seeds` | 30 | GA seeds (H.1); keep the default for real use |
+| `--generations` | the bundle's setting (200) | GA generations; keep the default for real use |
+| `--start` | `training` | initial population; `driver` was tested and is not used (see below) |
+
+### 4. What it does
+
+1. Lap filter of Section C.2.
+2. Out-of-range share of the driver's rows (F.5), shown as a warning only.
+3. GA of Section G.1 with the coupled fitness, the penalty term and the
+   feasibility constraints of G.6, unchanged, with the 30 seeds of H.1, the
+   Fast-cluster entry speed for microsector 1, and the initial population
+   drawn from the training laps as in G.2.
+4. Optimized lap = best lap of the low-median run by chained lap time (G.7).
+5. Reference lap = the driver's low-median lap by recorded lap time, chained
+   from the same start speed, so both laps are scored by the same model.
+6. Report: predicted gain per microsector (reference minus optimized), ranked
+   from the largest; gains smaller than that microsector's test MAE are
+   flagged; the total gain is compared with epsilon.
+
+A start from the driver's own laps (`--start driver`) was tested and not used:
+on test driver D_071, 0 of 30 runs met the constraints within 200 generations,
+because only 2 of 238 test laps satisfy S + C = 0. The optimized lap therefore
+does not depend on the driver; the advice is personal through the comparison
+with the driver's own reference lap.
+
+### 5. Outputs (in `--out`)
+
+| File | Contents |
+|---|---|
+| `coach_report.txt` | the report: out-of-range warning, predicted reference and optimized lap times, total gain vs epsilon, microsectors ranked by predicted gain, one instruction per KPI per microsector |
+| `coach_microsectors.csv` | per microsector: chained times and exit speeds of both laps, predicted gain, test MAE, flag, recorded time |
+| `coach_targets.csv` | per microsector and KPI: optimized value, the driver's value, difference, difference / Fast IQR, median and IQR across the 30 runs, Fast median, instruction |
+| `coach_runs.csv` | every GA run: seed, chained lap time, S, C, lap closure gap |
+| `coach_summary.json` | the numbers of the report |
+
+Brake length, throttle duration, time to peak steering and throttle release
+have no documented unit, so their instructions print without one.
+
+The advice is judged by the surrogate model only; it has not been tested by
+driving it in ACC (G.7).
 
 ## Outputs (in `--out`)
 

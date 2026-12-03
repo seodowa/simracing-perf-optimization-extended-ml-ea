@@ -1,115 +1,91 @@
 [      0 s] Step 1  Data preprocessing (III.C)
 [      0 s]     laps 826 -> 813, drivers 166 -> 164 (|z| > 3 removed 4)
 [      0 s]     split by driver: train {'drivers': 115, 'laps': 575, 'rows': 10925}, test {'drivers': 49, 'laps': 238, 'rows': 4522}
-[      0 s] Step 2  Performance stratification (III.D)
-[      0 s]     k = 3 (3); Fast cluster: 392 laps, up to 94.572 s
-[      0 s] Step 3  Feature selection (III.E), training laps only
-[      2 s]     passed Pearson filter: 17 of 18; selected K = 10: throttle_mean, brake_mean, brake_duration, abs_steer_mean, throttle_duration, abs_steer_max, brake_length, steering_reversal_rate, steer_peak_time, throttle_release
-[      3 s] Step 4  Surrogate model (III.F)
-[      3 s]     grid search: 72 settings x 10 folds grouped by driver
-[     22 s]     grid 1/24 done (19 s)
-[     39 s]     grid 2/24 done (36 s)
-[     55 s]     grid 3/24 done (52 s)
-[     71 s]     grid 4/24 done (69 s)
-[     89 s]     grid 5/24 done (86 s)
-[    106 s]     grid 6/24 done (103 s)
-[    123 s]     grid 7/24 done (120 s)
-[    139 s]     grid 8/24 done (137 s)
-[    161 s]     grid 9/24 done (158 s)
-[    182 s]     grid 10/24 done (179 s)
-[    202 s]     grid 11/24 done (199 s)
-[    222 s]     grid 12/24 done (219 s)
-[    248 s]     grid 13/24 done (245 s)
-[    273 s]     grid 14/24 done (270 s)
-[    293 s]     grid 15/24 done (291 s)
-[    313 s]     grid 16/24 done (310 s)
-[    347 s]     grid 17/24 done (344 s)
-[    377 s]     grid 18/24 done (375 s)
-[    410 s]     grid 19/24 done (407 s)
-[    439 s]     grid 20/24 done (437 s)
-[    474 s]     grid 21/24 done (472 s)
-[    505 s]     grid 22/24 done (502 s)
-[    537 s]     grid 23/24 done (534 s)
-[    566 s]     grid 24/24 done (563 s)
-[    566 s]     best setting: {'max_depth': 5, 'learning_rate': 0.1, 'n_estimators': 1000, 'subsample': 0.8, 'min_child_weight': 1}
-[    568 s]     test, all laps: MAE dt 0.155 s (R2 0.970), MAE v_exit 4.51 km/h (R2 0.939)
-[    568 s]     test, Fast cluster laps: MAE dt 0.075 s (R2 0.996), MAE v_exit 2.87 km/h (R2 0.971)
-[    568 s]     lap rollout on test laps: lap-time MAE = epsilon = 2.067 s, R2 0.833
-[    568 s]     external test set not given (--external); skipped
-[    568 s] Step 5  Encoding, Fast reference and fitness functions (III.G)
-[    568 s]     190 genes (190 with a training range); Fast reference from 271 training laps; fixed v_entry,1 = 219.28 km/h
-[    568 s]     lap closure: tau_c = 5.59 km/h (95th percentile of |gap| over Fast training laps; median recorded gap 0.22 km/h)
-[    568 s]     time target: relative; support guard: feasibility (KPIs + entry speed); initial population: recorded_laps
-[    568 s] Step 6  30 seeds x 2 fitness functions (III.H)
-[    611 s]     run 1/60: coupled     seed   1  best fitness 85.713  chained lap time 85.107 s
-[    611 s]     run 2/60: independent seed   1  best fitness 88.026  chained lap time 86.928 s
-[    611 s]     run 3/60: coupled     seed   2  best fitness 86.484  chained lap time 86.288 s
-[    611 s]     run 4/60: independent seed   2  best fitness 87.914  chained lap time 86.677 s
-[    614 s]     run 5/60: coupled     seed   3  best fitness 86.135  chained lap time 85.516 s
-[    614 s]     run 6/60: independent seed   3  best fitness 87.954  chained lap time 85.690 s
-[    622 s]     run 7/60: coupled     seed   4  best fitness 86.362  chained lap time 85.733 s
-[    622 s]     run 8/60: independent seed   4  best fitness 87.942  chained lap time 86.151 s
-[    628 s]     run 9/60: coupled     seed   5  best fitness 86.430  chained lap time 86.275 s
-[    628 s]     run 10/60: independent seed   5  best fitness 87.275  chained lap time 86.194 s
-[    631 s]     run 11/60: coupled     seed   6  best fitness 86.192  chained lap time 85.537 s
-[    631 s]     run 12/60: independent seed   6  best fitness 87.697  chained lap time 86.237 s
-[    636 s]     run 13/60: coupled     seed   7  best fitness 86.387  chained lap time 86.161 s
-[    636 s]     run 14/60: independent seed   7  best fitness 87.873  chained lap time 86.266 s
-[    641 s]     run 15/60: coupled     seed   8  best fitness 85.448  chained lap time 84.796 s
-[    641 s]     run 16/60: independent seed   8  best fitness 87.435  chained lap time 85.265 s
-[    646 s]     run 17/60: coupled     seed   9  best fitness 86.518  chained lap time 86.076 s
-[    646 s]     run 18/60: independent seed   9  best fitness 87.791  chained lap time 86.048 s
-[    652 s]     run 19/60: coupled     seed  10  best fitness 85.876  chained lap time 85.465 s
-[    652 s]     run 20/60: independent seed  10  best fitness 87.050  chained lap time 85.415 s
-[    658 s]     run 21/60: coupled     seed  11  best fitness 85.343  chained lap time 84.722 s
-[    658 s]     run 22/60: independent seed  11  best fitness 87.959  chained lap time 86.240 s
-[    664 s]     run 23/60: coupled     seed  12  best fitness 86.849  chained lap time 86.553 s
-[    664 s]     run 24/60: independent seed  12  best fitness 87.931  chained lap time 86.551 s
-[    667 s]     run 25/60: coupled     seed  13  best fitness 86.626  chained lap time 86.315 s
-[    667 s]     run 26/60: independent seed  13  best fitness 87.757  chained lap time 86.377 s
-[    671 s]     run 27/60: coupled     seed  14  best fitness 86.308  chained lap time 85.681 s
-[    671 s]     run 28/60: independent seed  14  best fitness 88.044  chained lap time 87.015 s
-[    677 s]     run 29/60: coupled     seed  15  best fitness 85.588  chained lap time 84.973 s
-[    677 s]     run 30/60: independent seed  15  best fitness 87.104  chained lap time 86.163 s
-[    686 s]     run 31/60: coupled     seed  16  best fitness 86.162  chained lap time 85.684 s
-[    686 s]     run 32/60: independent seed  16  best fitness 87.309  chained lap time 86.728 s
-[    691 s]     run 33/60: coupled     seed  17  best fitness 86.405  chained lap time 86.205 s
-[    691 s]     run 34/60: independent seed  17  best fitness 88.289  chained lap time 87.130 s
-[    695 s]     run 35/60: coupled     seed  18  best fitness 86.304  chained lap time 85.816 s
-[    695 s]     run 36/60: independent seed  18  best fitness 87.286  chained lap time 86.166 s
-[    702 s]     run 37/60: coupled     seed  19  best fitness 86.097  chained lap time 85.609 s
-[    702 s]     run 38/60: independent seed  19  best fitness 87.893  chained lap time 86.134 s
-[    707 s]     run 39/60: coupled     seed  20  best fitness 86.171  chained lap time 85.529 s
-[    707 s]     run 40/60: independent seed  20  best fitness 87.642  chained lap time 85.430 s
-[    712 s]     run 41/60: coupled     seed  21  best fitness 86.889  chained lap time 86.418 s
-[    712 s]     run 42/60: independent seed  21  best fitness 87.744  chained lap time 86.291 s
-[    717 s]     run 43/60: coupled     seed  22  best fitness 85.851  chained lap time 85.428 s
-[    717 s]     run 44/60: independent seed  22  best fitness 87.292  chained lap time 85.812 s
-[    727 s]     run 45/60: coupled     seed  23  best fitness 85.849  chained lap time 85.218 s
-[    727 s]     run 46/60: independent seed  23  best fitness 87.467  chained lap time 85.896 s
-[    733 s]     run 47/60: coupled     seed  24  best fitness 86.429  chained lap time 85.792 s
-[    733 s]     run 48/60: independent seed  24  best fitness 87.983  chained lap time 86.799 s
-[    736 s]     run 49/60: coupled     seed  25  best fitness 85.727  chained lap time 85.253 s
-[    736 s]     run 50/60: independent seed  25  best fitness 87.448  chained lap time 86.543 s
-[    742 s]     run 51/60: coupled     seed  26  best fitness 86.339  chained lap time 85.693 s
-[    742 s]     run 52/60: independent seed  26  best fitness 87.820  chained lap time 86.406 s
-[    746 s]     run 53/60: coupled     seed  27  best fitness 86.246  chained lap time 85.607 s
-[    746 s]     run 54/60: independent seed  27  best fitness 87.411  chained lap time 86.541 s
-[    748 s]     run 55/60: coupled     seed  28  best fitness 86.234  chained lap time 85.809 s
-[    748 s]     run 56/60: independent seed  28  best fitness 87.066  chained lap time 85.738 s
-[    750 s]     run 57/60: coupled     seed  29  best fitness 86.190  chained lap time 85.776 s
-[    750 s]     run 58/60: independent seed  29  best fitness 87.856  chained lap time 86.306 s
-[    755 s]     run 59/60: coupled     seed  30  best fitness 86.610  chained lap time 86.077 s
-[    755 s]     run 60/60: independent seed  30  best fitness 88.060  chained lap time 86.921 s
-[    756 s]     median re-scored lap time: coupled 85.688 s, independent 86.253 s
-[    756 s]     median difference 0.497 s, Wilcoxon p = 5.97e-06, rank-biserial 0.858, epsilon 2.067 s -> meaningful: False
-[    756 s]     median overstatement gap (independent) 1.010 s
-[    756 s]     targets changed after Holm: 22 of 190
-[    757 s]     coupled     best laps: 0.054 s below the fastest recorded microsector times, exit speed up to 2.2 km/h above the recorded maximum, fitness gain over the initial population 0.235 (medians)
-[    757 s]     independent best laps: 0.055 s below the fastest recorded microsector times, exit speed up to 0.2 km/h above the recorded maximum, fitness gain over the initial population 0.173 (medians)
-[    757 s]     recorded Fast-cluster test laps scored by the coupled fitness: MAE 0.957 s, Spearman 0.827
-[    757 s]     recorded Fast-cluster test laps scored by the independent fitness: MAE 1.376 s, Spearman 0.614
-[    757 s]     uncertainty band: re-scoring best laps with 10 fold models
-[    787 s]     H.3 rule per fold model: meaningful in 0/10 models -> robust: False
-[    787 s]     fold band width (median): {'coupled': 0.8483365916460883, 'independent': 0.6187201157510245}; coupled faster in all folds for 14/30 seeds; median fold difference 0.612 s
-[    787 s] Done. Results in C:\Users\Theodore\Documents\College Files\thesis\chained_surrogate_pipeline\results
+[      1 s] Step 2  Performance stratification (III.D)
+[      1 s]     k = 3 (3); Fast cluster: 392 laps, up to 94.572 s
+[      1 s] Step 3  Feature selection (III.E), training laps only
+[      4 s]     passed Pearson filter: 17 of 18; selected K = 10: throttle_mean, brake_mean, brake_duration, abs_steer_mean, throttle_duration, abs_steer_max, brake_length, steering_reversal_rate, steer_peak_time, throttle_release
+[      5 s] Step 4  Surrogate model (III.F)
+[      5 s]     hyperparameters from results/best_params.json: {'max_depth': 7, 'learning_rate': 0.03, 'n_estimators': 1000, 'subsample': 0.8, 'min_child_weight': 1}
+[     11 s]     test, all laps: MAE dt 0.152 s (R2 0.965), MAE v_exit 4.49 km/h (R2 0.938)
+[     11 s]     test, Fast cluster laps: MAE dt 0.071 s (R2 0.997), MAE v_exit 2.82 km/h (R2 0.971)
+[     11 s]     lap rollout on test laps: lap-time MAE = epsilon = 2.058 s, R2 0.825
+[     11 s]     external test set not given (--external); skipped
+[     11 s] Step 5  Encoding, Fast reference and fitness functions (III.G)
+[     11 s]     190 genes (190 with a training range); Fast reference from 271 training laps; fixed v_entry,1 = 219.28 km/h
+[     11 s]     lap closure: tau_c = 5.59 km/h (95th percentile of |gap| over Fast training laps; median recorded gap 0.22 km/h)
+[     11 s]     saved prototype_bundle.pkl for coach.py (III.G.8)
+[     11 s]     time target: relative; support guard: feasibility (KPIs + entry speed); initial population: recorded_laps
+[     11 s] Step 6  30 seeds x 2 fitness functions (III.H)
+[     92 s]     run 1/60: coupled     seed   1  best fitness 86.345  chained lap time 85.753 s
+[     92 s]     run 2/60: independent seed   1  best fitness 88.329  chained lap time 86.929 s
+[     93 s]     run 3/60: coupled     seed   2  best fitness 86.804  chained lap time 86.481 s
+[     93 s]     run 4/60: independent seed   2  best fitness 88.287  chained lap time 86.980 s
+[     93 s]     run 5/60: coupled     seed   3  best fitness 86.226  chained lap time 85.582 s
+[     93 s]     run 6/60: independent seed   3  best fitness 88.106  chained lap time 86.697 s
+[     93 s]     run 7/60: coupled     seed   4  best fitness 86.462  chained lap time 85.990 s
+[     93 s]     run 8/60: independent seed   4  best fitness 87.854  chained lap time 86.558 s
+[    158 s]     run 9/60: coupled     seed   5  best fitness 86.628  chained lap time 86.472 s
+[    158 s]     run 10/60: independent seed   5  best fitness 87.517  chained lap time 86.541 s
+[    164 s]     run 11/60: coupled     seed   6  best fitness 86.615  chained lap time 85.991 s
+[    164 s]     run 12/60: independent seed   6  best fitness 88.011  chained lap time 86.861 s
+[    177 s]     run 13/60: coupled     seed   7  best fitness 86.536  chained lap time 85.892 s
+[    177 s]     run 14/60: independent seed   7  best fitness 87.910  chained lap time 86.671 s
+[    178 s]     run 15/60: coupled     seed   8  best fitness 86.604  chained lap time 85.966 s
+[    178 s]     run 16/60: independent seed   8  best fitness 87.923  chained lap time 86.140 s
+[    234 s]     run 17/60: coupled     seed   9  best fitness 86.466  chained lap time 85.880 s
+[    234 s]     run 18/60: independent seed   9  best fitness 88.238  chained lap time 87.628 s
+[    243 s]     run 19/60: coupled     seed  10  best fitness 86.517  chained lap time 86.108 s
+[    243 s]     run 20/60: independent seed  10  best fitness 87.641  chained lap time 86.634 s
+[    244 s]     run 21/60: coupled     seed  11  best fitness 86.240  chained lap time 85.622 s
+[    244 s]     run 22/60: independent seed  11  best fitness 88.122  chained lap time 86.811 s
+[    259 s]     run 23/60: coupled     seed  12  best fitness 86.410  chained lap time 86.114 s
+[    259 s]     run 24/60: independent seed  12  best fitness 87.940  chained lap time 86.686 s
+[    303 s]     run 25/60: coupled     seed  13  best fitness 86.451  chained lap time 86.157 s
+[    303 s]     run 26/60: independent seed  13  best fitness 87.904  chained lap time 86.597 s
+[    319 s]     run 27/60: coupled     seed  14  best fitness 86.359  chained lap time 85.752 s
+[    319 s]     run 28/60: independent seed  14  best fitness 88.084  chained lap time 87.188 s
+[    328 s]     run 29/60: coupled     seed  15  best fitness 86.155  chained lap time 85.535 s
+[    328 s]     run 30/60: independent seed  15  best fitness 87.522  chained lap time 86.392 s
+[    331 s]     run 31/60: coupled     seed  16  best fitness 86.271  chained lap time 85.792 s
+[    331 s]     run 32/60: independent seed  16  best fitness 87.459  chained lap time 86.832 s
+[    385 s]     run 33/60: coupled     seed  17  best fitness 86.494  chained lap time 86.279 s
+[    385 s]     run 34/60: independent seed  17  best fitness 87.968  chained lap time 86.255 s
+[    388 s]     run 35/60: coupled     seed  18  best fitness 86.226  chained lap time 85.751 s
+[    388 s]     run 36/60: independent seed  18  best fitness 87.433  chained lap time 86.237 s
+[    404 s]     run 37/60: coupled     seed  19  best fitness 86.420  chained lap time 85.956 s
+[    404 s]     run 38/60: independent seed  19  best fitness 87.958  chained lap time 86.438 s
+[    412 s]     run 39/60: coupled     seed  20  best fitness 86.320  chained lap time 85.688 s
+[    412 s]     run 40/60: independent seed  20  best fitness 87.989  chained lap time 86.143 s
+[    462 s]     run 41/60: coupled     seed  21  best fitness 86.769  chained lap time 86.171 s
+[    462 s]     run 42/60: independent seed  21  best fitness 88.278  chained lap time 87.005 s
+[    469 s]     run 43/60: coupled     seed  22  best fitness 86.255  chained lap time 85.768 s
+[    469 s]     run 44/60: independent seed  22  best fitness 87.792  chained lap time 86.393 s
+[    481 s]     run 45/60: coupled     seed  23  best fitness 86.131  chained lap time 85.509 s
+[    481 s]     run 46/60: independent seed  23  best fitness 87.829  chained lap time 86.552 s
+[    485 s]     run 47/60: coupled     seed  24  best fitness 86.565  chained lap time 85.907 s
+[    485 s]     run 48/60: independent seed  24  best fitness 88.142  chained lap time 87.080 s
+[    533 s]     run 49/60: coupled     seed  25  best fitness 86.308  chained lap time 85.837 s
+[    533 s]     run 50/60: independent seed  25  best fitness 87.594  chained lap time 86.750 s
+[    545 s]     run 51/60: coupled     seed  26  best fitness 86.424  chained lap time 85.942 s
+[    545 s]     run 52/60: independent seed  26  best fitness 87.976  chained lap time 86.790 s
+[    555 s]     run 53/60: coupled     seed  27  best fitness 86.346  chained lap time 85.675 s
+[    555 s]     run 54/60: independent seed  27  best fitness 87.585  chained lap time 86.714 s
+[    560 s]     run 55/60: coupled     seed  28  best fitness 86.474  chained lap time 86.012 s
+[    560 s]     run 56/60: independent seed  28  best fitness 87.452  chained lap time 86.647 s
+[    585 s]     run 57/60: coupled     seed  29  best fitness 86.524  chained lap time 86.324 s
+[    585 s]     run 58/60: independent seed  29  best fitness 87.826  chained lap time 86.485 s
+[    593 s]     run 59/60: coupled     seed  30  best fitness 86.603  chained lap time 86.021 s
+[    593 s]     run 60/60: independent seed  30  best fitness 87.976  chained lap time 86.790 s
+[    594 s]     median re-scored lap time: coupled 85.924 s, independent 86.678 s
+[    594 s]     median difference 0.774 s, Wilcoxon p = 3.73e-09, rank-biserial 0.996, epsilon 2.058 s -> meaningful: False
+[    594 s]     median overstatement gap (independent) 0.895 s
+[    595 s]     targets changed after Holm: 34 of 190
+[    595 s]     coupled     best laps: 0.042 s below the fastest recorded microsector times, exit speed up to 1.5 km/h above the recorded maximum, fitness gain over the initial population 0.220 (medians)
+[    595 s]     independent best laps: 0.000 s below the fastest recorded microsector times, exit speed up to 0.0 km/h above the recorded maximum, fitness gain over the initial population 0.074 (medians)
+[    595 s]     recorded Fast-cluster test laps scored by the coupled fitness: MAE 0.899 s, Spearman 0.846
+[    595 s]     recorded Fast-cluster test laps scored by the independent fitness: MAE 1.323 s, Spearman 0.695
+[    595 s]     uncertainty band: re-scoring best laps with 10 fold models
+[    670 s]     H.3 rule per fold model: meaningful in 0/10 models -> robust: False
+[    670 s]     fold band width (median): {'coupled': 1.026930706545727, 'independent': 0.3862299006764971}; coupled faster in all folds for 18/30 seeds; median fold difference 0.699 s
+[    670 s] Done. Results in /home/seodowa/Documents/Thesis/simracing-perf-optimization-extended-ml-ea/results

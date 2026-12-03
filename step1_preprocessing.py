@@ -1,5 +1,5 @@
 """
-Step 1: Data preprocessing (Section III.C).
+Step 1 - Data preprocessing (Section III.C).
 
     C.1  microsector segmentation (the 19 ordered microsectors)
     C.2  lap filtering
@@ -23,7 +23,9 @@ import pandas as pd
 import config as cfg
 
 
+# ---------------------------------------------------------------------------
 # C.1  Loading and microsector order
+# ---------------------------------------------------------------------------
 def load_segment_table(path):
     """Read the segment-level CSV and return the standardized table."""
     kpi_columns = list(cfg.CANDIDATE_KPIS.values())
@@ -64,7 +66,9 @@ def load_segment_table(path):
     return rows[ordered]
 
 
+# ---------------------------------------------------------------------------
 # C.2  Lap filtering
+# ---------------------------------------------------------------------------
 def lap_table(rows):
     """One row per lap: driver, lap time, sum of microsector times, first entry speed."""
     grouped = rows.groupby("lap_id", sort=False)
@@ -121,10 +125,12 @@ def filter_laps(rows):
     return filtered, report
 
 
+# ---------------------------------------------------------------------------
 # C.3  Training and test split by driver
+# ---------------------------------------------------------------------------
 def split_by_driver(rows):
     """
-    70/30 split of the drivers, so that no driver is in both sets and every
+    70/30 split of the DRIVERS, so that no driver is in both sets and every
     lap stays whole. Adds the column "subset" ("train" or "test").
     """
     drivers = np.array(sorted(rows["driver"].unique()))
@@ -138,7 +144,9 @@ def split_by_driver(rows):
     return rows
 
 
+# ---------------------------------------------------------------------------
 # Helper: table -> arrays shaped (laps, microsectors, columns)
+# ---------------------------------------------------------------------------
 def to_lap_array(rows, columns):
     """
     Return the given columns as an array of shape (n_laps, 19, n_columns).
@@ -158,7 +166,9 @@ def lap_ids(rows):
     return rows["lap_id"].to_numpy().reshape(-1, cfg.N_MICROSECTORS)[:, 0]
 
 
+# ---------------------------------------------------------------------------
 # C.4  Min-max scaling of the KPIs for the GA
+# ---------------------------------------------------------------------------
 class GeneScaler:
     """
     Min-max scaling of each KPI in each microsector, fitted on the training
@@ -210,7 +220,9 @@ class GeneScaler:
         return pd.DataFrame(records)
 
 
+# ---------------------------------------------------------------------------
 # C.5  Consistency of the measurements
+# ---------------------------------------------------------------------------
 def kpi_consistency(rows, kpis):
     """
     Coefficient of variation (CV) of each KPI in each microsector.

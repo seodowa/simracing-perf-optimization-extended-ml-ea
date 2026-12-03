@@ -1,12 +1,19 @@
 """
 Settings for the whole pipeline (Chapter III).
 
-Every fixed value of the methodology lives here, so the step modules hold no
-magic numbers. Each value names its source: a section of Chapter III,
-Hojaji et al. (2024b, 2026), or a dated decision.
+Everything that the methodology fixes is written here once, so that the step
+modules contain no magic numbers. Each value names its source: a section of
+Chapter III, Hojaji et al. (2024b, 2026), or a decision recorded with its date.
+Values marked
+
+    # OPEN
+
+have no source yet and are waiting for a decision.
 """
 
+# ---------------------------------------------------------------------------
 # Input columns of the segment-level CSV (Hojaji et al., 2024b)
+# ---------------------------------------------------------------------------
 COL_DRIVER = "PID"
 COL_LAP = "Lap"
 COL_LAP_TIME = "LapTime"
@@ -36,8 +43,10 @@ N_MICROSECTORS = len(MICROSECTOR_ORDER)
 # Spelling variants found in the raw file, mapped to the names above.
 MICROSECTOR_ALIASES = {"Str 0-1(End)": "Str 0-1 (End)"}
 
+# ---------------------------------------------------------------------------
 # Candidate control KPIs (Section III.C.4, Table 3.4)
 # short name -> column in the CSV
+# ---------------------------------------------------------------------------
 # The eight driver-input KPIs computed in the dataset.
 DATASET_KPIS = {
     "brake_length": "Brake_length_Avg",
@@ -82,7 +91,9 @@ KPI_UNITS = {
     "brake_duration": "s", "trail_braking_duration": "s",
 }
 
+# ---------------------------------------------------------------------------
 # Lap filtering (Section III.C.2)
+# ---------------------------------------------------------------------------
 # Section III.C.2 (decided by fas, 2026-12-03): a lap is a lap-time mismatch
 # when its recorded lap time differs from the sum of its microsector times by
 # more than 1 s. In the main dataset the mismatched laps differ by at least 35 s
@@ -97,15 +108,21 @@ STANDING_START_MAX_SPEED_KMH = 50.0
 
 LAP_TIME_Z_LIMIT = 3.0              # |z| > 3 on lap time, across all laps
 
+# ---------------------------------------------------------------------------
 # Training and test split (Section III.C.3)
-TRAIN_FRACTION = 0.70               # share of drivers (not laps) in the training set
+# ---------------------------------------------------------------------------
+TRAIN_FRACTION = 0.70               # share of DRIVERS in the training set
 SPLIT_SEED = 42                     # seed of the driver shuffle (Section III.I)
 
+# ---------------------------------------------------------------------------
 # Performance stratification (Section III.D)
-K_RANGE = range(2, 9)               # only for the elbow/silhouette rules; no source
-# k = 3 to match the fast, medium and slow levels of Hojaji et al. (2026,
-# Sec. 3.3), decided by fas, 2026-12-03. The Elbow and Silhouette curves are
-# not computed. step2 still accepts "combined", "elbow" and "silhouette".
+# ---------------------------------------------------------------------------
+K_RANGE = range(2, 9)               # NOT USED with k fixed; no source for this range
+# DECIDED (fas, 2026-12-03): k = 3, fixed to follow the three performance
+# levels (fast, medium, slow) of Hojaji et al. (2026, Sec. 3.3). The Elbow and
+# Silhouette curves are NOT computed (fas: no check, the study follows the
+# baseline framework). The options "combined", "elbow" and "silhouette" remain
+# in step2 but are not used, and K_RANGE has no source.
 K_SELECTION = 3
 # K-Means settings of Hojaji et al. (2024b, Sec. 3.1, scikit-learn): k-means++
 # initialization, n_init = 2, max_iter = 1000, random state 42. Hojaji et al.
@@ -115,12 +132,16 @@ KMEANS_N_INIT = 2
 KMEANS_MAX_ITER = 1000
 KMEANS_INIT = "k-means++"
 
+# ---------------------------------------------------------------------------
 # Feature selection (Section III.E)
-PEARSON_MIN_ABS_R = 0.1             # drop a KPI when |r| < 0.1 for both targets
+# ---------------------------------------------------------------------------
+PEARSON_MIN_ABS_R = 0.1             # drop a KPI when |r| < 0.1 for BOTH targets
 TOP_K = 10                          # K, parity with Hojaji et al. (2026)
 MODEL_SEED = 42                     # seed of the XGBoost models (Section III.I)
 
+# ---------------------------------------------------------------------------
 # Surrogate model (Section III.F)
+# ---------------------------------------------------------------------------
 CV_FOLDS = 10                       # grouped by driver
 PARAM_GRID = {
     "max_depth": [3, 5, 7],
@@ -130,9 +151,11 @@ PARAM_GRID = {
     "min_child_weight": [1, 5],
 }
 
+# ---------------------------------------------------------------------------
 # Settings added after the first full run (2026-11-16), now in Chapter III
 # (F.1, G.2, G.6). `python main.py --as-written` turns them off to reproduce
 # the first run (optimized laps of 66 to 74 s, Section III.G.6).
+# ---------------------------------------------------------------------------
 # (1) How the surrogate model is trained on microsector time:
 #   "relative" : on the time divided by the median time of that microsector in
 #                the training rows; predictions are converted back to seconds
@@ -143,8 +166,8 @@ SURROGATE_TIME_TARGET = "relative"
 SUPPORT_GUARD = True                # False: no guard (as first written)
 SUPPORT_INCLUDE_ENTRY_SPEED = True  # guard on (KPIs, entry speed); False: KPIs only
 SUPPORT_PERCENTILE = 50             # tau_n = median NN distance (G.6); 75 and 95 in H.6
-SUPPORT_MODE = "feasibility"        # Deb's (2000) feasibility rule (G.6)
-SUPPORT_WEIGHT = 100.0              # only for "penalty" mode, an early test (G.6)
+SUPPORT_MODE = "feasibility"        # Deb's (2000) feasibility rule (G.6); "penalty" is
+SUPPORT_WEIGHT = 100.0              # the preliminary weighted test only (G.6), not used
 FEASIBILITY_OFFSET = 1000.0         # any value larger than every lap time
 
 # (3) Initial population of the GA:
@@ -153,7 +176,9 @@ FEASIBILITY_OFFSET = 1000.0         # any value larger than every lap time
 #                     (Chapter III as first written)
 GA_INITIALIZATION = "recorded_laps"
 
+# ---------------------------------------------------------------------------
 # Panel revisions (2026-11-28), now in Chapter III (G.6, H.5)
+# ---------------------------------------------------------------------------
 # (4) Lap closure constraint, part of the same feasibility rule as (2):
 #     |v_exit,19 - v_entry,1| <= tau_c, where tau_c is this percentile of the
 #     same gap over the Fast-cluster training laps. The excess is divided by
@@ -167,7 +192,9 @@ LAP_CLOSURE_PERCENTILE = 95
 #     driver-grouped folds, with the tuned hyperparameters.
 FOLD_UNCERTAINTY = True
 
+# ---------------------------------------------------------------------------
 # Genetic algorithm (Section III.G.1, Table 3.5; Hojaji et al., 2026)
+# ---------------------------------------------------------------------------
 GA_POPULATION = 120
 GA_GENERATIONS = 200
 GA_TOURNAMENT_SIZE = 3
@@ -181,7 +208,9 @@ GA_MUTATION_GENE_PROB = 0.15        # applied to each gene
 GA_MUTATION_INDIVIDUAL_PROB = 1.0
 PENALTY_WEIGHT = 0.1                # lambda in Fitness = T + lambda * P
 
+# ---------------------------------------------------------------------------
 # Experimental comparison (Section III.H)
+# ---------------------------------------------------------------------------
 N_SEEDS = 30
 FIRST_SEED = 1                      # seeds 1, 2, ..., 30 (Section III.I)
 ALPHA = 0.05

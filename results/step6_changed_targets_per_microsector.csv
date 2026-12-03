@@ -1,20 +1,20 @@
 ms,ms_name,changed_targets
 1,Str 0-1 (End),0
-2,Turn 1,1
+2,Turn 1,0
 3,Str 1-2,0
-4,Turn 2,1
-5,Str 2-3,2
-6,Turn 3,0
-7,Str 3-4,2
-8,Turn 4,2
+4,Turn 2,0
+5,Str 2-3,4
+6,Turn 3,1
+7,Str 3-4,4
+8,Turn 4,4
 9,Str 4-5,1
 10,Turn 5,0
-11,Str 5-6,0
-12,Turn 6,1
-13,Str 6-7,3
+11,Str 5-6,2
+12,Turn 6,6
+13,Str 6-7,4
 14,Turn 7,1
-15,Str 7-8,4
-16,Turn 8,0
-17,Str 8-9,0
+15,Str 7-8,1
+16,Turn 8,3
+17,Str 8-9,1
 18,Turn 9,2
-19,Str 0-1 (Start),2
+19,Str 0-1 (Start),0

@@ -12,6 +12,8 @@ from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm  # noqa: E40
 
 import config as cfg  # noqa: E402
 
+# Colours: two categorical series, a single-hue sequential ramp and a
+# two-hue diverging ramp with a neutral grey midpoint.
 SERIES = {"coupled": "#2a78d6", "independent": "#eb6834"}
 INK = "#0b0b0b"
 MUTED = "#898781"

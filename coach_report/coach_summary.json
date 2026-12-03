@@ -1,0 +1,29 @@
+{
+  "driver": "D_071",
+  "lap_filter": {
+    "laps_before": 8,
+    "drivers_before": 1,
+    "removed_incomplete": 0,
+    "removed_lap_time_mismatch": 0,
+    "removed_standing_start": 0,
+    "lap_time_mean_before_z_filter": 98.9605,
+    "lap_time_sd_before_z_filter": 6.087431407651111,
+    "removed_z_outliers": 0,
+    "z_outlier_lap_ids": [],
+    "laps_after": 8,
+    "drivers_after": 1
+  },
+  "out_of_range_share": 0.0,
+  "reference_lap_id": "D_071|Lap 2",
+  "reference_recorded_lap_time_s": 96.094,
+  "reference_chained_lap_time_s": 96.84637652510403,
+  "optimized_run_seed": 24,
+  "optimized_chained_lap_time_s": 85.90665237325429,
+  "predicted_total_gain_s": 10.939724151849745,
+  "epsilon_s": 2.0580133955160966,
+  "total_gain_within_model_error": false,
+  "optimized_lap_feasible": true,
+  "start_speed_kmh": 219.27601918819173,
+  "seeds": 30,
+  "generations": 200
+}

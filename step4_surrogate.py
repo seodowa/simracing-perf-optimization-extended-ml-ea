@@ -1,5 +1,5 @@
 """
-Step 4: Surrogate model (Section III.F, Specific Objective 2).
+Step 4 - Surrogate model (Section III.F, Specific Objective 2).
 
     F.1  one multi-output XGBoost regressor shared by all microsectors:
              (dt_n, v_exit_n) = f_ML(s_n, v_entry_n, n)          (Equation 3.3)
@@ -29,7 +29,9 @@ from step1_preprocessing import to_lap_array, lap_ids
 TARGETS = ["dt", "v_exit"]
 
 
+# ---------------------------------------------------------------------------
 # F.1  The surrogate model
+# ---------------------------------------------------------------------------
 def microsector_time_reference(ms, dt):
     """Median recorded time of each microsector, shape (19,)."""
     table = pd.Series(np.asarray(dt, dtype=float)).groupby(np.asarray(ms)).median()
@@ -117,7 +119,7 @@ class SurrogateModel:
         return out[:, 0], out[:, 1]
 
     def predict_rows(self, rows):
-        """Predict every row of a table with its recorded entry speeds. Returns (rows, 2)."""
+        """Predict every row of a table with RECORDED entry speeds. Returns (rows, 2)."""
         return self.predict_matrix(rows[self.features].to_numpy(dtype=float))
 
     def save(self, path):
@@ -130,7 +132,9 @@ class SurrogateModel:
                 os.path.splitext(path)[0] + "_time_reference.csv", index=False)
 
 
+# ---------------------------------------------------------------------------
 # F.2  Hyperparameter tuning
+# ---------------------------------------------------------------------------
 def _scaled_mae(y_true, y_pred, target_sd):
     """Mean over the two targets of MAE / SD (SD taken from the training folds)."""
     mae = np.abs(y_true - y_pred).mean(axis=0)
@@ -199,7 +203,9 @@ def tune(train_rows, kpis, log=print, time_target=None):
     return table, best
 
 
+# ---------------------------------------------------------------------------
 # F.3  Evaluation on rows with recorded entry speeds
+# ---------------------------------------------------------------------------
 def _metrics(y_true, y_pred):
     out = {}
     for j, target in enumerate(TARGETS):
@@ -232,7 +238,9 @@ def evaluate_rows(surrogate, rows, label):
     return pd.DataFrame(summary), pd.DataFrame(per_ms)
 
 
+# ---------------------------------------------------------------------------
 # F.4  Lap rollout (Equation 3.4)
+# ---------------------------------------------------------------------------
 def rollout(surrogate, kpi_values, v_entry_1):
     """
     Chain the surrogate model through whole laps.
@@ -291,7 +299,9 @@ def evaluate_rollout(surrogate, rows, label):
     return summary, per_boundary, per_lap
 
 
+# ---------------------------------------------------------------------------
 # F.5  External test set
+# ---------------------------------------------------------------------------
 def out_of_range_share(surrogate, train_rows, rows):
     """
     Share of rows in which any input (a selected KPI or the entry speed) lies

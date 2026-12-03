@@ -1,5 +1,5 @@
 """
-Step 5: Genetic algorithm and fitness functions (Section III.G, Specific Objective 3).
+Step 5 - Genetic algorithm and fitness functions (Section III.G, Specific Objective 3).
 
     G.1  the GA of Hojaji et al. (2026), unchanged (Table 3.5), built with DEAP
     G.2  encoding: 19 x K genes, min-max scaled to [0, 1] on the training ranges
@@ -10,7 +10,7 @@ Step 5: Genetic algorithm and fitness functions (Section III.G, Specific Objecti
          and lap closure C (Eq. 3.10), handled with Deb's (2000)
          feasibility rule
 
-Both fitness functions call the same surrogate model (step4_surrogate.py) and
+Both fitness functions call the SAME surrogate model (step4_surrogate.py) and
 share the KPIs, the penalty term, lambda, the constraints, the initial
 populations (recorded training laps, G.2) and the random seeds. The only
 difference between them is how the entry speed of each microsector is set.
@@ -29,7 +29,9 @@ from step1_preprocessing import to_lap_array
 from step4_surrogate import rollout
 
 
+# ---------------------------------------------------------------------------
 # G.4  Penalty term (Equation 3.7)
+# ---------------------------------------------------------------------------
 def transition_penalty(genes, transition_median):
     """
     P = sum over n = 1..18 and k = 1..K of [ (g[n+1,k] - g[n,k]) - m[n,k] ]^2
@@ -42,20 +44,22 @@ def transition_penalty(genes, transition_median):
     return ((change - transition_median) ** 2).sum(axis=(1, 2))
 
 
+# ---------------------------------------------------------------------------
 # G.6  Support constraint (Equation 3.9): keep the search where the surrogate has seen data
+# ---------------------------------------------------------------------------
 class SupportGuard:
     """
     Measures how far a candidate's input in each microsector lies from the
     inputs recorded in the training laps of that microsector.
 
-    Each gene alone is always inside its training range, but a combination of
+    Each gene alone is always inside its training range, but a COMBINATION of
     KPI values can still be one that no lap contains. Tree models give
     unreliable predictions for such inputs. For microsector n, the guard takes
     the candidate's vector (the K scaled KPIs, plus the scaled entry speed when
     include_entry_speed is True), finds the nearest training row of the same
     microsector (Euclidean distance) and compares that distance d_n with a
-    tolerance tau_n: a percentile (SUPPORT_PERCENTILE, default the median) of
-    the nearest-neighbour distances among the training rows themselves. The violation is
+    tolerance tau_n: the median (50th percentile) of the nearest-neighbour
+    distances among the training rows themselves. The violation is
 
         S = sum over n = 1..19 of max(0, d_n - tau_n)^2
 
@@ -145,7 +149,9 @@ class LapClosure:
         return (excess / self.span) ** 2
 
 
+# ---------------------------------------------------------------------------
 # G.3 and G.5  Fitness functions (minimized)
+# ---------------------------------------------------------------------------
 class _FitnessBase:
     """Parts shared by both fitness functions: decoding, P, lambda and the guard."""
 
@@ -248,7 +254,9 @@ class IndependentFitness(_FitnessBase):
         return self._combine(total, genes, v_entry, self._last_v_exit[:, -1])
 
 
+# ---------------------------------------------------------------------------
 # G.1 and G.2  The GA (DEAP)
+# ---------------------------------------------------------------------------
 if not hasattr(creator, "FitnessMin"):
     creator.create("FitnessMin", base.Fitness, weights=(-1.0,))
 if not hasattr(creator, "Individual"):
@@ -267,7 +275,7 @@ def _clip_and_mask(individual, active_mask):
 
 
 def _evaluate_batch(individuals, fitness_function, shape):
-    """Evaluate many individuals in one surrogate call."""
+    """Evaluate many individuals at once (much faster than one by one)."""
     if not individuals:
         return
     genes = np.asarray(individuals, dtype=float).reshape((len(individuals),) + shape)
@@ -346,7 +354,9 @@ def run_ga(fitness_function, scaler, seed, population_size=cfg.GA_POPULATION,
             "history": np.asarray(history)}
 
 
+# ---------------------------------------------------------------------------
 # One run, re-scored (used by step6 for all 60 runs)
+# ---------------------------------------------------------------------------
 def run_and_rescore(variant, seed, surrogate, scaler, fast_ref, generations,
                     guard=None, initial_pool=None, closure=None):
     """
@@ -391,6 +401,7 @@ def run_and_rescore(variant, seed, surrogate, scaler, fast_ref, generations,
         "lap_closure_within_tolerance": (bool(abs(v_exit[0, -1] - fast_ref.v_entry_1)
                                               <= closure.tolerance)
                                          if closure is not None else None),
+        # Chained predictions of the best lap, microsector by microsector.
         "chained_dt": chained_dt[0],
         "chained_v_exit": v_exit[0],
         "genes": result["genes"],

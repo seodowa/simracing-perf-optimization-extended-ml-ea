@@ -1,0 +1,191 @@
+ms,ms_name,kpi,unit,optimized,your_reference_lap,difference,difference_over_fast_iqr,all_runs_median,all_runs_q1,all_runs_q3,fast_median,instruction
+1,Str 0-1 (End),throttle_mean,%,54.33775517041542,32.0,22.33775517041542,2.233775517041542,55.18669046896133,53.0,56.0,48.0,Microsector 1 (Str 0-1 (End)): throttle_mean 22.3 % above your reference lap.
+1,Str 0-1 (End),brake_mean,%,32.0,21.0,11.0,1.2222222222222223,34.0,32.0,34.94452648074713,31.0,Microsector 1 (Str 0-1 (End)): brake_mean 11 % above your reference lap.
+1,Str 0-1 (End),brake_duration,s,3.0,0.57,2.43,2.297872340425532,2.02,1.94,2.8051359708610133,2.335,Microsector 1 (Str 0-1 (End)): brake_duration 2.43 s above your reference lap.
+1,Str 0-1 (End),abs_steer_mean,deg,18.87,10.85,8.020000000000001,1.8289623717217784,17.700653427732078,13.69,20.002601639189656,14.82,Microsector 1 (Str 0-1 (End)): abs_steer_mean 8.02 deg above your reference lap.
+1,Str 0-1 (End),throttle_duration,,8.86,1.44,7.42,0.9177489177489179,8.86,7.94,9.26,1.52,Microsector 1 (Str 0-1 (End)): throttle_duration 7.42 above your reference lap.
+1,Str 0-1 (End),abs_steer_max,deg,63.92999999999999,38.37,25.559999999999995,1.6485004837149293,56.48,33.75,63.92999999999999,42.3,Microsector 1 (Str 0-1 (End)): abs_steer_max 25.6 deg above your reference lap.
+1,Str 0-1 (End),brake_length,,145.0,23.0,122.0,2.741573033707865,105.0,104.0,136.84328343010972,118.0,Microsector 1 (Str 0-1 (End)): brake_length 122 above your reference lap.
+1,Str 0-1 (End),steering_reversal_rate,,0.03954495691730357,0.02,0.019544956917303572,0.27921367024719385,0.031004524409371414,0.0,0.055,0.01,Microsector 1 (Str 0-1 (End)): steering_reversal_rate 0.0195 above your reference lap.
+1,Str 0-1 (End),steer_peak_time,,77.466,2.609,74.857,0.9681954576025662,77.466,77.18475000000001,78.25675000000001,78.403,Microsector 1 (Str 0-1 (End)): steer_peak_time 74.9 above your reference lap.
+1,Str 0-1 (End),throttle_release,,394.0,62.0,332.0,0.9299719887955182,394.0,357.27951715438337,408.75,67.0,Microsector 1 (Str 0-1 (End)): throttle_release 332 above your reference lap.
+2,Turn 1,throttle_mean,%,70.0,56.0,14.0,1.0769230769230769,65.0,58.99999999999999,70.0,61.0,Microsector 2 (Turn 1): throttle_mean 14 % above your reference lap.
+2,Turn 1,brake_mean,%,4.105803473058789,6.0,-1.8941965269412107,-0.5411990076974887,2.5769324496866393,1.9889417808184844,4.002909570450005,2.0,Microsector 2 (Turn 1): brake_mean 1.89 % below your reference lap.
+2,Turn 1,brake_duration,s,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,Microsector 2 (Turn 1): keep brake_duration at your reference lap.
+2,Turn 1,abs_steer_mean,deg,54.07000000000001,47.28,6.790000000000006,0.41352009744214424,55.595000000000006,52.8325,69.0375,50.52,Microsector 2 (Turn 1): abs_steer_mean 6.79 deg above your reference lap.
+2,Turn 1,throttle_duration,,3.8247234414560958,5.605,-1.7802765585439047,-0.5780118696571119,0.23704700867375986,0.0,3.7735425810920717,0.0,Microsector 2 (Turn 1): throttle_duration 1.78 below your reference lap.
+2,Turn 1,abs_steer_max,deg,64.47,62.07,2.3999999999999986,0.09642426677380471,73.0,64.47,98.37,73.48,Microsector 2 (Turn 1): abs_steer_max 2.4 deg above your reference lap.
+2,Turn 1,brake_length,,36.89257271880003,0.0,36.89257271880003,,0.0,0.0,0.0,0.0,Microsector 2 (Turn 1): brake_length 36.9 above your reference lap.
+2,Turn 1,steering_reversal_rate,,1.84,2.0,-0.15999999999999992,-0.3298969072164946,1.8,1.6964844660253047,1.84,1.71,Microsector 2 (Turn 1): steering_reversal_rate 0.16 below your reference lap.
+2,Turn 1,steer_peak_time,,3.3831991395950127,6.919,-3.535800860404987,-3.759490548011685,4.054,3.886,4.5654704432126705,5.301,Microsector 2 (Turn 1): steer_peak_time 3.54 below your reference lap.
+2,Turn 1,throttle_release,,180.0,244.0,-64.0,-0.4555160142348754,24.717821064141717,0.0,180.0,0.0,Microsector 2 (Turn 1): throttle_release 64 below your reference lap.
+3,Str 1-2,throttle_mean,%,71.0,70.0,1.0,0.14285714285714285,71.0,69.0,71.58603625763737,67.0,Microsector 3 (Str 1-2): throttle_mean 1 % above your reference lap.
+3,Str 1-2,brake_mean,%,30.0,23.0,7.0,1.0,31.917448869245717,30.0,32.0,31.0,Microsector 3 (Str 1-2): brake_mean 7 % above your reference lap.
+3,Str 1-2,brake_duration,s,4.210428402214099,2.625,1.5854284022140988,1.8762466298391698,3.22,2.64,3.54,2.92,Microsector 3 (Str 1-2): brake_duration 1.59 s above your reference lap.
+3,Str 1-2,abs_steer_mean,deg,13.49,9.35,4.140000000000001,1.470692717584371,12.12,12.03,13.01,10.66,Microsector 3 (Str 1-2): abs_steer_mean 4.14 deg above your reference lap.
+3,Str 1-2,throttle_duration,,0.45883819305501405,0.105,0.35383819305501407,0.0631853916169668,3.6900329697100362,0.0,5.859999999999999,4.78,Microsector 3 (Str 1-2): throttle_duration 0.354 above your reference lap.
+3,Str 1-2,abs_steer_max,deg,33.68,39.88,-6.200000000000003,-0.4758250191864929,25.015,22.152002562602302,33.68,34.26,Microsector 3 (Str 1-2): abs_steer_max 6.2 deg below your reference lap.
+3,Str 1-2,brake_length,,113.0,94.0,19.0,0.7916666666666666,106.45305046326925,101.75,113.0,99.0,Microsector 3 (Str 1-2): brake_length 19 above your reference lap.
+3,Str 1-2,steering_reversal_rate,,0.0,0.01,-0.01,-0.5,0.01,0.0,0.01,0.01,Microsector 3 (Str 1-2): steering_reversal_rate 0.01 below your reference lap.
+3,Str 1-2,steer_peak_time,,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,Microsector 3 (Str 1-2): keep steer_peak_time at your reference lap.
+3,Str 1-2,throttle_release,,0.0,5.0,-5.0,-0.01984126984126984,223.30969874804293,0.0,267.5,215.0,Microsector 3 (Str 1-2): throttle_release 5 below your reference lap.
+4,Turn 2,throttle_mean,%,65.0,43.0,22.0,2.75,63.0,62.0,65.0,58.0,Microsector 4 (Turn 2): throttle_mean 22 % above your reference lap.
+4,Turn 2,brake_mean,%,19.0,15.0,4.0,0.6153846153846154,9.621415928869794,6.766210576805434,16.5,8.0,Microsector 4 (Turn 2): brake_mean 4 % above your reference lap.
+4,Turn 2,brake_duration,s,0.0,0.405,-0.405,,0.0,0.0,0.0,0.0,Microsector 4 (Turn 2): brake_duration 0.405 s below your reference lap.
+4,Turn 2,abs_steer_mean,deg,62.98,66.74,-3.759999999999998,-0.26581831035701653,66.25,62.98,69.38254121596624,69.84,Microsector 4 (Turn 2): abs_steer_mean 3.76 deg below your reference lap.
+4,Turn 2,throttle_duration,,5.94,0.0,5.94,1.0175588865096359,5.94,5.695,5.9750000000000005,5.74,Microsector 4 (Turn 2): throttle_duration 5.94 above your reference lap.
+4,Turn 2,abs_steer_max,deg,188.31,111.2,77.11,1.5895691609977327,167.905,158.69,185.49215236199274,137.9,Microsector 4 (Turn 2): abs_steer_max 77.1 deg above your reference lap.
+4,Turn 2,brake_length,,0.0,8.0,-8.0,,0.0,0.0,0.0,0.0,Microsector 4 (Turn 2): brake_length 8 below your reference lap.
+4,Turn 2,steering_reversal_rate,,1.941779378015541,3.03,-1.0882206219844588,-2.8637384789064715,1.92,1.53,2.34,2.58,Microsector 4 (Turn 2): steering_reversal_rate 1.09 below your reference lap.
+4,Turn 2,steer_peak_time,,13.326,14.879,-1.552999999999999,-1.4554826616682275,13.326,12.934,13.56,13.882,Microsector 4 (Turn 2): steer_peak_time 1.55 below your reference lap.
+4,Turn 2,throttle_release,,192.0,0.0,192.0,1.0607734806629834,192.0,183.5,195.0,180.0,Microsector 4 (Turn 2): throttle_release 192 above your reference lap.
+5,Str 2-3,throttle_mean,%,86.00103304548833,96.0,-9.998966954511673,-1.0525228373170181,85.0,82.2337767090624,87.0,82.0,Microsector 5 (Str 2-3): throttle_mean 10 % below your reference lap.
+5,Str 2-3,brake_mean,%,11.0,1.0,10.0,1.25,13.749575351482237,11.0,15.000000000000002,13.0,Microsector 5 (Str 2-3): brake_mean 10 % above your reference lap.
+5,Str 2-3,brake_duration,s,2.0,0.0,2.0,1.3793103448275863,1.6,1.28,2.0,0.92,Microsector 5 (Str 2-3): brake_duration 2 s above your reference lap.
+5,Str 2-3,abs_steer_mean,deg,33.07,11.78,21.29,4.245264207377868,28.165,21.678101879210445,33.835,18.75,Microsector 5 (Str 2-3): abs_steer_mean 21.3 deg above your reference lap.
+5,Str 2-3,throttle_duration,,0.33332823938571954,5.905,-5.571671760614281,,0.0,0.0,0.0,0.0,Microsector 5 (Str 2-3): throttle_duration 5.57 below your reference lap.
+5,Str 2-3,abs_steer_max,deg,60.42,16.68,43.74,3.961956521739131,48.868735846105324,37.335,60.42,32.63,Microsector 5 (Str 2-3): abs_steer_max 43.7 deg above your reference lap.
+5,Str 2-3,brake_length,,79.87193222561893,0.0,79.87193222561893,1.439133913975116,62.0,49.24999999999999,75.68276092819582,37.0,Microsector 5 (Str 2-3): brake_length 79.9 above your reference lap.
+5,Str 2-3,steering_reversal_rate,,0.31,0.02,0.29,7.249999999999999,0.31,0.07156731253505808,0.3996223738002129,0.02,Microsector 5 (Str 2-3): steering_reversal_rate 0.29 above your reference lap.
+5,Str 2-3,steer_peak_time,,0.0,19.729,-19.729,,0.0,0.0,0.0,0.0,Microsector 5 (Str 2-3): steer_peak_time 19.7 below your reference lap.
+5,Str 2-3,throttle_release,,0.0,177.0,-177.0,,0.0,0.0,0.0,0.0,Microsector 5 (Str 2-3): throttle_release 177 below your reference lap.
+6,Turn 3,throttle_mean,%,65.0,49.0,16.0,1.6,65.0,63.0,65.0,62.0,Microsector 6 (Turn 3): throttle_mean 16 % above your reference lap.
+6,Turn 3,brake_mean,%,12.0,18.0,-6.0,-1.0,12.0,10.0,12.0,10.0,Microsector 6 (Turn 3): brake_mean 6 % below your reference lap.
+6,Turn 3,brake_duration,s,0.0,1.99,-1.99,-1.3006535947712419,0.0,0.0,0.10976587676614302,0.0,Microsector 6 (Turn 3): brake_duration 1.99 s below your reference lap.
+6,Turn 3,abs_steer_mean,deg,32.1,41.73,-9.629999999999995,-0.9856704196519959,34.16,32.98,39.23,39.8,Microsector 6 (Turn 3): abs_steer_mean 9.63 deg below your reference lap.
+6,Turn 3,throttle_duration,,0.0,0.535,-0.535,,0.0,0.0,0.0,0.0,Microsector 6 (Turn 3): throttle_duration 0.535 below your reference lap.
+6,Turn 3,abs_steer_max,deg,64.38,79.98,-15.600000000000009,-0.6099706744868034,74.40841219549648,65.38652743040223,80.33,80.62,Microsector 6 (Turn 3): abs_steer_max 15.6 deg below your reference lap.
+6,Turn 3,brake_length,,0.0,70.0,-70.0,-1.206896551724138,0.0,0.0,0.0,0.0,Microsector 6 (Turn 3): brake_length 70 below your reference lap.
+6,Turn 3,steering_reversal_rate,,1.12,1.25,-0.1299999999999999,-0.30952380952380915,1.1508739802393197,1.12,1.3425,1.4,Microsector 6 (Turn 3): steering_reversal_rate 0.13 below your reference lap.
+6,Turn 3,steer_peak_time,,21.060295435503335,24.404,-3.343704564496665,-3.238454784016133,21.6,20.934,21.888103794490625,22.303,Microsector 6 (Turn 3): steer_peak_time 3.34 below your reference lap.
+6,Turn 3,throttle_release,,0.0,14.0,-14.0,,0.0,0.0,0.0,0.0,Microsector 6 (Turn 3): throttle_release 14 below your reference lap.
+7,Str 3-4,throttle_mean,%,77.0,68.0,9.0,1.3846153846153846,76.0,76.0,77.0,72.0,Microsector 7 (Str 3-4): throttle_mean 9 % above your reference lap.
+7,Str 3-4,brake_mean,%,18.0,13.0,5.0,0.8333333333333334,18.770720975005506,17.185388791400456,22.0,17.0,Microsector 7 (Str 3-4): brake_mean 5 % above your reference lap.
+7,Str 3-4,brake_duration,s,2.5545362676201337,1.77,0.7845362676201337,1.0425731131164568,2.52,2.0,2.74,1.98,Microsector 7 (Str 3-4): brake_duration 0.785 s above your reference lap.
+7,Str 3-4,abs_steer_mean,deg,8.310751482905488,8.44,-0.12924851709451168,-0.0559517390019531,13.01,11.32,13.890909792502445,11.73,Microsector 7 (Str 3-4): abs_steer_mean 0.129 deg below your reference lap.
+7,Str 3-4,throttle_duration,,6.66,0.105,6.555,0.9438444924406048,6.66,5.111922455523947,7.242947140589305,6.12,Microsector 7 (Str 3-4): throttle_duration 6.55 above your reference lap.
+7,Str 3-4,abs_steer_max,deg,44.23,25.29,18.939999999999998,1.2801622169651907,44.23,36.65,52.87,41.53,Microsector 7 (Str 3-4): abs_steer_max 18.9 deg above your reference lap.
+7,Str 3-4,brake_length,,106.0,71.0,35.0,1.2280701754385965,98.11257905038387,86.5,110.0,83.0,Microsector 7 (Str 3-4): brake_length 35 above your reference lap.
+7,Str 3-4,steering_reversal_rate,,0.08,0.0,0.08,2.666666666666667,0.06,0.0275,0.08,0.01,Microsector 7 (Str 3-4): steering_reversal_rate 0.08 above your reference lap.
+7,Str 3-4,steer_peak_time,,0.0,31.304,-31.304,,0.0,0.0,0.0,0.0,Microsector 7 (Str 3-4): steer_peak_time 31.3 below your reference lap.
+7,Str 3-4,throttle_release,,312.4246375903334,4.0,308.4246375903334,1.1034870754573647,283.0,276.5,316.0,243.0,Microsector 7 (Str 3-4): throttle_release 308 above your reference lap.
+8,Turn 4,throttle_mean,%,68.0,51.0,17.0,1.7,68.0,67.0,72.0,61.0,Microsector 8 (Turn 4): throttle_mean 17 % above your reference lap.
+8,Turn 4,brake_mean,%,6.0,1.0,5.0,1.25,5.0,3.1663123422247224,5.520928127953383,3.0,Microsector 8 (Turn 4): brake_mean 5 % above your reference lap.
+8,Turn 4,brake_duration,s,0.0,0.65,-0.65,,0.0,0.0,0.0,0.0,Microsector 8 (Turn 4): brake_duration 0.65 s below your reference lap.
+8,Turn 4,abs_steer_mean,deg,36.64,45.19,-8.549999999999997,-0.675889328063241,36.64,35.26,46.970382985291394,49.74,Microsector 8 (Turn 4): abs_steer_mean 8.55 deg below your reference lap.
+8,Turn 4,throttle_duration,,0.0,1.055,-1.055,-26.374999999999996,0.0,0.0,0.0,0.0,Microsector 8 (Turn 4): throttle_duration 1.05 below your reference lap.
+8,Turn 4,abs_steer_max,deg,63.30645367888079,78.33,-15.023546321119206,-0.5268646789801582,67.59,66.14812762424276,74.9510718063074,83.94,Microsector 8 (Turn 4): abs_steer_max 15 deg below your reference lap.
+8,Turn 4,brake_length,,0.0,20.0,-20.0,,0.0,0.0,0.0,0.0,Microsector 8 (Turn 4): brake_length 20 below your reference lap.
+8,Turn 4,steering_reversal_rate,,0.97,1.15,-0.17999999999999994,-0.2950819672131147,1.54,1.26,1.9499999999999997,1.83,Microsector 8 (Turn 4): steering_reversal_rate 0.18 below your reference lap.
+8,Turn 4,steer_peak_time,,31.746,36.504,-4.757999999999999,-2.3432652056143763,30.633999999999997,30.340249999999997,31.7245,32.231,Microsector 8 (Turn 4): steer_peak_time 4.76 below your reference lap.
+8,Turn 4,throttle_release,,0.0,30.0,-30.0,-30.0,0.0,0.0,5.0,0.0,Microsector 8 (Turn 4): throttle_release 30 below your reference lap.
+9,Str 4-5,throttle_mean,%,92.0,84.0,8.0,2.6666666666666665,92.0,92.0,92.0,90.0,Microsector 9 (Str 4-5): throttle_mean 8 % above your reference lap.
+9,Str 4-5,brake_mean,%,5.531131698197908,8.0,-2.4688683018020923,-1.2344341509010461,6.0,5.758156581223821,6.0,6.0,Microsector 9 (Str 4-5): brake_mean 2.47 % below your reference lap.
+9,Str 4-5,brake_duration,s,1.86,2.175,-0.3149999999999997,-0.17597765363128476,1.1099999999999999,0.98,1.7650000000000001,1.3,Microsector 9 (Str 4-5): brake_duration 0.315 s below your reference lap.
+9,Str 4-5,abs_steer_mean,deg,5.26,4.86,0.39999999999999947,0.5263157894736831,5.115,4.93,5.26,5.11,Microsector 9 (Str 4-5): abs_steer_mean 0.4 deg above your reference lap.
+9,Str 4-5,throttle_duration,,15.0,0.115,14.885,9.603225806451618,14.52,13.975000000000001,15.0,13.88,Microsector 9 (Str 4-5): throttle_duration 14.9 above your reference lap.
+9,Str 4-5,abs_steer_max,deg,53.5669122517325,22.28,31.286912251732495,2.715877799629556,39.3654192597627,37.05,41.39702706154157,28.76,Microsector 9 (Str 4-5): abs_steer_max 31.3 deg above your reference lap.
+9,Str 4-5,brake_length,,140.5100498855115,115.0,25.510049885511506,0.2603066314848113,66.5,57.0,101.0,72.0,Microsector 9 (Str 4-5): brake_length 25.5 above your reference lap.
+9,Str 4-5,steering_reversal_rate,,0.01,0.0,0.01,,0.01,0.0,0.0175,0.0,Microsector 9 (Str 4-5): steering_reversal_rate 0.01 above your reference lap.
+9,Str 4-5,steer_peak_time,,0.0,48.659,-48.659,-1.0806267141921226,0.0,0.0,0.0,0.0,Microsector 9 (Str 4-5): steer_peak_time 48.7 below your reference lap.
+9,Str 4-5,throttle_release,,717.9999999999999,8.0,709.9999999999999,10.070921985815602,699.5,681.0,716.2499999999999,663.0,Microsector 9 (Str 4-5): throttle_release 710 above your reference lap.
+10,Turn 5,throttle_mean,%,61.0,60.0,1.0,0.06896551724137931,61.0,58.02622543631146,67.9072768573301,54.0,Microsector 10 (Turn 5): throttle_mean 1 % above your reference lap.
+10,Turn 5,brake_mean,%,5.0,2.0,3.0,0.5,4.0,3.0,5.0,3.0,Microsector 10 (Turn 5): brake_mean 3 % above your reference lap.
+10,Turn 5,brake_duration,s,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,Microsector 10 (Turn 5): keep brake_duration at your reference lap.
+10,Turn 5,abs_steer_mean,deg,60.13,31.18,28.950000000000003,1.5981231024013254,53.03,51.03510175570536,60.13,46.43,Microsector 10 (Turn 5): abs_steer_mean 29 deg above your reference lap.
+10,Turn 5,throttle_duration,,0.0,0.47,-0.47,-0.5465116279069767,0.0,0.0,1.533835058650125,0.0,Microsector 10 (Turn 5): throttle_duration 0.47 below your reference lap.
+10,Turn 5,abs_steer_max,deg,75.39,47.66,27.730000000000004,1.1950010773540187,71.41999999999999,64.69,75.3375,69.08,Microsector 10 (Turn 5): abs_steer_max 27.7 deg above your reference lap.
+10,Turn 5,brake_length,,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,Microsector 10 (Turn 5): keep brake_length at your reference lap.
+10,Turn 5,steering_reversal_rate,,1.5275733068760116,0.74,0.7875733068760116,1.2702795272193734,1.68,1.4925000000000002,1.68,1.15,Microsector 10 (Turn 5): steering_reversal_rate 0.788 above your reference lap.
+10,Turn 5,steer_peak_time,,46.306,51.354,-5.048000000000002,-0.10357208806089582,45.883158410895945,45.359750000000005,47.039786874104834,47.134,Microsector 10 (Turn 5): steer_peak_time 5.05 below your reference lap.
+10,Turn 5,throttle_release,,0.0,18.0,-18.0,-0.48,0.0,0.0,136.80987836539177,0.0,Microsector 10 (Turn 5): throttle_release 18 below your reference lap.
+11,Str 5-6,throttle_mean,%,84.47632826888949,70.0,14.476328268889489,1.6084809187654987,82.27579183233857,79.0,84.24597431388032,80.0,Microsector 11 (Str 5-6): throttle_mean 14.5 % above your reference lap.
+11,Str 5-6,brake_mean,%,18.0,16.0,2.0,0.3333333333333333,18.0,16.374213681810687,20.84001232056213,15.0,Microsector 11 (Str 5-6): brake_mean 2 % above your reference lap.
+11,Str 5-6,brake_duration,s,0.0,2.09,-2.09,-1.2459016393442621,0.0,0.0,0.0,1.085,Microsector 11 (Str 5-6): brake_duration 2.09 s below your reference lap.
+11,Str 5-6,abs_steer_mean,deg,10.54,5.39,5.1499999999999995,1.3825503355704698,10.54,10.159760063210253,15.6,8.06,Microsector 11 (Str 5-6): abs_steer_mean 5.15 deg above your reference lap.
+11,Str 5-6,throttle_duration,,0.0,0.105,-0.105,-0.020792079207920793,0.0,0.0,0.0,3.28,Microsector 11 (Str 5-6): throttle_duration 0.105 below your reference lap.
+11,Str 5-6,abs_steer_max,deg,45.99,18.94,27.05,1.3334976583682527,47.46,43.33594718420102,52.63,34.63,Microsector 11 (Str 5-6): abs_steer_max 27.1 deg above your reference lap.
+11,Str 5-6,brake_length,,10.909893949272607,86.0,-75.0901060507274,-0.9880277111937815,0.0,0.0,5.883807198255094,50.0,Microsector 11 (Str 5-6): brake_length 75.1 below your reference lap.
+11,Str 5-6,steering_reversal_rate,,0.03,0.0,0.03,0.21428571428571425,0.10845075925301437,0.02,0.57,0.01,Microsector 11 (Str 5-6): steering_reversal_rate 0.03 above your reference lap.
+11,Str 5-6,steer_peak_time,,0.0,53.669,-53.669,,0.0,0.0,0.0,0.0,Microsector 11 (Str 5-6): steer_peak_time 53.7 below your reference lap.
+11,Str 5-6,throttle_release,,0.0,5.0,-5.0,-0.020703933747412008,0.0,0.0,38.073610953795786,146.0,Microsector 11 (Str 5-6): throttle_release 5 below your reference lap.
+12,Turn 6,throttle_mean,%,69.0,60.0,9.0,0.6428571428571429,69.0,64.39420610341854,74.0,61.0,Microsector 12 (Turn 6): throttle_mean 9 % above your reference lap.
+12,Turn 6,brake_mean,%,8.0,7.0,1.0,0.14285714285714285,4.0,3.0,7.926096901291135,6.0,Microsector 12 (Turn 6): brake_mean 1 % above your reference lap.
+12,Turn 6,brake_duration,s,0.0,0.0,0.0,,0.04747599204452973,0.0,0.4,0.0,Microsector 12 (Turn 6): keep brake_duration at your reference lap.
+12,Turn 6,abs_steer_mean,deg,44.036087008266406,29.7,14.336087008266407,1.1328397477887322,45.02,44.85,48.145,44.27,Microsector 12 (Turn 6): abs_steer_mean 14.3 deg above your reference lap.
+12,Turn 6,throttle_duration,,7.06,0.29,6.77,,3.3323399393864785,0.0,7.06,0.0,Microsector 12 (Turn 6): throttle_duration 6.77 above your reference lap.
+12,Turn 6,abs_steer_max,deg,64.01,70.25,-6.239999999999995,-0.22563731694087838,63.239251089417394,59.77,66.72136586447462,79.08,Microsector 12 (Turn 6): abs_steer_max 6.24 deg below your reference lap.
+12,Turn 6,brake_length,,26.0,0.0,26.0,,15.5,0.0,26.0,0.0,Microsector 12 (Turn 6): brake_length 26 above your reference lap.
+12,Turn 6,steering_reversal_rate,,1.89,1.05,0.8399999999999999,1.5700934579439259,1.82,1.7,1.887292804496934,1.43,Microsector 12 (Turn 6): steering_reversal_rate 0.84 above your reference lap.
+12,Turn 6,steer_peak_time,,0.0,61.004,-61.004,-24.251242297753898,2.750420879920583,0.0,53.694,55.209,Microsector 12 (Turn 6): steer_peak_time 61 below your reference lap.
+12,Turn 6,throttle_release,,414.29627278128544,9.0,405.29627278128544,,218.75230230443958,0.0,366.5,0.0,Microsector 12 (Turn 6): throttle_release 405 above your reference lap.
+13,Str 6-7,throttle_mean,%,95.0,92.0,3.0,0.375,94.0,92.0,95.0,88.0,Microsector 13 (Str 6-7): throttle_mean 3 % above your reference lap.
+13,Str 6-7,brake_mean,%,6.0,4.0,2.0,0.4,6.555863273063094,6.0,7.989869238215448,8.0,Microsector 13 (Str 6-7): brake_mean 2 % above your reference lap.
+13,Str 6-7,brake_duration,s,0.049591832076573694,0.0,0.049591832076573694,0.04861944321232715,0.0,0.0,0.0,0.0,Microsector 13 (Str 6-7): brake_duration 0.0496 s above your reference lap.
+13,Str 6-7,abs_steer_mean,deg,19.92,16.34,3.580000000000002,1.8312020460358065,19.92,17.14194825457381,20.65,16.04,Microsector 13 (Str 6-7): abs_steer_mean 3.58 deg above your reference lap.
+13,Str 6-7,throttle_duration,,0.0,8.09,-8.09,-1.227617602427921,0.0,0.0,0.0,0.105,Microsector 13 (Str 6-7): throttle_duration 8.09 below your reference lap.
+13,Str 6-7,abs_steer_max,deg,52.01,25.42,26.589999999999996,3.3404522613065333,47.29,33.807500000000005,51.315,31.2,Microsector 13 (Str 6-7): abs_steer_max 26.6 deg above your reference lap.
+13,Str 6-7,brake_length,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 13 (Str 6-7): keep brake_length at your reference lap.
+13,Str 6-7,steering_reversal_rate,,0.13,0.0,0.13,2.166666666666667,0.13,0.06928216323432423,0.18999999999999997,0.01,Microsector 13 (Str 6-7): steering_reversal_rate 0.13 above your reference lap.
+13,Str 6-7,steer_peak_time,,0.0,64.704,-64.704,,0.0,0.0,0.0,0.0,Microsector 13 (Str 6-7): steer_peak_time 64.7 below your reference lap.
+13,Str 6-7,throttle_release,,0.0,344.0,-344.0,-1.1353135313531353,0.0,0.0,22.07688234101444,5.0,Microsector 13 (Str 6-7): throttle_release 344 below your reference lap.
+14,Turn 7,throttle_mean,%,59.0,23.0,36.0,2.769230769230769,59.0,59.0,62.0,59.0,Microsector 14 (Turn 7): throttle_mean 36 % above your reference lap.
+14,Turn 7,brake_mean,%,15.0,25.0,-10.0,-1.25,12.557910771576942,11.0,14.0,9.0,Microsector 14 (Turn 7): brake_mean 10 % below your reference lap.
+14,Turn 7,brake_duration,s,0.0,2.67,-2.67,,0.0,0.0,0.0,0.0,Microsector 14 (Turn 7): brake_duration 2.67 s below your reference lap.
+14,Turn 7,abs_steer_mean,deg,45.53,47.98,-2.4499999999999957,-0.16960886119764595,43.44,40.079578364946435,45.53,37.84,Microsector 14 (Turn 7): abs_steer_mean 2.45 deg below your reference lap.
+14,Turn 7,throttle_duration,,3.66,2.005,1.6550000000000002,0.41271820448877816,3.66,3.58,4.24,0.84,Microsector 14 (Turn 7): throttle_duration 1.66 above your reference lap.
+14,Turn 7,abs_steer_max,deg,57.92,145.0,-87.08,-3.615528337139297,65.03999999999999,57.92,74.1225,68.96,Microsector 14 (Turn 7): abs_steer_max 87.1 deg below your reference lap.
+14,Turn 7,brake_length,,0.0,112.0,-112.0,,0.0,0.0,0.0,0.0,Microsector 14 (Turn 7): brake_length 112 below your reference lap.
+14,Turn 7,steering_reversal_rate,,1.4120031808577598,1.54,-0.12799681914224026,-0.27233365774944746,1.2850000000000001,1.1951128235150072,1.43,1.12,Microsector 14 (Turn 7): steering_reversal_rate 0.128 below your reference lap.
+14,Turn 7,steer_peak_time,,59.966,69.404,-9.437999999999995,-0.1519843474480059,29.983,0.0,60.197,0.0,Microsector 14 (Turn 7): steer_peak_time 9.44 below your reference lap.
+14,Turn 7,throttle_release,,422.43039099626367,51.0,371.43039099626367,2.1469964797471888,170.5,149.75,214.0,32.0,Microsector 14 (Turn 7): throttle_release 371 above your reference lap.
+15,Str 7-8,throttle_mean,%,75.0,100.0,-25.0,-1.4285714285714286,73.0,67.0,75.0,70.0,Microsector 15 (Str 7-8): throttle_mean 25 % below your reference lap.
+15,Str 7-8,brake_mean,%,29.0,0.0,29.0,1.8125,30.33882687929268,28.18842695489577,31.0,24.0,Microsector 15 (Str 7-8): brake_mean 29 % above your reference lap.
+15,Str 7-8,brake_duration,s,2.34,0.0,2.34,1.276944065484311,1.9799999999999998,1.4008454414379286,2.185,0.0,Microsector 15 (Str 7-8): brake_duration 2.34 s above your reference lap.
+15,Str 7-8,abs_steer_mean,deg,18.807881626278547,2.88,15.927881626278548,2.971619706395252,14.14,12.52,18.64341121970891,9.48,Microsector 15 (Str 7-8): abs_steer_mean 15.9 deg above your reference lap.
+15,Str 7-8,throttle_duration,,0.0,5.885,-5.885,,0.0,0.0,0.0,0.0,Microsector 15 (Str 7-8): throttle_duration 5.88 below your reference lap.
+15,Str 7-8,abs_steer_max,deg,38.49628915409776,6.94,31.556289154097758,2.9588644307639718,23.355,20.840000000000003,36.99279474300433,20.67,Microsector 15 (Str 7-8): abs_steer_max 31.6 deg above your reference lap.
+15,Str 7-8,brake_length,,103.52025158991701,0.0,103.52025158991701,1.408438797141728,79.0,62.0,87.80224584099297,0.0,Microsector 15 (Str 7-8): brake_length 104 above your reference lap.
+15,Str 7-8,steering_reversal_rate,,0.3,0.02,0.27999999999999997,27.999999999999996,0.02,0.01,0.26759678122577824,0.01,Microsector 15 (Str 7-8): steering_reversal_rate 0.28 above your reference lap.
+15,Str 7-8,steer_peak_time,,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,Microsector 15 (Str 7-8): keep steer_peak_time at your reference lap.
+15,Str 7-8,throttle_release,,0.0,170.0,-170.0,,0.0,0.0,0.0,0.0,Microsector 15 (Str 7-8): throttle_release 170 below your reference lap.
+16,Turn 8,throttle_mean,%,63.0,48.0,15.0,1.3636363636363635,64.70357343033879,60.0,71.0,58.0,Microsector 16 (Turn 8): throttle_mean 15 % above your reference lap.
+16,Turn 8,brake_mean,%,14.484832346826684,13.0,1.4848323468266837,0.16498137186963152,10.0,10.0,14.000000000000002,12.0,Microsector 16 (Turn 8): brake_mean 1.48 % above your reference lap.
+16,Turn 8,brake_duration,s,0.0,0.44,-0.44,-0.27804107424960506,0.0,0.0,0.0,0.0,Microsector 16 (Turn 8): brake_duration 0.44 s below your reference lap.
+16,Turn 8,abs_steer_mean,deg,38.33,35.93,2.3999999999999986,0.20469083155650306,38.33,29.03,42.7189366231348,39.96,Microsector 16 (Turn 8): abs_steer_mean 2.4 deg above your reference lap.
+16,Turn 8,throttle_duration,,0.0,1.975,-1.975,,0.0,0.0,0.0,0.0,Microsector 16 (Turn 8): throttle_duration 1.98 below your reference lap.
+16,Turn 8,abs_steer_max,deg,78.35,69.32,9.030000000000001,0.322039942938659,77.7804187616635,61.526495265576784,79.53901583258178,84.64,Microsector 16 (Turn 8): abs_steer_max 9.03 deg above your reference lap.
+16,Turn 8,brake_length,,0.0,13.0,-13.0,-0.20967741935483872,0.0,0.0,22.364308393824466,0.0,Microsector 16 (Turn 8): brake_length 13 below your reference lap.
+16,Turn 8,steering_reversal_rate,,1.36,0.97,0.3900000000000001,0.7222222222222227,1.3254461428852888,1.0,1.36,1.41,Microsector 16 (Turn 8): steering_reversal_rate 0.39 above your reference lap.
+16,Turn 8,steer_peak_time,,68.086,76.669,-8.582999999999998,-2.4756273435246614,67.40623982551179,66.70949999999999,68.086,69.493,Microsector 16 (Turn 8): steer_peak_time 8.58 below your reference lap.
+16,Turn 8,throttle_release,,0.0,58.0,-58.0,,0.0,0.0,0.0,0.0,Microsector 16 (Turn 8): throttle_release 58 below your reference lap.
+17,Str 8-9,throttle_mean,%,88.0,93.0,-5.0,-1.0,86.29253543466768,86.0,88.0,86.0,Microsector 17 (Str 8-9): throttle_mean 5 % below your reference lap.
+17,Str 8-9,brake_mean,%,13.0,4.0,9.0,2.25,13.0,11.11898126066333,13.0,12.0,Microsector 17 (Str 8-9): brake_mean 9 % above your reference lap.
+17,Str 8-9,brake_duration,s,1.9839679284125205,0.0,1.9839679284125205,2.755511011684057,1.69,1.54,1.7599999999999998,1.84,Microsector 17 (Str 8-9): brake_duration 1.98 s above your reference lap.
+17,Str 8-9,abs_steer_mean,deg,3.06,2.46,0.6000000000000001,0.48192771084337355,2.965,2.6224999999999996,3.06,3.12,Microsector 17 (Str 8-9): abs_steer_mean 0.6 deg above your reference lap.
+17,Str 8-9,throttle_duration,,8.86,0.105,8.754999999999999,1.0397862232779096,8.86,8.12796774866496,9.305,7.98,Microsector 17 (Str 8-9): throttle_duration 8.75 above your reference lap.
+17,Str 8-9,abs_steer_max,deg,37.39933370881897,11.74,25.65933370881897,2.0164505861547326,30.92,29.49,38.57733342720474,24.54,Microsector 17 (Str 8-9): abs_steer_max 25.7 deg above your reference lap.
+17,Str 8-9,brake_length,,83.23251686736963,0.0,83.23251686736963,2.920439188328759,82.0,78.0,83.0,85.0,Microsector 17 (Str 8-9): brake_length 83.2 above your reference lap.
+17,Str 8-9,steering_reversal_rate,,0.0,0.0,0.0,,0.0,0.0,0.01,0.0,Microsector 17 (Str 8-9): keep steering_reversal_rate at your reference lap.
+17,Str 8-9,steer_peak_time,,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,Microsector 17 (Str 8-9): keep steer_peak_time at your reference lap.
+17,Str 8-9,throttle_release,,394.0,6.0,388.0,1.0718232044198894,394.0,374.0,409.0,350.0,Microsector 17 (Str 8-9): throttle_release 388 above your reference lap.
+18,Turn 9,throttle_mean,%,60.0,38.0,22.0,1.8333333333333333,60.0,53.25771067224484,61.0,52.0,Microsector 18 (Turn 9): throttle_mean 22 % above your reference lap.
+18,Turn 9,brake_mean,%,8.0,19.0,-11.0,-1.8333333333333333,6.7112353356628365,3.0,8.0,10.0,Microsector 18 (Turn 9): brake_mean 11 % below your reference lap.
+18,Turn 9,brake_duration,s,0.0,1.955,-1.955,,0.0,0.0,0.0,0.0,Microsector 18 (Turn 9): brake_duration 1.96 s below your reference lap.
+18,Turn 9,abs_steer_mean,deg,42.14,42.77,-0.6300000000000026,-0.043373493975903774,42.14,39.21,56.6,47.69,Microsector 18 (Turn 9): abs_steer_mean 0.63 deg below your reference lap.
+18,Turn 9,throttle_duration,,0.0,0.405,-0.405,-4.05,0.0,0.0,0.0,0.0,Microsector 18 (Turn 9): throttle_duration 0.405 below your reference lap.
+18,Turn 9,abs_steer_max,deg,56.91,61.59,-4.680000000000007,-0.17835365853658566,59.92,56.91,60.233432435239436,74.22,Microsector 18 (Turn 9): abs_steer_max 4.68 deg below your reference lap.
+18,Turn 9,brake_length,,0.0,88.0,-88.0,,0.0,0.0,0.0,0.0,Microsector 18 (Turn 9): brake_length 88 below your reference lap.
+18,Turn 9,steering_reversal_rate,,1.150056269053047,1.11,0.04005626905304682,0.08345056052718089,1.2,0.97,1.4477546495815845,1.33,Microsector 18 (Turn 9): steering_reversal_rate 0.0401 above your reference lap.
+18,Turn 9,steer_peak_time,,77.466,92.954,-15.488,-3.583526145303098,77.6,77.466,78.15175,80.449,Microsector 18 (Turn 9): steer_peak_time 15.5 below your reference lap.
+18,Turn 9,throttle_release,,0.0,14.0,-14.0,-3.5,0.0,0.0,3.0,0.0,Microsector 18 (Turn 9): throttle_release 14 below your reference lap.
+19,Str 0-1 (Start),throttle_mean,%,100.0,100.0,0.0,,100.0,100.0,100.0,100.0,Microsector 19 (Str 0-1 (Start)): keep throttle_mean at your reference lap.
+19,Str 0-1 (Start),brake_mean,%,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,Microsector 19 (Str 0-1 (Start)): keep brake_mean at your reference lap.
+19,Str 0-1 (Start),brake_duration,s,3.002366074204241,0.0,3.002366074204241,1.571919410578136,2.02,2.02,2.778765863607793,2.04,Microsector 19 (Str 0-1 (Start)): brake_duration 3 s above your reference lap.
+19,Str 0-1 (Start),abs_steer_mean,deg,16.16,13.81,2.3499999999999996,2.292682926829267,15.74,14.785022380060674,15.89,14.41,Microsector 19 (Str 0-1 (Start)): abs_steer_mean 2.35 deg above your reference lap.
+19,Str 0-1 (Start),throttle_duration,,0.007389908086801708,0.0,0.007389908086801708,,0.0,0.0,0.0,0.0,Microsector 19 (Str 0-1 (Start)): throttle_duration 0.00739 above your reference lap.
+19,Str 0-1 (Start),abs_steer_max,deg,50.51,30.1,20.409999999999997,1.9291115311909262,50.51,48.849999999999994,57.8125,38.9,Microsector 19 (Str 0-1 (Start)): abs_steer_max 20.4 deg above your reference lap.
+19,Str 0-1 (Start),brake_length,,145.0,0.0,145.0,1.6666666666666667,104.99999999999999,104.0,140.75,104.0,Microsector 19 (Str 0-1 (Start)): brake_length 145 above your reference lap.
+19,Str 0-1 (Start),steering_reversal_rate,,1.24,0.0,1.24,2.339622641509434,0.71,0.6279561032279066,1.0125,0.25,Microsector 19 (Str 0-1 (Start)): steering_reversal_rate 1.24 above your reference lap.
+19,Str 0-1 (Start),steer_peak_time,,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,Microsector 19 (Str 0-1 (Start)): keep steer_peak_time at your reference lap.
+19,Str 0-1 (Start),throttle_release,,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,Microsector 19 (Str 0-1 (Start)): keep throttle_release at your reference lap.

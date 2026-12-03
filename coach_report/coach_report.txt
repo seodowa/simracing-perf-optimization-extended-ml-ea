@@ -1,0 +1,241 @@
+Coaching report for driver D_071 (prototype, Section III.G.8)
+
+Laps used: 8 of 8.
+All your inputs lie inside the range of the training laps.
+
+Your reference lap (D_071|Lap 2, recorded 96.094 s) is predicted at 96.846 s from a start of 219.3 km/h.
+The optimized lap (seed 24) is predicted at 85.907 s: a gain of 10.940 s.
+
+Where to gain time (largest predicted gain first):
+  Microsector 14 Turn 7               +1.194 s
+  Microsector 15 Str 7-8              +1.117 s
+  Microsector 16 Turn 8               +1.046 s
+  Microsector  9 Str 4-5              +0.928 s
+  Microsector 18 Turn 9               +0.747 s
+  Microsector  7 Str 3-4              +0.691 s
+  Microsector 12 Turn 6               +0.653 s
+  Microsector 17 Str 8-9              +0.639 s
+  Microsector 10 Turn 5               +0.583 s
+  Microsector  8 Turn 4               +0.578 s
+  Microsector 19 Str 0-1 (Start)      +0.467 s
+  Microsector  6 Turn 3               +0.460 s
+  Microsector  4 Turn 2               +0.390 s
+  Microsector  1 Str 0-1 (End)        +0.342 s
+  Microsector 13 Str 6-7              +0.305 s
+  Microsector 11 Str 5-6              +0.299 s
+  Microsector  2 Turn 1               +0.254 s
+  Microsector  5 Str 2-3              +0.129 s
+  Microsector  3 Str 1-2              +0.118 s  (within model error)
+
+What to change, by microsector:
+  Microsector 14 (Turn 7), predicted gain +1.194 s
+    - Microsector 14 (Turn 7): throttle_mean 36 % above your reference lap.
+    - Microsector 14 (Turn 7): brake_mean 10 % below your reference lap.
+    - Microsector 14 (Turn 7): brake_duration 2.67 s below your reference lap.
+    - Microsector 14 (Turn 7): abs_steer_mean 2.45 deg below your reference lap.
+    - Microsector 14 (Turn 7): throttle_duration 1.66 above your reference lap.
+    - Microsector 14 (Turn 7): abs_steer_max 87.1 deg below your reference lap.
+    - Microsector 14 (Turn 7): brake_length 112 below your reference lap.
+    - Microsector 14 (Turn 7): steering_reversal_rate 0.128 below your reference lap.
+    - Microsector 14 (Turn 7): steer_peak_time 9.44 below your reference lap.
+    - Microsector 14 (Turn 7): throttle_release 371 above your reference lap.
+  Microsector 15 (Str 7-8), predicted gain +1.117 s
+    - Microsector 15 (Str 7-8): throttle_mean 25 % below your reference lap.
+    - Microsector 15 (Str 7-8): brake_mean 29 % above your reference lap.
+    - Microsector 15 (Str 7-8): brake_duration 2.34 s above your reference lap.
+    - Microsector 15 (Str 7-8): abs_steer_mean 15.9 deg above your reference lap.
+    - Microsector 15 (Str 7-8): throttle_duration 5.88 below your reference lap.
+    - Microsector 15 (Str 7-8): abs_steer_max 31.6 deg above your reference lap.
+    - Microsector 15 (Str 7-8): brake_length 104 above your reference lap.
+    - Microsector 15 (Str 7-8): steering_reversal_rate 0.28 above your reference lap.
+    - Microsector 15 (Str 7-8): keep steer_peak_time at your reference lap.
+    - Microsector 15 (Str 7-8): throttle_release 170 below your reference lap.
+  Microsector 16 (Turn 8), predicted gain +1.046 s
+    - Microsector 16 (Turn 8): throttle_mean 15 % above your reference lap.
+    - Microsector 16 (Turn 8): brake_mean 1.48 % above your reference lap.
+    - Microsector 16 (Turn 8): brake_duration 0.44 s below your reference lap.
+    - Microsector 16 (Turn 8): abs_steer_mean 2.4 deg above your reference lap.
+    - Microsector 16 (Turn 8): throttle_duration 1.98 below your reference lap.
+    - Microsector 16 (Turn 8): abs_steer_max 9.03 deg above your reference lap.
+    - Microsector 16 (Turn 8): brake_length 13 below your reference lap.
+    - Microsector 16 (Turn 8): steering_reversal_rate 0.39 above your reference lap.
+    - Microsector 16 (Turn 8): steer_peak_time 8.58 below your reference lap.
+    - Microsector 16 (Turn 8): throttle_release 58 below your reference lap.
+  Microsector 9 (Str 4-5), predicted gain +0.928 s
+    - Microsector 9 (Str 4-5): throttle_mean 8 % above your reference lap.
+    - Microsector 9 (Str 4-5): brake_mean 2.47 % below your reference lap.
+    - Microsector 9 (Str 4-5): brake_duration 0.315 s below your reference lap.
+    - Microsector 9 (Str 4-5): abs_steer_mean 0.4 deg above your reference lap.
+    - Microsector 9 (Str 4-5): throttle_duration 14.9 above your reference lap.
+    - Microsector 9 (Str 4-5): abs_steer_max 31.3 deg above your reference lap.
+    - Microsector 9 (Str 4-5): brake_length 25.5 above your reference lap.
+    - Microsector 9 (Str 4-5): steering_reversal_rate 0.01 above your reference lap.
+    - Microsector 9 (Str 4-5): steer_peak_time 48.7 below your reference lap.
+    - Microsector 9 (Str 4-5): throttle_release 710 above your reference lap.
+  Microsector 18 (Turn 9), predicted gain +0.747 s
+    - Microsector 18 (Turn 9): throttle_mean 22 % above your reference lap.
+    - Microsector 18 (Turn 9): brake_mean 11 % below your reference lap.
+    - Microsector 18 (Turn 9): brake_duration 1.96 s below your reference lap.
+    - Microsector 18 (Turn 9): abs_steer_mean 0.63 deg below your reference lap.
+    - Microsector 18 (Turn 9): throttle_duration 0.405 below your reference lap.
+    - Microsector 18 (Turn 9): abs_steer_max 4.68 deg below your reference lap.
+    - Microsector 18 (Turn 9): brake_length 88 below your reference lap.
+    - Microsector 18 (Turn 9): steering_reversal_rate 0.0401 above your reference lap.
+    - Microsector 18 (Turn 9): steer_peak_time 15.5 below your reference lap.
+    - Microsector 18 (Turn 9): throttle_release 14 below your reference lap.
+  Microsector 7 (Str 3-4), predicted gain +0.691 s
+    - Microsector 7 (Str 3-4): throttle_mean 9 % above your reference lap.
+    - Microsector 7 (Str 3-4): brake_mean 5 % above your reference lap.
+    - Microsector 7 (Str 3-4): brake_duration 0.785 s above your reference lap.
+    - Microsector 7 (Str 3-4): abs_steer_mean 0.129 deg below your reference lap.
+    - Microsector 7 (Str 3-4): throttle_duration 6.55 above your reference lap.
+    - Microsector 7 (Str 3-4): abs_steer_max 18.9 deg above your reference lap.
+    - Microsector 7 (Str 3-4): brake_length 35 above your reference lap.
+    - Microsector 7 (Str 3-4): steering_reversal_rate 0.08 above your reference lap.
+    - Microsector 7 (Str 3-4): steer_peak_time 31.3 below your reference lap.
+    - Microsector 7 (Str 3-4): throttle_release 308 above your reference lap.
+  Microsector 12 (Turn 6), predicted gain +0.653 s
+    - Microsector 12 (Turn 6): throttle_mean 9 % above your reference lap.
+    - Microsector 12 (Turn 6): brake_mean 1 % above your reference lap.
+    - Microsector 12 (Turn 6): keep brake_duration at your reference lap.
+    - Microsector 12 (Turn 6): abs_steer_mean 14.3 deg above your reference lap.
+    - Microsector 12 (Turn 6): throttle_duration 6.77 above your reference lap.
+    - Microsector 12 (Turn 6): abs_steer_max 6.24 deg below your reference lap.
+    - Microsector 12 (Turn 6): brake_length 26 above your reference lap.
+    - Microsector 12 (Turn 6): steering_reversal_rate 0.84 above your reference lap.
+    - Microsector 12 (Turn 6): steer_peak_time 61 below your reference lap.
+    - Microsector 12 (Turn 6): throttle_release 405 above your reference lap.
+  Microsector 17 (Str 8-9), predicted gain +0.639 s
+    - Microsector 17 (Str 8-9): throttle_mean 5 % below your reference lap.
+    - Microsector 17 (Str 8-9): brake_mean 9 % above your reference lap.
+    - Microsector 17 (Str 8-9): brake_duration 1.98 s above your reference lap.
+    - Microsector 17 (Str 8-9): abs_steer_mean 0.6 deg above your reference lap.
+    - Microsector 17 (Str 8-9): throttle_duration 8.75 above your reference lap.
+    - Microsector 17 (Str 8-9): abs_steer_max 25.7 deg above your reference lap.
+    - Microsector 17 (Str 8-9): brake_length 83.2 above your reference lap.
+    - Microsector 17 (Str 8-9): keep steering_reversal_rate at your reference lap.
+    - Microsector 17 (Str 8-9): keep steer_peak_time at your reference lap.
+    - Microsector 17 (Str 8-9): throttle_release 388 above your reference lap.
+  Microsector 10 (Turn 5), predicted gain +0.583 s
+    - Microsector 10 (Turn 5): throttle_mean 1 % above your reference lap.
+    - Microsector 10 (Turn 5): brake_mean 3 % above your reference lap.
+    - Microsector 10 (Turn 5): keep brake_duration at your reference lap.
+    - Microsector 10 (Turn 5): abs_steer_mean 29 deg above your reference lap.
+    - Microsector 10 (Turn 5): throttle_duration 0.47 below your reference lap.
+    - Microsector 10 (Turn 5): abs_steer_max 27.7 deg above your reference lap.
+    - Microsector 10 (Turn 5): keep brake_length at your reference lap.
+    - Microsector 10 (Turn 5): steering_reversal_rate 0.788 above your reference lap.
+    - Microsector 10 (Turn 5): steer_peak_time 5.05 below your reference lap.
+    - Microsector 10 (Turn 5): throttle_release 18 below your reference lap.
+  Microsector 8 (Turn 4), predicted gain +0.578 s
+    - Microsector 8 (Turn 4): throttle_mean 17 % above your reference lap.
+    - Microsector 8 (Turn 4): brake_mean 5 % above your reference lap.
+    - Microsector 8 (Turn 4): brake_duration 0.65 s below your reference lap.
+    - Microsector 8 (Turn 4): abs_steer_mean 8.55 deg below your reference lap.
+    - Microsector 8 (Turn 4): throttle_duration 1.05 below your reference lap.
+    - Microsector 8 (Turn 4): abs_steer_max 15 deg below your reference lap.
+    - Microsector 8 (Turn 4): brake_length 20 below your reference lap.
+    - Microsector 8 (Turn 4): steering_reversal_rate 0.18 below your reference lap.
+    - Microsector 8 (Turn 4): steer_peak_time 4.76 below your reference lap.
+    - Microsector 8 (Turn 4): throttle_release 30 below your reference lap.
+  Microsector 19 (Str 0-1 (Start)), predicted gain +0.467 s
+    - Microsector 19 (Str 0-1 (Start)): keep throttle_mean at your reference lap.
+    - Microsector 19 (Str 0-1 (Start)): keep brake_mean at your reference lap.
+    - Microsector 19 (Str 0-1 (Start)): brake_duration 3 s above your reference lap.
+    - Microsector 19 (Str 0-1 (Start)): abs_steer_mean 2.35 deg above your reference lap.
+    - Microsector 19 (Str 0-1 (Start)): throttle_duration 0.00739 above your reference lap.
+    - Microsector 19 (Str 0-1 (Start)): abs_steer_max 20.4 deg above your reference lap.
+    - Microsector 19 (Str 0-1 (Start)): brake_length 145 above your reference lap.
+    - Microsector 19 (Str 0-1 (Start)): steering_reversal_rate 1.24 above your reference lap.
+    - Microsector 19 (Str 0-1 (Start)): keep steer_peak_time at your reference lap.
+    - Microsector 19 (Str 0-1 (Start)): keep throttle_release at your reference lap.
+  Microsector 6 (Turn 3), predicted gain +0.460 s
+    - Microsector 6 (Turn 3): throttle_mean 16 % above your reference lap.
+    - Microsector 6 (Turn 3): brake_mean 6 % below your reference lap.
+    - Microsector 6 (Turn 3): brake_duration 1.99 s below your reference lap.
+    - Microsector 6 (Turn 3): abs_steer_mean 9.63 deg below your reference lap.
+    - Microsector 6 (Turn 3): throttle_duration 0.535 below your reference lap.
+    - Microsector 6 (Turn 3): abs_steer_max 15.6 deg below your reference lap.
+    - Microsector 6 (Turn 3): brake_length 70 below your reference lap.
+    - Microsector 6 (Turn 3): steering_reversal_rate 0.13 below your reference lap.
+    - Microsector 6 (Turn 3): steer_peak_time 3.34 below your reference lap.
+    - Microsector 6 (Turn 3): throttle_release 14 below your reference lap.
+  Microsector 4 (Turn 2), predicted gain +0.390 s
+    - Microsector 4 (Turn 2): throttle_mean 22 % above your reference lap.
+    - Microsector 4 (Turn 2): brake_mean 4 % above your reference lap.
+    - Microsector 4 (Turn 2): brake_duration 0.405 s below your reference lap.
+    - Microsector 4 (Turn 2): abs_steer_mean 3.76 deg below your reference lap.
+    - Microsector 4 (Turn 2): throttle_duration 5.94 above your reference lap.
+    - Microsector 4 (Turn 2): abs_steer_max 77.1 deg above your reference lap.
+    - Microsector 4 (Turn 2): brake_length 8 below your reference lap.
+    - Microsector 4 (Turn 2): steering_reversal_rate 1.09 below your reference lap.
+    - Microsector 4 (Turn 2): steer_peak_time 1.55 below your reference lap.
+    - Microsector 4 (Turn 2): throttle_release 192 above your reference lap.
+  Microsector 1 (Str 0-1 (End)), predicted gain +0.342 s
+    - Microsector 1 (Str 0-1 (End)): throttle_mean 22.3 % above your reference lap.
+    - Microsector 1 (Str 0-1 (End)): brake_mean 11 % above your reference lap.
+    - Microsector 1 (Str 0-1 (End)): brake_duration 2.43 s above your reference lap.
+    - Microsector 1 (Str 0-1 (End)): abs_steer_mean 8.02 deg above your reference lap.
+    - Microsector 1 (Str 0-1 (End)): throttle_duration 7.42 above your reference lap.
+    - Microsector 1 (Str 0-1 (End)): abs_steer_max 25.6 deg above your reference lap.
+    - Microsector 1 (Str 0-1 (End)): brake_length 122 above your reference lap.
+    - Microsector 1 (Str 0-1 (End)): steering_reversal_rate 0.0195 above your reference lap.
+    - Microsector 1 (Str 0-1 (End)): steer_peak_time 74.9 above your reference lap.
+    - Microsector 1 (Str 0-1 (End)): throttle_release 332 above your reference lap.
+  Microsector 13 (Str 6-7), predicted gain +0.305 s
+    - Microsector 13 (Str 6-7): throttle_mean 3 % above your reference lap.
+    - Microsector 13 (Str 6-7): brake_mean 2 % above your reference lap.
+    - Microsector 13 (Str 6-7): brake_duration 0.0496 s above your reference lap.
+    - Microsector 13 (Str 6-7): abs_steer_mean 3.58 deg above your reference lap.
+    - Microsector 13 (Str 6-7): throttle_duration 8.09 below your reference lap.
+    - Microsector 13 (Str 6-7): abs_steer_max 26.6 deg above your reference lap.
+    - Microsector 13 (Str 6-7): keep brake_length at your reference lap.
+    - Microsector 13 (Str 6-7): steering_reversal_rate 0.13 above your reference lap.
+    - Microsector 13 (Str 6-7): steer_peak_time 64.7 below your reference lap.
+    - Microsector 13 (Str 6-7): throttle_release 344 below your reference lap.
+  Microsector 11 (Str 5-6), predicted gain +0.299 s
+    - Microsector 11 (Str 5-6): throttle_mean 14.5 % above your reference lap.
+    - Microsector 11 (Str 5-6): brake_mean 2 % above your reference lap.
+    - Microsector 11 (Str 5-6): brake_duration 2.09 s below your reference lap.
+    - Microsector 11 (Str 5-6): abs_steer_mean 5.15 deg above your reference lap.
+    - Microsector 11 (Str 5-6): throttle_duration 0.105 below your reference lap.
+    - Microsector 11 (Str 5-6): abs_steer_max 27.1 deg above your reference lap.
+    - Microsector 11 (Str 5-6): brake_length 75.1 below your reference lap.
+    - Microsector 11 (Str 5-6): steering_reversal_rate 0.03 above your reference lap.
+    - Microsector 11 (Str 5-6): steer_peak_time 53.7 below your reference lap.
+    - Microsector 11 (Str 5-6): throttle_release 5 below your reference lap.
+  Microsector 2 (Turn 1), predicted gain +0.254 s
+    - Microsector 2 (Turn 1): throttle_mean 14 % above your reference lap.
+    - Microsector 2 (Turn 1): brake_mean 1.89 % below your reference lap.
+    - Microsector 2 (Turn 1): keep brake_duration at your reference lap.
+    - Microsector 2 (Turn 1): abs_steer_mean 6.79 deg above your reference lap.
+    - Microsector 2 (Turn 1): throttle_duration 1.78 below your reference lap.
+    - Microsector 2 (Turn 1): abs_steer_max 2.4 deg above your reference lap.
+    - Microsector 2 (Turn 1): brake_length 36.9 above your reference lap.
+    - Microsector 2 (Turn 1): steering_reversal_rate 0.16 below your reference lap.
+    - Microsector 2 (Turn 1): steer_peak_time 3.54 below your reference lap.
+    - Microsector 2 (Turn 1): throttle_release 64 below your reference lap.
+  Microsector 5 (Str 2-3), predicted gain +0.129 s
+    - Microsector 5 (Str 2-3): throttle_mean 10 % below your reference lap.
+    - Microsector 5 (Str 2-3): brake_mean 10 % above your reference lap.
+    - Microsector 5 (Str 2-3): brake_duration 2 s above your reference lap.
+    - Microsector 5 (Str 2-3): abs_steer_mean 21.3 deg above your reference lap.
+    - Microsector 5 (Str 2-3): throttle_duration 5.57 below your reference lap.
+    - Microsector 5 (Str 2-3): abs_steer_max 43.7 deg above your reference lap.
+    - Microsector 5 (Str 2-3): brake_length 79.9 above your reference lap.
+    - Microsector 5 (Str 2-3): steering_reversal_rate 0.29 above your reference lap.
+    - Microsector 5 (Str 2-3): steer_peak_time 19.7 below your reference lap.
+    - Microsector 5 (Str 2-3): throttle_release 177 below your reference lap.
+  Microsector 3 (Str 1-2), predicted gain +0.118 s
+    - Microsector 3 (Str 1-2): throttle_mean 1 % above your reference lap.
+    - Microsector 3 (Str 1-2): brake_mean 7 % above your reference lap.
+    - Microsector 3 (Str 1-2): brake_duration 1.59 s above your reference lap.
+    - Microsector 3 (Str 1-2): abs_steer_mean 4.14 deg above your reference lap.
+    - Microsector 3 (Str 1-2): throttle_duration 0.354 above your reference lap.
+    - Microsector 3 (Str 1-2): abs_steer_max 6.2 deg below your reference lap.
+    - Microsector 3 (Str 1-2): brake_length 19 above your reference lap.
+    - Microsector 3 (Str 1-2): steering_reversal_rate 0.01 below your reference lap.
+    - Microsector 3 (Str 1-2): keep steer_peak_time at your reference lap.
+    - Microsector 3 (Str 1-2): throttle_release 5 below your reference lap.
+
+These targets are judged by the surrogate model only and have not been tested by driving them in ACC.
