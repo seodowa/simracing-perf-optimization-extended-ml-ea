@@ -1,0 +1,4 @@
+tier,laps,drivers,lap_time_min,lap_time_mean,lap_time_max,laps_train,laps_test
+Fast,392,93,85.047,89.45679336734695,94.572,271,121
+Medium,273,85,94.742,99.87254945054944,105.799,190,83
+Slow,148,64,105.874,111.73755405405404,124.394,114,34

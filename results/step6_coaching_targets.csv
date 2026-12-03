@@ -1,0 +1,381 @@
+variant,median_run_seed,ms,ms_name,kpi,median_run_target,fast_median,difference_from_fast_median,all_runs_median,all_runs_q1,all_runs_q3,instruction
+independent,11,1,Str 0-1 (End),throttle_mean,54.0,48.0,6.0,51.37260832837967,50.25,56.280035703442,Microsector 1 (Str 0-1 (End)): throttle_mean 6 % above the fast-lap median.
+independent,11,1,Str 0-1 (End),brake_mean,37.0,31.0,6.0,32.5,29.935389201692317,36.34845901580735,Microsector 1 (Str 0-1 (End)): brake_mean 6 % above the fast-lap median.
+independent,11,1,Str 0-1 (End),brake_duration,2.14,2.335,-0.19499999999999984,1.95,1.78,2.23,Microsector 1 (Str 0-1 (End)): brake_duration 0.195 s below the fast-lap median.
+independent,11,1,Str 0-1 (End),abs_steer_mean,17.26,14.82,2.4400000000000013,17.49,15.39,18.5475,Microsector 1 (Str 0-1 (End)): abs_steer_mean 2.44 deg above the fast-lap median.
+independent,11,1,Str 0-1 (End),throttle_duration,7.640000000000001,1.52,6.120000000000001,7.92,7.7700000000000005,7.94,Microsector 1 (Str 0-1 (End)): throttle_duration 6.12 above the fast-lap median.
+independent,11,1,Str 0-1 (End),abs_steer_max,39.79,42.3,-2.509999999999998,55.459999999999994,47.2125,58.22999999999999,Microsector 1 (Str 0-1 (End)): abs_steer_max 2.51 deg below the fast-lap median.
+independent,11,1,Str 0-1 (End),brake_length,107.0,118.0,-11.0,103.44881231829618,95.0,115.0,Microsector 1 (Str 0-1 (End)): brake_length 11 below the fast-lap median.
+independent,11,1,Str 0-1 (End),steering_reversal_rate,0.16,0.01,0.15,0.06,0.01,0.13,Microsector 1 (Str 0-1 (End)): steering_reversal_rate 0.15 above the fast-lap median.
+independent,11,1,Str 0-1 (End),steer_peak_time,77.33477462521346,78.403,-1.0682253747865502,77.353,77.04925,77.8375,Microsector 1 (Str 0-1 (End)): steer_peak_time 1.07 below the fast-lap median.
+independent,11,1,Str 0-1 (End),throttle_release,363.54019894916854,67.0,296.54019894916854,358.99999999999994,355.0,366.1350497372921,Microsector 1 (Str 0-1 (End)): throttle_release 297 above the fast-lap median.
+independent,11,2,Turn 1,throttle_mean,61.0,61.0,0.0,62.0,57.0,65.0,Microsector 2 (Turn 1): keep throttle_mean at the fast-lap median.
+independent,11,2,Turn 1,brake_mean,0.0,2.0,-2.0,2.0,1.0,2.0,Microsector 2 (Turn 1): brake_mean 2 % below the fast-lap median.
+independent,11,2,Turn 1,brake_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 2 (Turn 1): keep brake_duration at the fast-lap median.
+independent,11,2,Turn 1,abs_steer_mean,47.6,50.52,-2.9200000000000017,51.42999999999999,51.01,56.219908787963206,Microsector 2 (Turn 1): abs_steer_mean 2.92 deg below the fast-lap median.
+independent,11,2,Turn 1,throttle_duration,0.0,0.0,0.0,0.0,0.0,0.06565116361142702,Microsector 2 (Turn 1): keep throttle_duration at the fast-lap median.
+independent,11,2,Turn 1,abs_steer_max,88.79,73.48,15.310000000000002,68.465,66.025,76.05524991912291,Microsector 2 (Turn 1): abs_steer_max 15.3 deg above the fast-lap median.
+independent,11,2,Turn 1,brake_length,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 2 (Turn 1): keep brake_length at the fast-lap median.
+independent,11,2,Turn 1,steering_reversal_rate,1.8200000000000003,1.71,0.11000000000000032,1.8200000000000003,1.7550000000000001,1.8200260619017672,Microsector 2 (Turn 1): steering_reversal_rate 0.11 above the fast-lap median.
+independent,11,2,Turn 1,steer_peak_time,4.401,5.301,-0.9000000000000004,4.1305,4.100602401910319,4.933750139465576,Microsector 2 (Turn 1): steer_peak_time 0.9 below the fast-lap median.
+independent,11,2,Turn 1,throttle_release,0.0,0.0,0.0,0.0,0.0,27.31397186718055,Microsector 2 (Turn 1): keep throttle_release at the fast-lap median.
+independent,11,3,Str 1-2,throttle_mean,67.0,67.0,0.0,67.0,66.0,69.0,Microsector 3 (Str 1-2): keep throttle_mean at the fast-lap median.
+independent,11,3,Str 1-2,brake_mean,32.0,31.0,1.0,29.28351666577752,28.000000000000004,34.0,Microsector 3 (Str 1-2): brake_mean 1 % above the fast-lap median.
+independent,11,3,Str 1-2,brake_duration,3.34,2.92,0.41999999999999993,2.8899999999999997,2.46,3.04,Microsector 3 (Str 1-2): brake_duration 0.42 s above the fast-lap median.
+independent,11,3,Str 1-2,abs_steer_mean,10.92,10.66,0.2599999999999998,11.18,10.9,12.56,Microsector 3 (Str 1-2): abs_steer_mean 0.26 deg above the fast-lap median.
+independent,11,3,Str 1-2,throttle_duration,5.019999999999999,4.78,0.23999999999999844,5.16,4.373590400078606,5.395,Microsector 3 (Str 1-2): throttle_duration 0.24 above the fast-lap median.
+independent,11,3,Str 1-2,abs_steer_max,35.35,34.26,1.0900000000000034,29.85,22.34407805170997,39.01,Microsector 3 (Str 1-2): abs_steer_max 1.09 deg above the fast-lap median.
+independent,11,3,Str 1-2,brake_length,111.0,99.0,12.0,102.0,88.0,105.87151046307869,Microsector 3 (Str 1-2): brake_length 12 above the fast-lap median.
+independent,11,3,Str 1-2,steering_reversal_rate,0.0982901969618921,0.01,0.08829019696189211,0.01,0.01,0.02,Microsector 3 (Str 1-2): steering_reversal_rate 0.0883 above the fast-lap median.
+independent,11,3,Str 1-2,steer_peak_time,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 3 (Str 1-2): keep steer_peak_time at the fast-lap median.
+independent,11,3,Str 1-2,throttle_release,232.0,215.0,17.0,243.0,230.5,253.5,Microsector 3 (Str 1-2): throttle_release 17 above the fast-lap median.
+independent,11,4,Turn 2,throttle_mean,61.0,58.0,3.0,61.65279661987113,58.61335776385609,62.0,Microsector 4 (Turn 2): throttle_mean 3 % above the fast-lap median.
+independent,11,4,Turn 2,brake_mean,7.0,8.0,-1.0,8.8256905738125,6.995282314034218,11.75,Microsector 4 (Turn 2): brake_mean 1 % below the fast-lap median.
+independent,11,4,Turn 2,brake_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 4 (Turn 2): keep brake_duration at the fast-lap median.
+independent,11,4,Turn 2,abs_steer_mean,81.38748569792409,69.84,11.547485697924088,69.66,67.86,74.48,Microsector 4 (Turn 2): abs_steer_mean 11.5 deg above the fast-lap median.
+independent,11,4,Turn 2,throttle_duration,5.74,5.74,0.0,5.58,3.681120757253499,5.9,Microsector 4 (Turn 2): keep throttle_duration at the fast-lap median.
+independent,11,4,Turn 2,abs_steer_max,154.53,137.9,16.629999999999995,135.14499999999998,129.13,166.82562386405766,Microsector 4 (Turn 2): abs_steer_max 16.6 deg above the fast-lap median.
+independent,11,4,Turn 2,brake_length,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 4 (Turn 2): keep brake_length at the fast-lap median.
+independent,11,4,Turn 2,steering_reversal_rate,2.39,2.58,-0.18999999999999995,2.3260036034201903,2.2442083836493394,2.57,Microsector 4 (Turn 2): steering_reversal_rate 0.19 below the fast-lap median.
+independent,11,4,Turn 2,steer_peak_time,13.841,13.882,-0.04100000000000037,13.493500000000001,13.1785,13.56,Microsector 4 (Turn 2): steer_peak_time 0.041 below the fast-lap median.
+independent,11,4,Turn 2,throttle_release,183.0,180.0,3.0,185.0,177.0,187.5,Microsector 4 (Turn 2): throttle_release 3 above the fast-lap median.
+independent,11,5,Str 2-3,throttle_mean,80.0,82.0,-2.0,81.0,78.0,82.0,Microsector 5 (Str 2-3): throttle_mean 2 % below the fast-lap median.
+independent,11,5,Str 2-3,brake_mean,16.0,13.0,3.0,17.0,14.31141016625767,18.118345658169787,Microsector 5 (Str 2-3): brake_mean 3 % above the fast-lap median.
+independent,11,5,Str 2-3,brake_duration,1.1,0.92,0.18000000000000005,1.26,1.08,1.335,Microsector 5 (Str 2-3): brake_duration 0.18 s above the fast-lap median.
+independent,11,5,Str 2-3,abs_steer_mean,22.41,18.75,3.66,18.5,17.2,21.6725,Microsector 5 (Str 2-3): abs_steer_mean 3.66 deg above the fast-lap median.
+independent,11,5,Str 2-3,throttle_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 5 (Str 2-3): keep throttle_duration at the fast-lap median.
+independent,11,5,Str 2-3,abs_steer_max,44.74,32.63,12.11,32.41,30.85,35.745000000000005,Microsector 5 (Str 2-3): abs_steer_max 12.1 deg above the fast-lap median.
+independent,11,5,Str 2-3,brake_length,43.0,37.0,6.0,48.99999999999999,42.0,51.5,Microsector 5 (Str 2-3): brake_length 6 above the fast-lap median.
+independent,11,5,Str 2-3,steering_reversal_rate,0.13,0.02,0.11,0.02,0.02,0.030000000000000002,Microsector 5 (Str 2-3): steering_reversal_rate 0.11 above the fast-lap median.
+independent,11,5,Str 2-3,steer_peak_time,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 5 (Str 2-3): keep steer_peak_time at the fast-lap median.
+independent,11,5,Str 2-3,throttle_release,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 5 (Str 2-3): keep throttle_release at the fast-lap median.
+independent,11,6,Turn 3,throttle_mean,67.56782725734057,62.0,5.567827257340568,64.0,63.0,66.6392492423952,Microsector 6 (Turn 3): throttle_mean 5.57 % above the fast-lap median.
+independent,11,6,Turn 3,brake_mean,6.0,10.0,-4.0,8.613384524612673,8.0,10.79514917226468,Microsector 6 (Turn 3): brake_mean 4 % below the fast-lap median.
+independent,11,6,Turn 3,brake_duration,0.0,0.0,0.0,0.0,0.0,0.41932414970907916,Microsector 6 (Turn 3): keep brake_duration at the fast-lap median.
+independent,11,6,Turn 3,abs_steer_mean,38.12,39.8,-1.6799999999999997,40.26,38.3925,42.24047059065512,Microsector 6 (Turn 3): abs_steer_mean 1.68 deg below the fast-lap median.
+independent,11,6,Turn 3,throttle_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 6 (Turn 3): keep throttle_duration at the fast-lap median.
+independent,11,6,Turn 3,abs_steer_max,95.16,80.62,14.539999999999992,77.64498224859442,69.13,81.0275,Microsector 6 (Turn 3): abs_steer_max 14.5 deg above the fast-lap median.
+independent,11,6,Turn 3,brake_length,17.727599540087425,0.0,17.727599540087425,0.0,0.0,13.295699655065569,Microsector 6 (Turn 3): brake_length 17.7 above the fast-lap median.
+independent,11,6,Turn 3,steering_reversal_rate,1.2193762079912123,1.4,-0.18062379200878764,1.455,1.29,1.5927675291356516,Microsector 6 (Turn 3): steering_reversal_rate 0.181 below the fast-lap median.
+independent,11,6,Turn 3,steer_peak_time,22.721,22.303,0.41799999999999926,21.489,19.242288618801005,21.676000000000002,Microsector 6 (Turn 3): steer_peak_time 0.418 above the fast-lap median.
+independent,11,6,Turn 3,throttle_release,30.700377260132434,0.0,30.700377260132434,0.0,0.0,43.51526539144197,Microsector 6 (Turn 3): throttle_release 30.7 above the fast-lap median.
+independent,11,7,Str 3-4,throttle_mean,74.56745234657092,72.0,2.567452346570917,74.0,72.93330733156073,77.25,Microsector 7 (Str 3-4): throttle_mean 2.57 % above the fast-lap median.
+independent,11,7,Str 3-4,brake_mean,20.0,17.0,3.0,21.0,19.25,22.0,Microsector 7 (Str 3-4): brake_mean 3 % above the fast-lap median.
+independent,11,7,Str 3-4,brake_duration,1.8710564710929176,1.98,-0.10894352890708237,1.67,1.6300000000000001,1.76,Microsector 7 (Str 3-4): brake_duration 0.109 s below the fast-lap median.
+independent,11,7,Str 3-4,abs_steer_mean,12.37,11.73,0.6399999999999988,12.96,11.68,13.06,Microsector 7 (Str 3-4): abs_steer_mean 0.64 deg above the fast-lap median.
+independent,11,7,Str 3-4,throttle_duration,6.62,6.12,0.5,6.87,5.418483778989528,7.0,Microsector 7 (Str 3-4): throttle_duration 0.5 above the fast-lap median.
+independent,11,7,Str 3-4,abs_steer_max,37.71,41.53,-3.8200000000000003,49.455,41.040805833705654,53.152499999999996,Microsector 7 (Str 3-4): abs_steer_max 3.82 deg below the fast-lap median.
+independent,11,7,Str 3-4,brake_length,77.0,83.0,-6.0,71.0,70.0,73.75,Microsector 7 (Str 3-4): brake_length 6 below the fast-lap median.
+independent,11,7,Str 3-4,steering_reversal_rate,0.0,0.01,-0.01,0.005,0.0,0.0175,Microsector 7 (Str 3-4): steering_reversal_rate 0.01 below the fast-lap median.
+independent,11,7,Str 3-4,steer_peak_time,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 7 (Str 3-4): keep steer_peak_time at the fast-lap median.
+independent,11,7,Str 3-4,throttle_release,363.1986617879998,243.0,120.19866178799981,291.0,275.0,294.0,Microsector 7 (Str 3-4): throttle_release 120 above the fast-lap median.
+independent,11,8,Turn 4,throttle_mean,78.0,61.0,17.0,64.0,63.62369609204867,69.0,Microsector 8 (Turn 4): throttle_mean 17 % above the fast-lap median.
+independent,11,8,Turn 4,brake_mean,3.0,3.0,0.0,2.0,1.0,2.0,Microsector 8 (Turn 4): keep brake_mean at the fast-lap median.
+independent,11,8,Turn 4,brake_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 8 (Turn 4): keep brake_duration at the fast-lap median.
+independent,11,8,Turn 4,abs_steer_mean,63.2,49.74,13.46,59.92956382781992,46.66,63.163474647616795,Microsector 8 (Turn 4): abs_steer_mean 13.5 deg above the fast-lap median.
+independent,11,8,Turn 4,throttle_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 8 (Turn 4): keep throttle_duration at the fast-lap median.
+independent,11,8,Turn 4,abs_steer_max,93.45,83.94,9.510000000000005,90.77,77.24239808482993,94.04,Microsector 8 (Turn 4): abs_steer_max 9.51 deg above the fast-lap median.
+independent,11,8,Turn 4,brake_length,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 8 (Turn 4): keep brake_length at the fast-lap median.
+independent,11,8,Turn 4,steering_reversal_rate,2.29,1.83,0.45999999999999996,2.1644998223049763,1.7374999999999998,2.29,Microsector 8 (Turn 4): steering_reversal_rate 0.46 above the fast-lap median.
+independent,11,8,Turn 4,steer_peak_time,32.361,32.231,0.12999999999999545,30.101201609335085,29.818999999999996,30.875,Microsector 8 (Turn 4): steer_peak_time 0.13 above the fast-lap median.
+independent,11,8,Turn 4,throttle_release,18.54818304166248,0.0,18.54818304166248,0.0,0.0,0.0,Microsector 8 (Turn 4): throttle_release 18.5 above the fast-lap median.
+independent,11,9,Str 4-5,throttle_mean,91.0,90.0,1.0,91.30712065882093,91.0,92.0,Microsector 9 (Str 4-5): throttle_mean 1 % above the fast-lap median.
+independent,11,9,Str 4-5,brake_mean,5.3658773650149,6.0,-0.6341226349850997,6.0,6.0,7.0,Microsector 9 (Str 4-5): brake_mean 0.634 % below the fast-lap median.
+independent,11,9,Str 4-5,brake_duration,1.96,1.3,0.6599999999999999,0.8985539122208899,0.0,1.24,Microsector 9 (Str 4-5): brake_duration 0.66 s above the fast-lap median.
+independent,11,9,Str 4-5,abs_steer_mean,4.812148577772555,5.11,-0.29785142222744554,5.129514175224929,4.745,5.2775,Microsector 9 (Str 4-5): abs_steer_mean 0.298 deg below the fast-lap median.
+independent,11,9,Str 4-5,throttle_duration,14.32,13.88,0.4399999999999995,14.02,13.559999999999999,14.08,Microsector 9 (Str 4-5): throttle_duration 0.44 above the fast-lap median.
+independent,11,9,Str 4-5,abs_steer_max,20.477832323660017,28.76,-8.282167676339984,45.42,34.073080774555486,51.021038793603346,Microsector 9 (Str 4-5): abs_steer_max 8.28 deg below the fast-lap median.
+independent,11,9,Str 4-5,brake_length,165.86141270382552,72.0,93.86141270382552,56.53026323752779,0.0,71.25,Microsector 9 (Str 4-5): brake_length 93.9 above the fast-lap median.
+independent,11,9,Str 4-5,steering_reversal_rate,0.045060023279589294,0.0,0.045060023279589294,0.005,0.0,0.01,Microsector 9 (Str 4-5): steering_reversal_rate 0.0451 above the fast-lap median.
+independent,11,9,Str 4-5,steer_peak_time,1.4646146973494463,0.0,1.4646146973494463,38.02,0.0,44.723,Microsector 9 (Str 4-5): steer_peak_time 1.46 above the fast-lap median.
+independent,11,9,Str 4-5,throttle_release,774.6644020126517,663.0,111.66440201265175,673.9999999999999,664.0000000000001,678.0,Microsector 9 (Str 4-5): throttle_release 112 above the fast-lap median.
+independent,11,10,Turn 5,throttle_mean,55.99999999999999,54.0,1.999999999999993,56.19503912719262,53.0,62.0,Microsector 10 (Turn 5): throttle_mean 2 % above the fast-lap median.
+independent,11,10,Turn 5,brake_mean,4.0,3.0,1.0,2.0,2.0,4.0,Microsector 10 (Turn 5): brake_mean 1 % above the fast-lap median.
+independent,11,10,Turn 5,brake_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 10 (Turn 5): keep brake_duration at the fast-lap median.
+independent,11,10,Turn 5,abs_steer_mean,56.76,46.43,10.329999999999998,57.144999999999996,50.1525,60.66892892350046,Microsector 10 (Turn 5): abs_steer_mean 10.3 deg above the fast-lap median.
+independent,11,10,Turn 5,throttle_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 10 (Turn 5): keep throttle_duration at the fast-lap median.
+independent,11,10,Turn 5,abs_steer_max,108.15,69.08,39.07000000000001,74.14,63.944196090151124,75.995,Microsector 10 (Turn 5): abs_steer_max 39.1 deg above the fast-lap median.
+independent,11,10,Turn 5,brake_length,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 10 (Turn 5): keep brake_length at the fast-lap median.
+independent,11,10,Turn 5,steering_reversal_rate,1.1218406429447942,1.15,-0.02815935705520567,1.65,1.500679681543696,1.6975,Microsector 10 (Turn 5): steering_reversal_rate 0.0282 below the fast-lap median.
+independent,11,10,Turn 5,steer_peak_time,47.120999999999995,47.134,-0.01300000000000523,45.635,0.0,46.30550000000001,Microsector 10 (Turn 5): steer_peak_time 0.013 below the fast-lap median.
+independent,11,10,Turn 5,throttle_release,139.16928774240253,0.0,139.16928774240253,0.0,0.0,6.467228059480985,Microsector 10 (Turn 5): throttle_release 139 above the fast-lap median.
+independent,11,11,Str 5-6,throttle_mean,73.50405487104327,80.0,-6.495945128956734,76.0,74.0,79.0,Microsector 11 (Str 5-6): throttle_mean 6.5 % below the fast-lap median.
+independent,11,11,Str 5-6,brake_mean,17.0,15.0,2.0,17.0,15.0,19.0,Microsector 11 (Str 5-6): brake_mean 2 % above the fast-lap median.
+independent,11,11,Str 5-6,brake_duration,0.0,1.085,-1.085,0.034825070781033675,0.0,0.92,Microsector 11 (Str 5-6): brake_duration 1.08 s below the fast-lap median.
+independent,11,11,Str 5-6,abs_steer_mean,6.83,8.06,-1.2300000000000004,10.3,8.55,10.9,Microsector 11 (Str 5-6): abs_steer_mean 1.23 deg below the fast-lap median.
+independent,11,11,Str 5-6,throttle_duration,4.142075451416532,3.28,0.8620754514165321,4.9,0.12260721239548693,4.9750000000000005,Microsector 11 (Str 5-6): throttle_duration 0.862 above the fast-lap median.
+independent,11,11,Str 5-6,abs_steer_max,41.67,34.63,7.039999999999999,48.93,39.1025,59.853820285724396,Microsector 11 (Str 5-6): abs_steer_max 7.04 deg above the fast-lap median.
+independent,11,11,Str 5-6,brake_length,0.0,50.0,-50.0,7.984921531584508,0.0,45.0,Microsector 11 (Str 5-6): brake_length 50 below the fast-lap median.
+independent,11,11,Str 5-6,steering_reversal_rate,0.0,0.01,-0.01,0.02,0.01,0.07317627442217745,Microsector 11 (Str 5-6): steering_reversal_rate 0.01 below the fast-lap median.
+independent,11,11,Str 5-6,steer_peak_time,0.40965087680824624,0.0,0.40965087680824624,0.0,0.0,0.0,Microsector 11 (Str 5-6): steer_peak_time 0.41 above the fast-lap median.
+independent,11,11,Str 5-6,throttle_release,234.0,146.0,88.0,236.5,0.0,238.0,Microsector 11 (Str 5-6): throttle_release 88 above the fast-lap median.
+independent,11,12,Turn 6,throttle_mean,53.297734313394955,61.0,-7.702265686605045,59.99999999999999,57.0,68.0,Microsector 12 (Turn 6): throttle_mean 7.7 % below the fast-lap median.
+independent,11,12,Turn 6,brake_mean,1.0,6.0,-5.0,1.0,1.0,2.656322308364623,Microsector 12 (Turn 6): brake_mean 5 % below the fast-lap median.
+independent,11,12,Turn 6,brake_duration,0.28,0.0,0.28,0.0,0.0,0.0,Microsector 12 (Turn 6): brake_duration 0.28 s above the fast-lap median.
+independent,11,12,Turn 6,abs_steer_mean,56.17,44.27,11.899999999999999,53.07000000000001,48.97,54.59,Microsector 12 (Turn 6): abs_steer_mean 11.9 deg above the fast-lap median.
+independent,11,12,Turn 6,throttle_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 12 (Turn 6): keep throttle_duration at the fast-lap median.
+independent,11,12,Turn 6,abs_steer_max,100.61,79.08,21.53,73.83,64.37006080272768,77.65,Microsector 12 (Turn 6): abs_steer_max 21.5 deg above the fast-lap median.
+independent,11,12,Turn 6,brake_length,11.0,0.0,11.0,0.0,0.0,0.0,Microsector 12 (Turn 6): brake_length 11 above the fast-lap median.
+independent,11,12,Turn 6,steering_reversal_rate,1.81,1.43,0.3800000000000001,1.815,1.7025,1.85,Microsector 12 (Turn 6): steering_reversal_rate 0.38 above the fast-lap median.
+independent,11,12,Turn 6,steer_peak_time,0.0,55.209,-55.209,53.795,52.932249999999996,54.553,Microsector 12 (Turn 6): steer_peak_time 55.2 below the fast-lap median.
+independent,11,12,Turn 6,throttle_release,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 12 (Turn 6): keep throttle_release at the fast-lap median.
+independent,11,13,Str 6-7,throttle_mean,88.0,88.0,0.0,87.0,86.0,88.0,Microsector 13 (Str 6-7): keep throttle_mean at the fast-lap median.
+independent,11,13,Str 6-7,brake_mean,9.52769807784111,8.0,1.5276980778411104,8.193872647644513,8.0,12.078991745262403,Microsector 13 (Str 6-7): brake_mean 1.53 % above the fast-lap median.
+independent,11,13,Str 6-7,brake_duration,0.0,0.0,0.0,0.0,0.0,0.9662241786458985,Microsector 13 (Str 6-7): keep brake_duration at the fast-lap median.
+independent,11,13,Str 6-7,abs_steer_mean,18.49,16.04,2.4499999999999993,16.91322131278559,16.12361432171139,17.22,Microsector 13 (Str 6-7): abs_steer_mean 2.45 deg above the fast-lap median.
+independent,11,13,Str 6-7,throttle_duration,0.0,0.105,-0.105,0.0,0.0,6.225,Microsector 13 (Str 6-7): throttle_duration 0.105 below the fast-lap median.
+independent,11,13,Str 6-7,abs_steer_max,56.1,31.2,24.900000000000002,33.62609290949797,32.01,37.1525,Microsector 13 (Str 6-7): abs_steer_max 24.9 deg above the fast-lap median.
+independent,11,13,Str 6-7,brake_length,0.0,0.0,0.0,7.986803811696628,0.0,54.05448922563114,Microsector 13 (Str 6-7): keep brake_length at the fast-lap median.
+independent,11,13,Str 6-7,steering_reversal_rate,0.15,0.01,0.13999999999999999,0.02,0.01,0.06,Microsector 13 (Str 6-7): steering_reversal_rate 0.14 above the fast-lap median.
+independent,11,13,Str 6-7,steer_peak_time,59.581,0.0,59.581,0.0,0.0,0.0,Microsector 13 (Str 6-7): steer_peak_time 59.6 above the fast-lap median.
+independent,11,13,Str 6-7,throttle_release,0.0,5.0,-5.0,5.0046151724061385,0.0,301.0,Microsector 13 (Str 6-7): throttle_release 5 below the fast-lap median.
+independent,11,14,Turn 7,throttle_mean,71.2711199060021,59.0,12.271119906002099,64.0,61.0,65.0,Microsector 14 (Turn 7): throttle_mean 12.3 % above the fast-lap median.
+independent,11,14,Turn 7,brake_mean,7.0,9.0,-2.0,6.0,6.0,8.71208108638151,Microsector 14 (Turn 7): brake_mean 2 % below the fast-lap median.
+independent,11,14,Turn 7,brake_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 14 (Turn 7): keep brake_duration at the fast-lap median.
+independent,11,14,Turn 7,abs_steer_mean,48.53,37.84,10.689999999999998,39.73,32.2325,47.79377088616859,Microsector 14 (Turn 7): abs_steer_mean 10.7 deg above the fast-lap median.
+independent,11,14,Turn 7,throttle_duration,3.84,0.84,3.0,0.27,0.0,3.885,Microsector 14 (Turn 7): throttle_duration 3 above the fast-lap median.
+independent,11,14,Turn 7,abs_steer_max,90.20000000000002,68.96,21.240000000000023,65.37,57.331529588799285,72.27,Microsector 14 (Turn 7): abs_steer_max 21.2 deg above the fast-lap median.
+independent,11,14,Turn 7,brake_length,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 14 (Turn 7): keep brake_length at the fast-lap median.
+independent,11,14,Turn 7,steering_reversal_rate,1.5200000000000002,1.12,0.40000000000000013,1.35,0.9724999999999999,1.6039511999251708,Microsector 14 (Turn 7): steering_reversal_rate 0.4 above the fast-lap median.
+independent,11,14,Turn 7,steer_peak_time,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 14 (Turn 7): keep steer_peak_time at the fast-lap median.
+independent,11,14,Turn 7,throttle_release,176.0,32.0,144.0,117.67685957266913,4.384349093289908,173.0,Microsector 14 (Turn 7): throttle_release 144 above the fast-lap median.
+independent,11,15,Str 7-8,throttle_mean,68.0,70.0,-2.0,59.5,57.99999999999999,66.0,Microsector 15 (Str 7-8): throttle_mean 2 % below the fast-lap median.
+independent,11,15,Str 7-8,brake_mean,28.0,24.0,4.0,34.0,31.0,36.0,Microsector 15 (Str 7-8): brake_mean 4 % above the fast-lap median.
+independent,11,15,Str 7-8,brake_duration,1.4,0.0,1.4,1.18,0.0,1.505,Microsector 15 (Str 7-8): brake_duration 1.4 s above the fast-lap median.
+independent,11,15,Str 7-8,abs_steer_mean,11.41,9.48,1.9299999999999997,10.18,10.1,12.41,Microsector 15 (Str 7-8): abs_steer_mean 1.93 deg above the fast-lap median.
+independent,11,15,Str 7-8,throttle_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 15 (Str 7-8): keep throttle_duration at the fast-lap median.
+independent,11,15,Str 7-8,abs_steer_max,23.810000000000002,20.67,3.1400000000000006,23.120000000000005,20.67,23.36,Microsector 15 (Str 7-8): abs_steer_max 3.14 deg above the fast-lap median.
+independent,11,15,Str 7-8,brake_length,62.0,0.0,62.0,51.0,0.0,63.416004845045116,Microsector 15 (Str 7-8): brake_length 62 above the fast-lap median.
+independent,11,15,Str 7-8,steering_reversal_rate,0.02,0.01,0.01,0.01,0.0,0.01,Microsector 15 (Str 7-8): steering_reversal_rate 0.01 above the fast-lap median.
+independent,11,15,Str 7-8,steer_peak_time,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 15 (Str 7-8): keep steer_peak_time at the fast-lap median.
+independent,11,15,Str 7-8,throttle_release,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 15 (Str 7-8): keep throttle_release at the fast-lap median.
+independent,11,16,Turn 8,throttle_mean,55.0,58.0,-3.0,59.5,55.343157876168,64.86542373960097,Microsector 16 (Turn 8): throttle_mean 3 % below the fast-lap median.
+independent,11,16,Turn 8,brake_mean,8.0,12.0,-4.0,10.0,4.975417388023574,11.75,Microsector 16 (Turn 8): brake_mean 4 % below the fast-lap median.
+independent,11,16,Turn 8,brake_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 16 (Turn 8): keep brake_duration at the fast-lap median.
+independent,11,16,Turn 8,abs_steer_mean,50.46556068356069,39.96,10.505560683560688,44.69,38.79,45.14,Microsector 16 (Turn 8): abs_steer_mean 10.5 deg above the fast-lap median.
+independent,11,16,Turn 8,throttle_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 16 (Turn 8): keep throttle_duration at the fast-lap median.
+independent,11,16,Turn 8,abs_steer_max,109.93,84.64,25.290000000000006,82.05,80.27,88.17999999999999,Microsector 16 (Turn 8): abs_steer_max 25.3 deg above the fast-lap median.
+independent,11,16,Turn 8,brake_length,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 16 (Turn 8): keep brake_length at the fast-lap median.
+independent,11,16,Turn 8,steering_reversal_rate,1.1809128164263418,1.41,-0.2290871835736581,1.6,1.49,1.7335317721335932,Microsector 16 (Turn 8): steering_reversal_rate 0.229 below the fast-lap median.
+independent,11,16,Turn 8,steer_peak_time,67.761,69.493,-1.7319999999999993,67.547,66.727,67.785,Microsector 16 (Turn 8): steer_peak_time 1.73 below the fast-lap median.
+independent,11,16,Turn 8,throttle_release,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 16 (Turn 8): keep throttle_release at the fast-lap median.
+independent,11,17,Str 8-9,throttle_mean,88.0,86.0,2.0,85.0,82.34919832506623,86.51439595119778,Microsector 17 (Str 8-9): throttle_mean 2 % above the fast-lap median.
+independent,11,17,Str 8-9,brake_mean,11.0,12.0,-1.0,13.0,11.72803171952438,13.0,Microsector 17 (Str 8-9): brake_mean 1 % below the fast-lap median.
+independent,11,17,Str 8-9,brake_duration,1.6999999999999997,1.84,-0.14000000000000035,1.6500000000000001,1.4400000000000002,1.72,Microsector 17 (Str 8-9): brake_duration 0.14 s below the fast-lap median.
+independent,11,17,Str 8-9,abs_steer_mean,3.98,3.12,0.8599999999999999,3.26,2.8794714830661814,3.955,Microsector 17 (Str 8-9): abs_steer_mean 0.86 deg above the fast-lap median.
+independent,11,17,Str 8-9,throttle_duration,7.640000000000001,7.98,-0.33999999999999986,7.93,7.84,7.94,Microsector 17 (Str 8-9): throttle_duration 0.34 below the fast-lap median.
+independent,11,17,Str 8-9,abs_steer_max,35.09,24.54,10.550000000000004,31.33,28.2825,33.698244253891446,Microsector 17 (Str 8-9): abs_steer_max 10.6 deg above the fast-lap median.
+independent,11,17,Str 8-9,brake_length,80.0,85.0,-5.0,80.0,70.0,83.0,Microsector 17 (Str 8-9): brake_length 5 below the fast-lap median.
+independent,11,17,Str 8-9,steering_reversal_rate,0.0,0.0,0.0,0.0,0.0,0.0075,Microsector 17 (Str 8-9): keep steering_reversal_rate at the fast-lap median.
+independent,11,17,Str 8-9,steer_peak_time,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 17 (Str 8-9): keep steer_peak_time at the fast-lap median.
+independent,11,17,Str 8-9,throttle_release,320.92865842830787,350.0,-29.07134157169213,355.5,353.5,361.25,Microsector 17 (Str 8-9): throttle_release 29.1 below the fast-lap median.
+independent,11,18,Turn 9,throttle_mean,48.0,52.0,-4.0,52.0,51.25000000000001,53.0,Microsector 18 (Turn 9): throttle_mean 4 % below the fast-lap median.
+independent,11,18,Turn 9,brake_mean,12.03963356723249,10.0,2.0396335672324906,7.0,3.861015061052429,9.0,Microsector 18 (Turn 9): brake_mean 2.04 % above the fast-lap median.
+independent,11,18,Turn 9,brake_duration,0.11461542791074458,0.0,0.11461542791074458,0.0,0.0,0.0,Microsector 18 (Turn 9): brake_duration 0.115 s above the fast-lap median.
+independent,11,18,Turn 9,abs_steer_mean,56.83,47.69,9.14,58.8,50.33,60.19,Microsector 18 (Turn 9): abs_steer_mean 9.14 deg above the fast-lap median.
+independent,11,18,Turn 9,throttle_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 18 (Turn 9): keep throttle_duration at the fast-lap median.
+independent,11,18,Turn 9,abs_steer_max,89.43,74.22,15.210000000000008,74.14,66.17481874030587,78.16,Microsector 18 (Turn 9): abs_steer_max 15.2 deg above the fast-lap median.
+independent,11,18,Turn 9,brake_length,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 18 (Turn 9): keep brake_length at the fast-lap median.
+independent,11,18,Turn 9,steering_reversal_rate,1.46,1.33,0.1299999999999999,1.48,1.3519707341479499,1.5950000000000002,Microsector 18 (Turn 9): steering_reversal_rate 0.13 above the fast-lap median.
+independent,11,18,Turn 9,steer_peak_time,78.001,80.449,-2.4479999999999933,77.353,77.14,77.8375,Microsector 18 (Turn 9): steer_peak_time 2.45 below the fast-lap median.
+independent,11,18,Turn 9,throttle_release,0.0,0.0,0.0,0.0,0.0,24.963297590145885,Microsector 18 (Turn 9): keep throttle_release at the fast-lap median.
+independent,11,19,Str 0-1 (Start),throttle_mean,100.0,100.0,0.0,100.0,100.0,100.0,Microsector 19 (Str 0-1 (Start)): keep throttle_mean at the fast-lap median.
+independent,11,19,Str 0-1 (Start),brake_mean,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 19 (Str 0-1 (Start)): keep brake_mean at the fast-lap median.
+independent,11,19,Str 0-1 (Start),brake_duration,2.14,2.04,0.10000000000000009,1.96,1.78,2.29,Microsector 19 (Str 0-1 (Start)): brake_duration 0.1 s above the fast-lap median.
+independent,11,19,Str 0-1 (Start),abs_steer_mean,13.67,14.41,-0.7400000000000002,14.754085115726081,14.1675,15.08,Microsector 19 (Str 0-1 (Start)): abs_steer_mean 0.74 deg below the fast-lap median.
+independent,11,19,Str 0-1 (Start),throttle_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 19 (Str 0-1 (Start)): keep throttle_duration at the fast-lap median.
+independent,11,19,Str 0-1 (Start),abs_steer_max,34.08,38.9,-4.82,45.275,39.37,47.4,Microsector 19 (Str 0-1 (Start)): abs_steer_max 4.82 deg below the fast-lap median.
+independent,11,19,Str 0-1 (Start),brake_length,107.0,104.0,3.0,101.00000000000001,95.0,114.99999999999999,Microsector 19 (Str 0-1 (Start)): brake_length 3 above the fast-lap median.
+independent,11,19,Str 0-1 (Start),steering_reversal_rate,0.0,0.25,-0.25,0.46,0.38766191734618716,0.47,Microsector 19 (Str 0-1 (Start)): steering_reversal_rate 0.25 below the fast-lap median.
+independent,11,19,Str 0-1 (Start),steer_peak_time,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 19 (Str 0-1 (Start)): keep steer_peak_time at the fast-lap median.
+independent,11,19,Str 0-1 (Start),throttle_release,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 19 (Str 0-1 (Start)): keep throttle_release at the fast-lap median.
+coupled,16,1,Str 0-1 (End),throttle_mean,56.0,48.0,8.0,54.100190367951996,52.25,56.0,Microsector 1 (Str 0-1 (End)): throttle_mean 8 % above the fast-lap median.
+coupled,16,1,Str 0-1 (End),brake_mean,29.96920789262619,31.0,-1.0307921073738093,32.5,30.08932874180862,34.0,Microsector 1 (Str 0-1 (End)): brake_mean 1.03 % below the fast-lap median.
+coupled,16,1,Str 0-1 (End),brake_duration,2.02,2.335,-0.31499999999999995,2.0700000000000003,2.02,2.52,Microsector 1 (Str 0-1 (End)): brake_duration 0.315 s below the fast-lap median.
+coupled,16,1,Str 0-1 (End),abs_steer_mean,13.69,14.82,-1.1300000000000008,17.37503518908099,13.8575,18.87,Microsector 1 (Str 0-1 (End)): abs_steer_mean 1.13 deg below the fast-lap median.
+coupled,16,1,Str 0-1 (End),throttle_duration,8.678858212214319,1.52,7.158858212214319,8.86,7.94,9.24,Microsector 1 (Str 0-1 (End)): throttle_duration 7.16 above the fast-lap median.
+coupled,16,1,Str 0-1 (End),abs_steer_max,31.99,42.3,-10.309999999999999,44.55,33.75,63.92999999999999,Microsector 1 (Str 0-1 (End)): abs_steer_max 10.3 deg below the fast-lap median.
+coupled,16,1,Str 0-1 (End),brake_length,105.0,118.0,-13.0,112.86522712007188,104.0,144.2442938016655,Microsector 1 (Str 0-1 (End)): brake_length 13 below the fast-lap median.
+coupled,16,1,Str 0-1 (End),steering_reversal_rate,0.0,0.01,-0.01,0.04,0.0,0.057499999999999996,Microsector 1 (Str 0-1 (End)): steering_reversal_rate 0.01 below the fast-lap median.
+coupled,16,1,Str 0-1 (End),steer_peak_time,78.334,78.403,-0.06900000000000261,77.4875,77.35575,77.929,Microsector 1 (Str 0-1 (End)): steer_peak_time 0.069 below the fast-lap median.
+coupled,16,1,Str 0-1 (End),throttle_release,409.0,67.0,342.0,394.0,359.24999999999994,407.99999999999994,Microsector 1 (Str 0-1 (End)): throttle_release 342 above the fast-lap median.
+coupled,16,2,Turn 1,throttle_mean,58.99999999999999,61.0,-2.000000000000007,66.96455260981642,58.99999999999999,70.75,Microsector 2 (Turn 1): throttle_mean 2 % below the fast-lap median.
+coupled,16,2,Turn 1,brake_mean,2.0,2.0,0.0,3.0,2.0,5.0,Microsector 2 (Turn 1): keep brake_mean at the fast-lap median.
+coupled,16,2,Turn 1,brake_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 2 (Turn 1): keep brake_duration at the fast-lap median.
+coupled,16,2,Turn 1,abs_steer_mean,69.81,50.52,19.29,54.191527027104044,51.44499999999999,67.30572212753691,Microsector 2 (Turn 1): abs_steer_mean 19.3 deg above the fast-lap median.
+coupled,16,2,Turn 1,throttle_duration,0.0,0.0,0.0,0.0,0.0,3.62,Microsector 2 (Turn 1): keep throttle_duration at the fast-lap median.
+coupled,16,2,Turn 1,abs_steer_max,101.49000000000001,73.48,28.010000000000005,81.18474633248312,64.82,97.305,Microsector 2 (Turn 1): abs_steer_max 28 deg above the fast-lap median.
+coupled,16,2,Turn 1,brake_length,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 2 (Turn 1): keep brake_length at the fast-lap median.
+coupled,16,2,Turn 1,steering_reversal_rate,1.88,1.71,0.16999999999999993,1.827280119521978,1.6899999999999997,1.84,Microsector 2 (Turn 1): steering_reversal_rate 0.17 above the fast-lap median.
+coupled,16,2,Turn 1,steer_peak_time,3.4140863882338652,5.301,-1.886913611766135,4.126,3.886,4.973154378257348,Microsector 2 (Turn 1): steer_peak_time 1.89 below the fast-lap median.
+coupled,16,2,Turn 1,throttle_release,30.056068847751394,0.0,30.056068847751394,21.477371490773898,0.0,180.0,Microsector 2 (Turn 1): throttle_release 30.1 above the fast-lap median.
+coupled,16,3,Str 1-2,throttle_mean,72.0,67.0,5.0,69.5,69.0,71.0,Microsector 3 (Str 1-2): throttle_mean 5 % above the fast-lap median.
+coupled,16,3,Str 1-2,brake_mean,32.0,31.0,1.0,31.0,30.0,32.0,Microsector 3 (Str 1-2): brake_mean 1 % above the fast-lap median.
+coupled,16,3,Str 1-2,brake_duration,2.64,2.92,-0.2799999999999998,3.22,2.72,3.54,Microsector 3 (Str 1-2): brake_duration 0.28 s below the fast-lap median.
+coupled,16,3,Str 1-2,abs_steer_mean,12.12,10.66,1.459999999999999,12.075,11.331800678724424,13.22998176528604,Microsector 3 (Str 1-2): abs_steer_mean 1.46 deg above the fast-lap median.
+coupled,16,3,Str 1-2,throttle_duration,6.08,4.78,1.2999999999999998,5.0200000000000005,0.0,5.775,Microsector 3 (Str 1-2): throttle_duration 1.3 above the fast-lap median.
+coupled,16,3,Str 1-2,abs_steer_max,23.93,34.26,-10.329999999999998,28.525,23.93,33.68,Microsector 3 (Str 1-2): abs_steer_max 10.3 deg below the fast-lap median.
+coupled,16,3,Str 1-2,brake_length,91.0,99.0,-8.0,105.0,96.5,113.0,Microsector 3 (Str 1-2): brake_length 8 below the fast-lap median.
+coupled,16,3,Str 1-2,steering_reversal_rate,0.01,0.01,0.0,0.01,0.0,0.01,Microsector 3 (Str 1-2): keep steering_reversal_rate at the fast-lap median.
+coupled,16,3,Str 1-2,steer_peak_time,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 3 (Str 1-2): keep steer_peak_time at the fast-lap median.
+coupled,16,3,Str 1-2,throttle_release,277.0,215.0,62.0,235.0,0.0,262.75,Microsector 3 (Str 1-2): throttle_release 62 above the fast-lap median.
+coupled,16,4,Turn 2,throttle_mean,63.0,58.0,5.0,63.0,61.0,65.0,Microsector 4 (Turn 2): throttle_mean 5 % above the fast-lap median.
+coupled,16,4,Turn 2,brake_mean,6.0,8.0,-2.0,9.0,8.0,16.429445823514143,Microsector 4 (Turn 2): brake_mean 2 % below the fast-lap median.
+coupled,16,4,Turn 2,brake_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 4 (Turn 2): keep brake_duration at the fast-lap median.
+coupled,16,4,Turn 2,abs_steer_mean,66.25,69.84,-3.5900000000000034,66.25,62.98,74.255,Microsector 4 (Turn 2): abs_steer_mean 3.59 deg below the fast-lap median.
+coupled,16,4,Turn 2,throttle_duration,6.04,5.74,0.2999999999999998,5.82,5.52,5.94,Microsector 4 (Turn 2): throttle_duration 0.3 above the fast-lap median.
+coupled,16,4,Turn 2,abs_steer_max,158.69,137.9,20.789999999999992,167.88873161523935,158.69,188.31,Microsector 4 (Turn 2): abs_steer_max 20.8 deg above the fast-lap median.
+coupled,16,4,Turn 2,brake_length,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 4 (Turn 2): keep brake_length at the fast-lap median.
+coupled,16,4,Turn 2,steering_reversal_rate,1.52,2.58,-1.06,1.92,1.5348157414894015,2.35,Microsector 4 (Turn 2): steering_reversal_rate 1.06 below the fast-lap median.
+coupled,16,4,Turn 2,steer_peak_time,12.934,13.882,-0.9480000000000004,13.350000000000001,13.26,13.55475,Microsector 4 (Turn 2): steer_peak_time 0.948 below the fast-lap median.
+coupled,16,4,Turn 2,throttle_release,195.0,180.0,15.0,188.0,179.75000000000003,194.25,Microsector 4 (Turn 2): throttle_release 15 above the fast-lap median.
+coupled,16,5,Str 2-3,throttle_mean,85.0,82.0,3.0,85.0,81.25,86.85246505497389,Microsector 5 (Str 2-3): throttle_mean 3 % above the fast-lap median.
+coupled,16,5,Str 2-3,brake_mean,14.0,13.0,1.0,14.271643935478611,11.017123381433029,18.0,Microsector 5 (Str 2-3): brake_mean 1 % above the fast-lap median.
+coupled,16,5,Str 2-3,brake_duration,1.969204822154744,0.92,1.0492048221547439,1.6,1.26,1.9599999999999997,Microsector 5 (Str 2-3): brake_duration 1.05 s above the fast-lap median.
+coupled,16,5,Str 2-3,abs_steer_mean,34.09,18.75,15.340000000000003,27.35,17.345,33.07,Microsector 5 (Str 2-3): abs_steer_mean 15.3 deg above the fast-lap median.
+coupled,16,5,Str 2-3,throttle_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 5 (Str 2-3): keep throttle_duration at the fast-lap median.
+coupled,16,5,Str 2-3,abs_steer_max,63.85,32.63,31.22,46.41,34.1375,60.42,Microsector 5 (Str 2-3): abs_steer_max 31.2 deg above the fast-lap median.
+coupled,16,5,Str 2-3,brake_length,73.0,37.0,36.0,58.52600851372912,50.0,73.0,Microsector 5 (Str 2-3): brake_length 36 above the fast-lap median.
+coupled,16,5,Str 2-3,steering_reversal_rate,0.4099999999999999,0.02,0.3899999999999999,0.305,0.030000000000000002,0.3585290423419172,Microsector 5 (Str 2-3): steering_reversal_rate 0.39 above the fast-lap median.
+coupled,16,5,Str 2-3,steer_peak_time,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 5 (Str 2-3): keep steer_peak_time at the fast-lap median.
+coupled,16,5,Str 2-3,throttle_release,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 5 (Str 2-3): keep throttle_release at the fast-lap median.
+coupled,16,6,Turn 3,throttle_mean,61.71550634569582,62.0,-0.2844936543041783,65.0,62.25,65.75,Microsector 6 (Turn 3): throttle_mean 0.284 % below the fast-lap median.
+coupled,16,6,Turn 3,brake_mean,12.0,10.0,2.0,10.25504842347612,9.0,12.0,Microsector 6 (Turn 3): brake_mean 2 % above the fast-lap median.
+coupled,16,6,Turn 3,brake_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 6 (Turn 3): keep brake_duration at the fast-lap median.
+coupled,16,6,Turn 3,abs_steer_mean,34.16,39.8,-5.640000000000001,34.16,32.1,40.0025,Microsector 6 (Turn 3): abs_steer_mean 5.64 deg below the fast-lap median.
+coupled,16,6,Turn 3,throttle_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 6 (Turn 3): keep throttle_duration at the fast-lap median.
+coupled,16,6,Turn 3,abs_steer_max,80.33,80.62,-0.29000000000000625,69.13,65.00818471203772,80.33,Microsector 6 (Turn 3): abs_steer_max 0.29 deg below the fast-lap median.
+coupled,16,6,Turn 3,brake_length,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 6 (Turn 3): keep brake_length at the fast-lap median.
+coupled,16,6,Turn 3,steering_reversal_rate,1.12,1.4,-0.2799999999999998,1.2752278689642134,1.12,1.411248764657886,Microsector 6 (Turn 3): steering_reversal_rate 0.28 below the fast-lap median.
+coupled,16,6,Turn 3,steer_peak_time,21.848862509659977,22.303,-0.45413749034002393,21.702625834139887,21.48947415409296,22.309,Microsector 6 (Turn 3): steer_peak_time 0.454 below the fast-lap median.
+coupled,16,6,Turn 3,throttle_release,0.0,0.0,0.0,0.0,0.0,9.27464190706817,Microsector 6 (Turn 3): keep throttle_release at the fast-lap median.
+coupled,16,7,Str 3-4,throttle_mean,76.0,72.0,4.0,76.0,74.57539837191304,77.0,Microsector 7 (Str 3-4): throttle_mean 4 % above the fast-lap median.
+coupled,16,7,Str 3-4,brake_mean,24.0,17.0,7.0,19.443208510100803,18.0,21.75,Microsector 7 (Str 3-4): brake_mean 7 % above the fast-lap median.
+coupled,16,7,Str 3-4,brake_duration,2.52,1.98,0.54,2.52,1.9811396616888157,2.74,Microsector 7 (Str 3-4): brake_duration 0.54 s above the fast-lap median.
+coupled,16,7,Str 3-4,abs_steer_mean,14.1008186021147,11.73,2.3708186021146993,13.01,11.69,14.040613951586025,Microsector 7 (Str 3-4): abs_steer_mean 2.37 deg above the fast-lap median.
+coupled,16,7,Str 3-4,throttle_duration,7.58,6.12,1.46,6.7,6.48,7.03,Microsector 7 (Str 3-4): throttle_duration 1.46 above the fast-lap median.
+coupled,16,7,Str 3-4,abs_steer_max,52.87,41.53,11.339999999999996,44.23,37.5225,52.87,Microsector 7 (Str 3-4): abs_steer_max 11.3 deg above the fast-lap median.
+coupled,16,7,Str 3-4,brake_length,98.00000000000001,83.0,15.000000000000014,98.00000000000001,79.75,106.0,Microsector 7 (Str 3-4): brake_length 15 above the fast-lap median.
+coupled,16,7,Str 3-4,steering_reversal_rate,0.06,0.01,0.049999999999999996,0.055,0.01,0.07,Microsector 7 (Str 3-4): steering_reversal_rate 0.05 above the fast-lap median.
+coupled,16,7,Str 3-4,steer_peak_time,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 7 (Str 3-4): keep steer_peak_time at the fast-lap median.
+coupled,16,7,Str 3-4,throttle_release,316.0,243.0,73.0,287.0,275.0,314.0,Microsector 7 (Str 3-4): throttle_release 73 above the fast-lap median.
+coupled,16,8,Turn 4,throttle_mean,76.0,61.0,15.0,68.0,64.0,72.0,Microsector 8 (Turn 4): throttle_mean 15 % above the fast-lap median.
+coupled,16,8,Turn 4,brake_mean,5.0,3.0,2.0,5.0,2.25,5.75,Microsector 8 (Turn 4): brake_mean 2 % above the fast-lap median.
+coupled,16,8,Turn 4,brake_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 8 (Turn 4): keep brake_duration at the fast-lap median.
+coupled,16,8,Turn 4,abs_steer_mean,35.26,49.74,-14.480000000000004,39.41,36.64,52.09,Microsector 8 (Turn 4): abs_steer_mean 14.5 deg below the fast-lap median.
+coupled,16,8,Turn 4,throttle_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 8 (Turn 4): keep throttle_duration at the fast-lap median.
+coupled,16,8,Turn 4,abs_steer_max,67.59,83.94,-16.349999999999994,67.59,66.71,89.85593101118754,Microsector 8 (Turn 4): abs_steer_max 16.3 deg below the fast-lap median.
+coupled,16,8,Turn 4,brake_length,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 8 (Turn 4): keep brake_length at the fast-lap median.
+coupled,16,8,Turn 4,steering_reversal_rate,1.54,1.83,-0.29000000000000004,1.51,1.125,2.0032905096888904,Microsector 8 (Turn 4): steering_reversal_rate 0.29 below the fast-lap median.
+coupled,16,8,Turn 4,steer_peak_time,30.633999999999997,32.231,-1.5970000000000049,31.009,30.439,31.74570826115626,Microsector 8 (Turn 4): steer_peak_time 1.6 below the fast-lap median.
+coupled,16,8,Turn 4,throttle_release,0.0,0.0,0.0,0.0,0.0,3.75,Microsector 8 (Turn 4): keep throttle_release at the fast-lap median.
+coupled,16,9,Str 4-5,throttle_mean,92.0,90.0,2.0,92.0,91.31801965490288,92.0,Microsector 9 (Str 4-5): throttle_mean 2 % above the fast-lap median.
+coupled,16,9,Str 4-5,brake_mean,5.687121284857639,6.0,-0.3128787151423609,6.0,6.0,6.339695037761426,Microsector 9 (Str 4-5): brake_mean 0.313 % below the fast-lap median.
+coupled,16,9,Str 4-5,brake_duration,0.98,1.3,-0.32000000000000006,1.1748386647790257,1.0,1.7650000000000001,Microsector 9 (Str 4-5): brake_duration 0.32 s below the fast-lap median.
+coupled,16,9,Str 4-5,abs_steer_mean,4.93,5.11,-0.1800000000000006,5.255,4.84,5.325,Microsector 9 (Str 4-5): abs_steer_mean 0.18 deg below the fast-lap median.
+coupled,16,9,Str 4-5,throttle_duration,14.6,13.88,0.7199999999999989,14.44,13.964524898924669,15.0,Microsector 9 (Str 4-5): throttle_duration 0.72 above the fast-lap median.
+coupled,16,9,Str 4-5,abs_steer_max,37.05,28.76,8.289999999999996,41.11,35.82,49.177994978225236,Microsector 9 (Str 4-5): abs_steer_max 8.29 deg above the fast-lap median.
+coupled,16,9,Str 4-5,brake_length,57.0,72.0,-15.0,76.0,63.96300945713643,101.0,Microsector 9 (Str 4-5): brake_length 15 below the fast-lap median.
+coupled,16,9,Str 4-5,steering_reversal_rate,0.0,0.0,0.0,0.01,0.0,0.01,Microsector 9 (Str 4-5): keep steering_reversal_rate at the fast-lap median.
+coupled,16,9,Str 4-5,steer_peak_time,0.0,0.0,0.0,0.0,0.0,38.019,Microsector 9 (Str 4-5): keep steer_peak_time at the fast-lap median.
+coupled,16,9,Str 4-5,throttle_release,704.0,663.0,41.0,699.5,673.9999999999999,717.9999999999999,Microsector 9 (Str 4-5): throttle_release 41 above the fast-lap median.
+coupled,16,10,Turn 5,throttle_mean,68.43298006726768,54.0,14.432980067267678,61.37699433567532,61.0,65.0,Microsector 10 (Turn 5): throttle_mean 14.4 % above the fast-lap median.
+coupled,16,10,Turn 5,brake_mean,4.0,3.0,1.0,3.0,1.25,4.75,Microsector 10 (Turn 5): brake_mean 1 % above the fast-lap median.
+coupled,16,10,Turn 5,brake_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 10 (Turn 5): keep brake_duration at the fast-lap median.
+coupled,16,10,Turn 5,abs_steer_mean,51.75,46.43,5.32,54.78337522977765,51.75,60.13,Microsector 10 (Turn 5): abs_steer_mean 5.32 deg above the fast-lap median.
+coupled,16,10,Turn 5,throttle_duration,1.4890645169704289,0.0,1.4890645169704289,0.0,0.0,1.4117983877278215,Microsector 10 (Turn 5): throttle_duration 1.49 above the fast-lap median.
+coupled,16,10,Turn 5,abs_steer_max,62.73,69.08,-6.350000000000001,74.095,64.69,76.22,Microsector 10 (Turn 5): abs_steer_max 6.35 deg below the fast-lap median.
+coupled,16,10,Turn 5,brake_length,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 10 (Turn 5): keep brake_length at the fast-lap median.
+coupled,16,10,Turn 5,steering_reversal_rate,1.68,1.15,0.53,1.665,1.4900000000000002,1.68,Microsector 10 (Turn 5): steering_reversal_rate 0.53 above the fast-lap median.
+coupled,16,10,Turn 5,steer_peak_time,47.854,47.134,0.7199999999999989,46.085,45.440000000000005,46.306,Microsector 10 (Turn 5): steer_peak_time 0.72 above the fast-lap median.
+coupled,16,10,Turn 5,throttle_release,66.8579224341404,0.0,66.8579224341404,0.0,0.0,150.312263831323,Microsector 10 (Turn 5): throttle_release 66.9 above the fast-lap median.
+coupled,16,11,Str 5-6,throttle_mean,79.0,80.0,-1.0,79.0,78.82319946382233,83.0,Microsector 11 (Str 5-6): throttle_mean 1 % below the fast-lap median.
+coupled,16,11,Str 5-6,brake_mean,22.0,15.0,7.0,18.293532107442523,17.30458081237198,19.0,Microsector 11 (Str 5-6): brake_mean 7 % above the fast-lap median.
+coupled,16,11,Str 5-6,brake_duration,0.0,1.085,-1.085,0.0,0.0,0.0,Microsector 11 (Str 5-6): brake_duration 1.08 s below the fast-lap median.
+coupled,16,11,Str 5-6,abs_steer_mean,15.6,8.06,7.539999999999999,10.225000000000001,8.55,10.54,Microsector 11 (Str 5-6): abs_steer_mean 7.54 deg above the fast-lap median.
+coupled,16,11,Str 5-6,throttle_duration,0.0,3.28,-3.28,0.0,0.0,1.0341051686274163,Microsector 11 (Str 5-6): throttle_duration 3.28 below the fast-lap median.
+coupled,16,11,Str 5-6,abs_steer_max,52.63,34.63,18.0,45.99,33.2725,48.585,Microsector 11 (Str 5-6): abs_steer_max 18 deg above the fast-lap median.
+coupled,16,11,Str 5-6,brake_length,0.0,50.0,-50.0,0.0,0.0,0.0,Microsector 11 (Str 5-6): brake_length 50 below the fast-lap median.
+coupled,16,11,Str 5-6,steering_reversal_rate,0.57,0.01,0.5599999999999999,0.03,0.01,0.10040493134429707,Microsector 11 (Str 5-6): steering_reversal_rate 0.56 above the fast-lap median.
+coupled,16,11,Str 5-6,steer_peak_time,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 11 (Str 5-6): keep steer_peak_time at the fast-lap median.
+coupled,16,11,Str 5-6,throttle_release,0.0,146.0,-146.0,0.0,0.0,137.51764176252277,Microsector 11 (Str 5-6): throttle_release 146 below the fast-lap median.
+coupled,16,12,Turn 6,throttle_mean,74.0,61.0,13.0,69.0,67.0,76.11285338189249,Microsector 12 (Turn 6): throttle_mean 13 % above the fast-lap median.
+coupled,16,12,Turn 6,brake_mean,6.544002496904804,6.0,0.5440024969048043,3.0212026397554697,1.0,6.158001872678604,Microsector 12 (Turn 6): brake_mean 0.544 % above the fast-lap median.
+coupled,16,12,Turn 6,brake_duration,0.4,0.0,0.4,0.3,0.0,0.565,Microsector 12 (Turn 6): brake_duration 0.4 s above the fast-lap median.
+coupled,16,12,Turn 6,abs_steer_mean,45.02,44.27,0.75,45.866684127061774,44.85,52.804277403017764,Microsector 12 (Turn 6): abs_steer_mean 0.75 deg above the fast-lap median.
+coupled,16,12,Turn 6,throttle_duration,7.88,0.0,7.88,0.02321305239207784,0.0,7.06,Microsector 12 (Turn 6): throttle_duration 7.88 above the fast-lap median.
+coupled,16,12,Turn 6,abs_steer_max,42.37156766396813,79.08,-36.70843233603187,64.01,59.19852066225369,73.66499999999999,Microsector 12 (Turn 6): abs_steer_max 36.7 deg below the fast-lap median.
+coupled,16,12,Turn 6,brake_length,49.82858008968156,0.0,49.82858008968156,14.0,0.0,26.0,Microsector 12 (Turn 6): brake_length 49.8 above the fast-lap median.
+coupled,16,12,Turn 6,steering_reversal_rate,1.82,1.43,0.3900000000000001,1.8493766545865704,1.5675,1.89,Microsector 12 (Turn 6): steering_reversal_rate 0.39 above the fast-lap median.
+coupled,16,12,Turn 6,steer_peak_time,0.0,55.209,-55.209,52.873999999999995,0.0,53.786750000000005,Microsector 12 (Turn 6): steer_peak_time 55.2 below the fast-lap median.
+coupled,16,12,Turn 6,throttle_release,375.00000000000006,0.0,375.00000000000006,33.83435338254601,0.0,340.99999999999994,Microsector 12 (Turn 6): throttle_release 375 above the fast-lap median.
+coupled,16,13,Str 6-7,throttle_mean,94.0,88.0,6.0,92.05848134354525,90.0,95.0,Microsector 13 (Str 6-7): throttle_mean 6 % above the fast-lap median.
+coupled,16,13,Str 6-7,brake_mean,7.0,8.0,-1.0,7.5,6.0,8.787998125362632,Microsector 13 (Str 6-7): brake_mean 1 % below the fast-lap median.
+coupled,16,13,Str 6-7,brake_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 13 (Str 6-7): keep brake_duration at the fast-lap median.
+coupled,16,13,Str 6-7,abs_steer_mean,22.069983661255954,16.04,6.0299836612559545,19.825000000000003,16.93,20.4675,Microsector 13 (Str 6-7): abs_steer_mean 6.03 deg above the fast-lap median.
+coupled,16,13,Str 6-7,throttle_duration,0.0,0.105,-0.105,0.0,0.0,0.0,Microsector 13 (Str 6-7): throttle_duration 0.105 below the fast-lap median.
+coupled,16,13,Str 6-7,abs_steer_max,47.29,31.2,16.09,47.29,33.89,51.06801308862019,Microsector 13 (Str 6-7): abs_steer_max 16.1 deg above the fast-lap median.
+coupled,16,13,Str 6-7,brake_length,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 13 (Str 6-7): keep brake_length at the fast-lap median.
+coupled,16,13,Str 6-7,steering_reversal_rate,0.18999999999999997,0.01,0.17999999999999997,0.13,0.04937226609987262,0.18999999999999997,Microsector 13 (Str 6-7): steering_reversal_rate 0.18 above the fast-lap median.
+coupled,16,13,Str 6-7,steer_peak_time,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 13 (Str 6-7): keep steer_peak_time at the fast-lap median.
+coupled,16,13,Str 6-7,throttle_release,0.0,5.0,-5.0,0.0,0.0,5.250000000000001,Microsector 13 (Str 6-7): throttle_release 5 below the fast-lap median.
+coupled,16,14,Turn 7,throttle_mean,59.0,59.0,0.0,60.03626449220573,59.0,62.0,Microsector 14 (Turn 7): keep throttle_mean at the fast-lap median.
+coupled,16,14,Turn 7,brake_mean,14.0,9.0,5.0,11.0,7.282411959863561,14.0,Microsector 14 (Turn 7): brake_mean 5 % above the fast-lap median.
+coupled,16,14,Turn 7,brake_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 14 (Turn 7): keep brake_duration at the fast-lap median.
+coupled,16,14,Turn 7,abs_steer_mean,43.44,37.84,5.599999999999994,43.785,39.73,45.53,Microsector 14 (Turn 7): abs_steer_mean 5.6 deg above the fast-lap median.
+coupled,16,14,Turn 7,throttle_duration,4.68,0.84,3.84,3.66,3.028140903425134,4.24,Microsector 14 (Turn 7): throttle_duration 3.84 above the fast-lap median.
+coupled,16,14,Turn 7,abs_steer_max,79.01,68.96,10.050000000000011,64.13521317225135,57.92,74.67750000000001,Microsector 14 (Turn 7): abs_steer_max 10.1 deg above the fast-lap median.
+coupled,16,14,Turn 7,brake_length,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 14 (Turn 7): keep brake_length at the fast-lap median.
+coupled,16,14,Turn 7,steering_reversal_rate,1.27,1.12,0.1499999999999999,1.365777368749503,1.27,1.43,Microsector 14 (Turn 7): steering_reversal_rate 0.15 above the fast-lap median.
+coupled,16,14,Turn 7,steer_peak_time,60.274,0.0,60.274,0.0,0.0,59.966,Microsector 14 (Turn 7): steer_peak_time 60.3 above the fast-lap median.
+coupled,16,14,Turn 7,throttle_release,214.0,32.0,182.0,170.00000000000003,167.0,196.00000000000003,Microsector 14 (Turn 7): throttle_release 182 above the fast-lap median.
+coupled,16,15,Str 7-8,throttle_mean,73.0,70.0,3.0,67.7336394258817,66.0,74.9498096919479,Microsector 15 (Str 7-8): throttle_mean 3 % above the fast-lap median.
+coupled,16,15,Str 7-8,brake_mean,31.0,24.0,7.0,31.0,29.0,35.0,Microsector 15 (Str 7-8): brake_mean 7 % above the fast-lap median.
+coupled,16,15,Str 7-8,brake_duration,1.9799999999999998,0.0,1.9799999999999998,1.9799999999999998,1.52,2.1999550092189706,Microsector 15 (Str 7-8): brake_duration 1.98 s above the fast-lap median.
+coupled,16,15,Str 7-8,abs_steer_mean,12.52,9.48,3.039999999999999,14.14,11.555,17.4,Microsector 15 (Str 7-8): abs_steer_mean 3.04 deg above the fast-lap median.
+coupled,16,15,Str 7-8,throttle_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 15 (Str 7-8): keep throttle_duration at the fast-lap median.
+coupled,16,15,Str 7-8,abs_steer_max,20.840000000000003,20.67,0.1700000000000017,23.36,21.410000000000004,36.667130797955664,Microsector 15 (Str 7-8): abs_steer_max 0.17 deg above the fast-lap median.
+coupled,16,15,Str 7-8,brake_length,79.0,0.0,79.0,79.0,64.0,89.0,Microsector 15 (Str 7-8): brake_length 79 above the fast-lap median.
+coupled,16,15,Str 7-8,steering_reversal_rate,0.01,0.01,0.0,0.015,0.0,0.16207199226040522,Microsector 15 (Str 7-8): keep steering_reversal_rate at the fast-lap median.
+coupled,16,15,Str 7-8,steer_peak_time,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 15 (Str 7-8): keep steer_peak_time at the fast-lap median.
+coupled,16,15,Str 7-8,throttle_release,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 15 (Str 7-8): keep throttle_release at the fast-lap median.
+coupled,16,16,Turn 8,throttle_mean,71.0,58.0,13.0,63.0,60.0,71.0,Microsector 16 (Turn 8): throttle_mean 13 % above the fast-lap median.
+coupled,16,16,Turn 8,brake_mean,10.0,12.0,-2.0,10.0,9.701933028874775,14.000000000000002,Microsector 16 (Turn 8): brake_mean 2 % below the fast-lap median.
+coupled,16,16,Turn 8,brake_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 16 (Turn 8): keep brake_duration at the fast-lap median.
+coupled,16,16,Turn 8,abs_steer_mean,29.03,39.96,-10.93,38.33,29.202637904510826,44.69,Microsector 16 (Turn 8): abs_steer_mean 10.9 deg below the fast-lap median.
+coupled,16,16,Turn 8,throttle_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 16 (Turn 8): keep throttle_duration at the fast-lap median.
+coupled,16,16,Turn 8,abs_steer_max,57.85,84.64,-26.79,78.35,63.33,82.91808076994937,Microsector 16 (Turn 8): abs_steer_max 26.8 deg below the fast-lap median.
+coupled,16,16,Turn 8,brake_length,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 16 (Turn 8): keep brake_length at the fast-lap median.
+coupled,16,16,Turn 8,steering_reversal_rate,1.0,1.41,-0.4099999999999999,1.36,1.0727929797614795,1.5925,Microsector 16 (Turn 8): steering_reversal_rate 0.41 below the fast-lap median.
+coupled,16,16,Turn 8,steer_peak_time,68.574,69.493,-0.9189999999999969,67.887,66.70949999999999,68.474,Microsector 16 (Turn 8): steer_peak_time 0.919 below the fast-lap median.
+coupled,16,16,Turn 8,throttle_release,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 16 (Turn 8): keep throttle_release at the fast-lap median.
+coupled,16,17,Str 8-9,throttle_mean,86.0,86.0,0.0,86.0,85.0,87.0,Microsector 17 (Str 8-9): keep throttle_mean at the fast-lap median.
+coupled,16,17,Str 8-9,brake_mean,13.0,12.0,1.0,13.0,13.0,14.0,Microsector 17 (Str 8-9): brake_mean 1 % above the fast-lap median.
+coupled,16,17,Str 8-9,brake_duration,1.66,1.84,-0.18000000000000016,1.73,1.5000000000000002,1.7599999999999998,Microsector 17 (Str 8-9): brake_duration 0.18 s below the fast-lap median.
+coupled,16,17,Str 8-9,abs_steer_mean,2.84,3.12,-0.28000000000000025,3.05,2.84,3.139155299408376,Microsector 17 (Str 8-9): abs_steer_mean 0.28 deg below the fast-lap median.
+coupled,16,17,Str 8-9,throttle_duration,9.32,7.98,1.3399999999999999,8.86,7.94,9.24,Microsector 17 (Str 8-9): throttle_duration 1.34 above the fast-lap median.
+coupled,16,17,Str 8-9,abs_steer_max,43.09,24.54,18.550000000000004,32.371116179959174,30.51,38.065,Microsector 17 (Str 8-9): abs_steer_max 18.6 deg above the fast-lap median.
+coupled,16,17,Str 8-9,brake_length,78.0,85.0,-7.0,80.05415403959529,73.0,84.5,Microsector 17 (Str 8-9): brake_length 7 below the fast-lap median.
+coupled,16,17,Str 8-9,steering_reversal_rate,0.0,0.0,0.0,0.0,0.0,0.01,Microsector 17 (Str 8-9): keep steering_reversal_rate at the fast-lap median.
+coupled,16,17,Str 8-9,steer_peak_time,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 17 (Str 8-9): keep steer_peak_time at the fast-lap median.
+coupled,16,17,Str 8-9,throttle_release,409.0,350.0,59.0,394.0,358.99999999999994,407.99999999999994,Microsector 17 (Str 8-9): throttle_release 59 above the fast-lap median.
+coupled,16,18,Turn 9,throttle_mean,61.0,52.0,9.0,60.0,53.5,61.84854103962333,Microsector 18 (Turn 9): throttle_mean 9 % above the fast-lap median.
+coupled,16,18,Turn 9,brake_mean,4.761279904030479,10.0,-5.238720095969521,7.0,4.413919607163603,8.0,Microsector 18 (Turn 9): brake_mean 5.24 % below the fast-lap median.
+coupled,16,18,Turn 9,brake_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 18 (Turn 9): keep brake_duration at the fast-lap median.
+coupled,16,18,Turn 9,abs_steer_mean,37.87,47.69,-9.82,42.14,39.72379713536284,45.78,Microsector 18 (Turn 9): abs_steer_mean 9.82 deg below the fast-lap median.
+coupled,16,18,Turn 9,throttle_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 18 (Turn 9): keep throttle_duration at the fast-lap median.
+coupled,16,18,Turn 9,abs_steer_max,59.92,74.22,-14.299999999999997,58.78,56.91,68.69999999999999,Microsector 18 (Turn 9): abs_steer_max 14.3 deg below the fast-lap median.
+coupled,16,18,Turn 9,brake_length,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 18 (Turn 9): keep brake_length at the fast-lap median.
+coupled,16,18,Turn 9,steering_reversal_rate,0.76,1.33,-0.5700000000000001,1.2,0.97,1.4525,Microsector 18 (Turn 9): steering_reversal_rate 0.57 below the fast-lap median.
+coupled,16,18,Turn 9,steer_peak_time,78.334,80.449,-2.114999999999995,77.509,77.3275,78.011,Microsector 18 (Turn 9): steer_peak_time 2.11 below the fast-lap median.
+coupled,16,18,Turn 9,throttle_release,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 18 (Turn 9): keep throttle_release at the fast-lap median.
+coupled,16,19,Str 0-1 (Start),throttle_mean,100.0,100.0,0.0,100.0,100.0,100.0,Microsector 19 (Str 0-1 (Start)): keep throttle_mean at the fast-lap median.
+coupled,16,19,Str 0-1 (Start),brake_mean,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 19 (Str 0-1 (Start)): keep brake_mean at the fast-lap median.
+coupled,16,19,Str 0-1 (Start),brake_duration,2.02,2.04,-0.020000000000000018,2.1367442856504804,2.02,2.99,Microsector 19 (Str 0-1 (Start)): brake_duration 0.02 s below the fast-lap median.
+coupled,16,19,Str 0-1 (Start),abs_steer_mean,15.74,14.41,1.33,15.74,15.057500000000001,16.16,Microsector 19 (Str 0-1 (Start)): abs_steer_mean 1.33 deg above the fast-lap median.
+coupled,16,19,Str 0-1 (Start),throttle_duration,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 19 (Str 0-1 (Start)): keep throttle_duration at the fast-lap median.
+coupled,16,19,Str 0-1 (Start),abs_steer_max,58.09,38.9,19.190000000000005,49.67999999999999,46.147499999999994,53.23807351119097,Microsector 19 (Str 0-1 (Start)): abs_steer_max 19.2 deg above the fast-lap median.
+coupled,16,19,Str 0-1 (Start),brake_length,104.99999999999999,104.0,0.9999999999999858,109.0,104.0,145.0,Microsector 19 (Str 0-1 (Start)): brake_length 1 above the fast-lap median.
+coupled,16,19,Str 0-1 (Start),steering_reversal_rate,0.71,0.25,0.45999999999999996,0.84,0.5900000000000001,1.06,Microsector 19 (Str 0-1 (Start)): steering_reversal_rate 0.46 above the fast-lap median.
+coupled,16,19,Str 0-1 (Start),steer_peak_time,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 19 (Str 0-1 (Start)): keep steer_peak_time at the fast-lap median.
+coupled,16,19,Str 0-1 (Start),throttle_release,0.0,0.0,0.0,0.0,0.0,0.0,Microsector 19 (Str 0-1 (Start)): keep throttle_release at the fast-lap median.
