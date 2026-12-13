@@ -10,7 +10,7 @@
 html,body{margin:0;height:100%;font:12px/1.4 var(--font);color:var(--t1);background:var(--canvas);
  font-variant-numeric:tabular-nums}
 #app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);
- grid-template-rows:auto minmax(0,1fr) minmax(300px,32%);gap:12px;height:100vh;min-height:1060px;
+ grid-template-rows:auto minmax(0,1fr) minmax(570px,44%);gap:12px;height:100vh;min-height:1300px;
  padding:2px;outline:none}
 button{font:inherit;color:var(--t1);cursor:pointer;-webkit-tap-highlight-color:transparent}
 button,input[type=range]{transition:transform 120ms ease-out,background-color 120ms ease-out,
@@ -60,6 +60,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 .bd{width:14px;height:8px;border-radius:2px;background:var(--bd);border:1px solid var(--bd2);flex:none}
 .dsh{width:14px;border-top:2px dashed var(--t3);flex:none}
 .rl{width:14px;border-top:1.5px dashed var(--t1);flex:none}
+.sl{width:14px;height:2px;opacity:.7;flex:none}
 .dot{width:8px;height:8px;border-radius:50%;flex:none}
 .hint{color:var(--t3);font-size:11px}
 .panel{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
@@ -94,7 +95,13 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none}
 .row .val{white-space:nowrap;overflow:hidden;color:var(--t1)}.val small{color:var(--t3);font-size:11px}
 .mk{display:flex;gap:4px;justify-content:flex-end}
 .mk i{width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1.5px #fff}
-#brk{padding:0 12px 8px;font-size:12px;color:var(--t2)}
+#brk,#lin{padding:0 12px 8px;font-size:12px;color:var(--t2)}
+#lin:empty{display:none}
+#cor{display:flex;gap:16px;height:188px;flex:none;padding:0 12px 8px}
+#cl{flex:65 1 0;min-width:0}#cx{flex:35 1 0;min-width:0}
+#cor .ct{font-size:11px;font-weight:600;color:var(--t2);height:16px}
+#cor .cw{position:relative;height:138px}#cor .cap{font-size:11px;color:var(--t3);margin-top:4px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tblw{flex:1;min-height:0;overflow:auto;border-top:1px solid var(--bd)}
 #tbl{border-collapse:collapse;width:100%;font-size:12px}
 #tbl th{position:sticky;top:0;background:var(--fill);text-align:left;font-weight:600;
@@ -148,9 +155,12 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none}
  <div id="wrap"><canvas id="cv"></canvas></div>
  <div id="ro"></div>
  <div class="note">Estimate only: the data hold one row per lap &times; microsector and no position
-  channel, so car positions are estimated and both cars are drawn on the dashed theoretical line
-  (TUMFTM's computed minimum-curvature line), an assumption for display only. The drivers' actual
-  lines were not recorded. Wheel = zoom, drag = pan.</div>
+  channel, so car positions and driver lines are estimates. Per corner, the apex radius is
+  estimated from the slowest speed and the peak lateral g and yaw rate, and the line is drawn
+  between the track centre line and the dashed theoretical line (TUMFTM's computed
+  minimum-curvature line, not driven) according to that radius. Turn-in and apex positions are
+  not measured, and the cars ride these estimated lines. Brake zones are estimated too. Wheel =
+  zoom, drag = pan.</div>
 </section>
 <section class="panel" id="traces">
  <div class="ph"><h2>Traces along the lap</h2>
@@ -167,6 +177,11 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none}
  <div class="ph"><h2 id="it"></h2>
   <span class="hint">Your reference lap vs the optimized target. Judged by the surrogate model only,
    not driven in ACC.</span></div>
+ <div id="cor"><div id="cl"><div class="ct">Line through the corner</div>
+  <div class="cw"><canvas id="cc"></canvas></div>
+  <div class="cap">Estimated from apex radius; turn-in and apex positions are not measured.</div></div>
+  <div id="cx"><div class="ct">Apex</div><div class="cw" style="height:154px"><canvas id="ca"></canvas></div></div></div>
+ <div id="lin"></div>
  <div id="brk"></div>
  <div id="tblw"><table id="tbl"><thead><tr><th>Input</th><th>Unit</th><th>Yours</th>
   <th>Optimized</th><th>Fast median</th><th>Difference</th><th>Instruction</th></tr></thead>

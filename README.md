@@ -101,7 +101,8 @@ Or in the browser: `streamlit run app.py`, upload the CSV, choose the driver and
 click Run coach. The app runs `coaching_algorithm.py` (a copy of `coach.py` that
 reports each GA generation) with the default options and shows the report and a live
 convergence chart. After a run, the same page shows a MoTeC-style workspace: a map of
-Brands Hatch GP with both laps' estimated car positions and brake zones, stacked traces
+Brands Hatch GP with both laps' estimated car positions and brake zones (plus an estimated
+racing line per lap, from each corner's apex radius, between the centre line and the theoretical line), stacked traces
 (speed, brake, throttle, steering, time gained) with a cursor synced to the map, the
 microsectors ranked by predicted gain, and every input change for the selected
 microsector. The last run is saved under `coach_runs/` and comes back after a refresh.
