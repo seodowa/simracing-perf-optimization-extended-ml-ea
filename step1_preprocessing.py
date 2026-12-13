@@ -1,7 +1,8 @@
 """
 Step 1 - Data preprocessing (Section III.C).
 
-    C.1  microsector segmentation (the 19 ordered microsectors)
+    C.1  microsector segmentation (the 19 ordered microsectors); brake-event KPIs
+         are zeroed where the brake pedal is never pressed (see load_segment_table)
     C.2  lap filtering
     C.3  training and test split by driver
     C.4  candidate control KPIs and their min-max scaling for the GA
@@ -45,6 +46,15 @@ def load_segment_table(path):
     })
     for short_name, column in cfg.CANDIDATE_KPIS.items():
         rows[short_name] = raw[column].astype(float)
+
+    # A brake event needs the brake pedal. In the main dataset, 312 of the 826
+    # "Str 0-1 (Start)" rows (a flat-out straight) carry a brake length and duration
+    # although the pedal is never pressed there (BRAKE _Max = 0); 88 % of them equal the
+    # same lap's "Str 0-1 (End)" values exactly, i.e. the Paddock Hill braking was copied
+    # into the other half of the straight. Brake-event KPIs are zeroed where the pedal
+    # is never pressed (49 further rows over the other microsectors).
+    no_pedal = rows["brake_max"] <= 0
+    rows.loc[no_pedal, ["brake_length", "brake_duration", "trail_braking_duration"]] = 0.0
 
     unknown = sorted(set(rows["ms_name"]) - set(cfg.MICROSECTOR_ORDER))
     if unknown:

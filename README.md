@@ -236,6 +236,31 @@ to repeat the preliminary tests mentioned in G.6; Chapter III does not use them.
 14. **Grid-search shortcut.** For each combination of the other settings, one model with 1,000 trees is fitted per fold and the 200- and 500-tree scores come from its first trees. This gives the same predictions as fitting those models separately (checked 2026-12-03).
 15. **Recorded lap time** in F.4 and H.7 is the sum of the lap's recorded microsector times (F.4).
 
+## Brake-event cleaning (2026-12-13)
+
+`step1_preprocessing.load_segment_table` now sets brake length, brake duration and
+trail-braking duration to 0 in every row where the brake pedal is never pressed
+(`BRAKE _Max` = 0). In the main dataset, 312 of the 826 rows of microsector 19
+(Str 0-1 (Start), a flat-out straight: no pedal on 92 % of laps) carried a brake length
+and duration anyway. In 88 % of them the values equal the same lap's microsector 1 (the
+Paddock Hill braking) exactly, so they were copied into the other half of the straight.
+They appeared on 88 % of the fastest-quartile laps against 21 % of the others, so the
+surrogate model used them as a marker of a fast lap and the GA asked for about 145 m of
+braking on the straight. 49 more rows over the other microsectors are affected.
+
+Default run before and after the cleaning (30 paired seeds; the tables below are older
+runs and keep their own numbers):
+
+| | Before | After |
+|---|---|---|
+| Selected KPIs | same 10 | same 10, different rank order |
+| Lap rollout, lap-time MAE (epsilon) | 2.058 s | 2.013 s |
+| Coupled / independent re-scored lap time | 85.92 s / 86.68 s | 85.99 s / 86.75 s |
+| Paired difference (independent minus coupled) | 0.77 s | 0.67 s |
+| Wilcoxon p; rank-biserial | 3.7e-9; 0.996 | 6.5e-6; 0.959 |
+| Difference larger than epsilon; robust | no; no | no; no |
+| Targets changed after Holm (of 190) | 34 | 23 |
+
 ## Results on the main dataset (runs of 2026-11-16, before the lap-closure constraint and the uncertainty band; see code/results_panel_runs_2026-11-30.zip for the current runs)
 
 The same for every run below:
