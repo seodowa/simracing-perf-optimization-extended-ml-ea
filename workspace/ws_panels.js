@@ -34,8 +34,11 @@ function saveState(store) {
     zoom: S.zoom, free: S.free, sel: S.sel }));
 }
 
-function selectMs(ms) {                // single place that changes the selected microsector
-  if (ms === S.sel) return;
+function selectMs(ms, explicit) {      // single place that changes the selected microsector
+  if (explicit) {                      // a click on a bar or the map also frames the sector
+    S.sel = ms; setCam("selected", true); showSelection(); return;
+  }
+  if (ms === S.sel) return;            // seeking on the traces keeps the camera
   S.sel = ms;
   if (S.cam === "selected") S.zoom = clampZ(fit(selBox(), 25).s);
   showSelection();
@@ -50,6 +53,7 @@ function showSelection() {
   if (b.on_end && b.you !== b.sug)
     text += `: start braking ≈ ${fmt(Math.abs(b.you - b.sug), 0)} m ${b.sug < b.you ? "later" : "earlier"}`;
   $("brk").textContent = text + ` (${tail}).`;
+  $("lin").textContent = s.line ? s.line.advice + " (estimated from the apex radius; the line is not measured)." : "";
   const body = $("tbl").tBodies[0]; body.textContent = "";
   const num = v => String(Number(v.toFixed(2)));
   for (const r of s.inputs) {
@@ -66,7 +70,7 @@ function buildBars() {
   const rows = P.sectors.slice().sort((a, b) => b.gain - a.gain);
   for (const s of rows) {
     const el = document.createElement("div"), mk = document.createElement("span");
-    el.className = "row"; el.onclick = () => selectMs(s.ms);
+    el.className = "row"; el.onclick = () => selectMs(s.ms, true);
     const parts = ["lab", "trk", "val"].map(c => { const d = document.createElement("span"); d.className = c; return d; });
     parts[0].textContent = `${s.ms} ${s.name}`;
     const bar = document.createElement("div"); bar.className = "bar";
@@ -102,9 +106,11 @@ function buildLegend() {
     `Gain (predicted): ${fmt(lo.gain, 2)} s <i class="sw" style="width:48px;height:6px;` +
       `background:linear-gradient(90deg,${lo.color},${hi.color})"></i> ${fmt(hi.gain, 2)} s`,
     '<i class="rl"></i>Theoretical line (minimum curvature, not driven)',
+    `<i class="sl" style="background:${P.colors.you}"></i>Your line (estimated from apex radius)`,
+    `<i class="sl" style="background:${P.colors.opt}"></i>Fast drivers' line (estimated)`,
     sw(P.colors.you) + "Estimated brake zone: yours (outer left lane)",
     sw(P.colors.opt) + "Suggested (outer right lane)",
-    dot(P.colors.you) + dot(P.colors.opt) + "Cars (estimated positions, drawn on the theoretical line)",
+    dot(P.colors.you) + dot(P.colors.opt) + "Cars (estimated positions: you on your estimated line, optimized on the fast drivers' line)",
     `Lap times (predicted): you ${fmt(P.laps.you.time, 3)} s, optimized ${fmt(P.laps.opt.time, 3)} s`,
   ].map(chip).join("");
 }
@@ -135,7 +141,7 @@ function start() {
     const dt = Math.min((now - last) / 1000, 0.25); last = now;
     if (S.playing) { S.t += dt * S.speed; if (S.t > TMAX + HOLD) S.t = 0; }
     try {
-      drawMap(); drawTraces(); readoutMap(); readoutTraces(); updateLive();
+      drawMap(); drawTraces(); drawCorner(); readoutMap(); readoutTraces(); updateLive();
       $("scrub").value = tcl(); fillRange($("scrub")); syncSeg("speed", S.speed);
       $("tt").textContent = `t = ${fmt(tcl(), 2)} s`;
       $("play").dataset.p = S.playing ? "1" : "0";

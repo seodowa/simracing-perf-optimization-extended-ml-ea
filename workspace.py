@@ -17,13 +17,14 @@ import streamlit as st
 from matplotlib import colors
 
 import config as cfg
+import track_lines as tl
 import track_map as tm
 
 HERE = Path(__file__).parent
 YOU, OPT = "#E8590C", "#1C6FD8"
 GAIN_RAMP = ["#A291E8", "#8470DF", "#6A4CE2", "#4B2FB8", "#33208A"]  # light = small gain
-HEIGHT = 1120
-PARTS = ("workspace.html", "ws_map.js", "ws_traces.js", "ws_panels.js")
+HEIGHT = 1360
+PARTS = ("workspace.html", "ws_map.js", "ws_traces.js", "ws_corner.js", "ws_panels.js")
 
 
 def _r(a, nd: int = 1) -> list[float]:
@@ -102,6 +103,7 @@ def build_payload(result: dict) -> dict:
     line = tm.load_centerline()
     left, right = tm.track_edges(line)
     race = tm.raceline_by_distance(line)
+    lines, line_info, offsets = tl.workspace_lines(line, ref)
     on_start, on_end = (ref["BRAKE _Start"] > 0).to_numpy(), (ref["BRAKE _End"] > 0).to_numpy()
     sug_len = targets[targets["kpi"] == "brake_length"].sort_values("ms")["optimized"].to_numpy()
     your_len = ref["Brake_length_Avg"].to_numpy()
@@ -126,7 +128,7 @@ def build_payload(result: dict) -> dict:
             "x": _r(p[:, 0]), "y": _r(p[:, 1]), "label": _r(p[len(p) // 2]),
             "brake": {"you": zlen(your_zone, i + 1), "sug": zlen(sug_zone, i + 1),
                       "on_end": bool(on_end[i])},
-            "inputs": _inputs(targets, int(ms))})
+            "line": line_info.get(int(ms)), "inputs": _inputs(targets, int(ms))})
     v = {k: np.r_[s["start_speed_kmh"], micro[f"{k}_chained_v_exit"]]
          for k in ("reference", "optimized")}
     laps = {}
@@ -139,8 +141,8 @@ def build_payload(result: dict) -> dict:
         "track": {"x": _r(line.x), "y": _r(line.y), "d": _r(line.d, 3),
                   "lx": _r(left[:, 0]), "ly": _r(left[:, 1]),
                   "rx": _r(right[:, 0]), "ry": _r(right[:, 1]), "length": tm.LAP_LENGTH_M},
-        "raceline": {"x": _r(race.x), "y": _r(race.y), "d": _r(race.d, 3)},
-        "bounds": _r(tm.MS_BOUNDS, 3), "sectors": sectors,
+        "raceline": {"x": _r(race.x), "y": _r(race.y), "d": _r(race.d, 3)}, "lines": lines,
+        "offsets": offsets, "bounds": _r(tm.MS_BOUNDS, 3), "sectors": sectors,
         "traces": _traces(ref, micro, targets, s),
         "your_lanes": _lane(line, your_zone, float(line.w_left.max() + 3)),
         "sug_lanes": _lane(line, sug_zone, -float(line.w_right.max() + 3)),

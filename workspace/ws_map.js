@@ -44,12 +44,13 @@ function tAtDist(lap, d) {            // time the lap reaches distance d (d is m
   return lerp(a.t[i], a.t[i + 1], (d - a.d[i]) / ((a.d[i + 1] - a.d[i]) || 1));
 }
 const ringD = T.d.concat([T.d[0] + L]), ringX = T.x.concat([T.x[0]]), ringY = T.y.concat([T.y[0]]);
-const RL = P.raceline, rlD = RL.d.concat([RL.d[0] + L]);       // cars ride the race line
-const rlX = RL.x.concat([RL.x[0]]), rlY = RL.y.concat([RL.y[0]]);
-function posAt(d) {
-  d = ((d % L) + L) % L; if (d < rlD[0]) d += L;
-  const i = bsearch(rlD, d), f = (d - rlD[i]) / ((rlD[i + 1] - rlD[i]) || 1);
-  return [lerp(rlX[i], rlX[i + 1], f), lerp(rlY[i], rlY[i + 1], f)];
+const RING = {};                       // cars ride their estimated lines, rings indexed by d
+for (const k of ["you", "opt"]) { const l = P.lines[k];
+  RING[k] = { d: l.d.concat([l.d[0] + L]), x: l.x.concat([l.x[0]]), y: l.y.concat([l.y[0]]) }; }
+function posAt(lap, d) {
+  const r = RING[lap]; d = ((d % L) + L) % L; if (d < r.d[0]) d += L;
+  const i = bsearch(r.d, d), f = (d - r.d[i]) / ((r.d[i + 1] - r.d[i]) || 1);
+  return [lerp(r.x[i], r.x[i + 1], f), lerp(r.y[i], r.y[i + 1], f)];
 }
 const speedAt = (lap, t) => (dAt(lap, t + 0.05) - dAt(lap, t - 0.05)) / 0.1 * 3.6;
 function sectorAt(d) {
@@ -70,7 +71,7 @@ function curView(tc) {
   if (S.cam === "selected") { const b = selBox();
     return { cx: (b[0] + b[1]) / 2, cy: (b[2] + b[3]) / 2, s: S.zoom }; }
   if (S.cam === "follow-you" || S.cam === "follow-opt") {
-    const p = posAt(dAt(S.cam === "follow-you" ? "you" : "opt", tc));
+    const lap = S.cam === "follow-you" ? "you" : "opt", p = posAt(lap, dAt(lap, tc));
     return { cx: p[0], cy: p[1], s: S.zoom };
   }
   return S.free;
@@ -105,13 +106,13 @@ function drawStartFinish() {
 }
 function drawCar(lap, t, color, tag, dy) {
   for (let k = 15; k >= 1; k--) {      // trail of the last 1.5 s, fading
-    const a = posAt(dAt(lap, t - k * 0.1)), b = posAt(dAt(lap, t - (k - 1) * 0.1));
+    const a = posAt(lap, dAt(lap, t - k * 0.1)), b = posAt(lap, dAt(lap, t - (k - 1) * 0.1));
     ctx.strokeStyle = color; ctx.globalAlpha = 0.6 * (1 - k / 16);
     ctx.lineWidth = Math.max(2 * V.s, 3); ctx.lineCap = "round";
     ctx.beginPath(); ctx.moveTo(sx(a[0]), sy(a[1])); ctx.lineTo(sx(b[0]), sy(b[1])); ctx.stroke();
   }
   ctx.globalAlpha = 1;
-  const p = posAt(dAt(lap, t)), x = sx(p[0]), y = sy(p[1]), r = Math.max(2.5 * V.s, 6);
+  const p = posAt(lap, dAt(lap, t)), x = sx(p[0]), y = sy(p[1]), r = Math.max(2.5 * V.s, 6);
   ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = color; ctx.fill();
   ctx.lineWidth = 2; ctx.strokeStyle = "#fff"; ctx.stroke();
   ctx.font = "600 12px " + FONT; ctx.textAlign = "left";
@@ -137,6 +138,12 @@ function drawMap() {
   ctx.beginPath(); poly(R.x, R.y, 0, R.x.length - 1); ctx.closePath();
   ctx.setLineDash([6, 5]); ctx.strokeStyle = INK; ctx.lineWidth = 1.25; ctx.stroke();
   ctx.setLineDash([]);
+  const zoomed = S.cam === "selected";                              // estimated driver lines
+  ctx.globalAlpha = zoomed ? 0.85 : 0.55; ctx.lineWidth = zoomed ? 2.5 : 1.5;
+  for (const k of ["opt", "you"]) { const l = P.lines[k];
+    ctx.beginPath(); poly(l.x, l.y, 0, l.x.length - 1); ctx.closePath();
+    ctx.strokeStyle = P.colors[k]; ctx.stroke(); }
+  ctx.globalAlpha = 1;
   const sel = sector(S.sel), ia = ringD.findIndex(d => d >= sel.d0);
   const ib = ringD.findIndex(d => d > sel.d1) - 1;
   ctx.beginPath(); poly(T.lx, T.ly, ia, ib);                         // selected outline
@@ -220,7 +227,7 @@ function bindMap() {
   cv.addEventListener("pointerup", e => {
     if (drag && moved <= 4) {          // a click, not a pan: select the sector under it
       const r = cv.getBoundingClientRect(), ms = hitSector(e.clientX - r.left, e.clientY - r.top);
-      if (ms) selectMs(ms);
+      if (ms) selectMs(ms, true);
     }
     drag = null; cv.style.cursor = "grab"; });
 }
