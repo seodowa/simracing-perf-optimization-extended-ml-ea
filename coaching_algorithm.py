@@ -56,6 +56,7 @@ import json
 import os
 import pickle
 import random
+import sys
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
@@ -108,7 +109,9 @@ def run_ga(fitness_function, scaler, seed, generations, initial_pool,
     for individual in population:
         _clip_and_mask(individual, active_mask)
     _evaluate_batch(population, fitness_function, shape)
-    print(f"GEN {seed} 0 {min(ind.fitness.values[0] for ind in population)}", flush=True)
+    # One write per line: with `python -u`, print() writes text and "\n" separately,
+    # so lines from parallel workers interleave and break coach_page.py's parser.
+    sys.stdout.write(f"GEN {seed} 0 {min(ind.fitness.values[0] for ind in population)}\n")
 
     for generation in range(1, generations + 1):
         elites = [toolbox.clone(ind) for ind in tools.selBest(population, cfg.GA_ELITES)]
@@ -121,8 +124,8 @@ def run_ga(fitness_function, scaler, seed, generations, initial_pool,
         _evaluate_batch([ind for ind in offspring if not ind.fitness.valid],
                         fitness_function, shape)
         population = elites + offspring
-        print(f"GEN {seed} {generation} {min(ind.fitness.values[0] for ind in population)}",
-              flush=True)
+        sys.stdout.write(
+            f"GEN {seed} {generation} {min(ind.fitness.values[0] for ind in population)}\n")
 
     return np.asarray(tools.selBest(population, 1)[0], dtype=float).reshape(shape)
 
