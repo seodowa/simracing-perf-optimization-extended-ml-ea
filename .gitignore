@@ -1,1 +1,14 @@
 .venv/
+.stratum/handoff.md
+.stratum/lessons.md
+.stratum/weather.json
+.stratum/powerline.json
+.stratum/git-guard.json
+.stratum/worker
+.stratum/models.json
+graphify-out/
+**/.claude/settings.local.json
+.stratum/advisor/
+.stratum/approve/
+.stratum/autonomous/
+.hallmark/
