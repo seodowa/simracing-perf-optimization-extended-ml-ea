@@ -36,7 +36,7 @@ def prepare(data: bytes, file_name: str, driver: str) -> str:
 
 
 def load(path: str) -> dict:
-    """The result dict the Coach and Track pages use, read from a finished run folder."""
+    """The result dict the Coach page uses, read from a finished run folder."""
     def read(name: str) -> str:
         with open(os.path.join(path, name), encoding="utf-8") as fh:
             return fh.read()

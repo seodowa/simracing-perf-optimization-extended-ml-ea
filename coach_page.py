@@ -13,12 +13,14 @@ import streamlit as st
 
 import coach_runs
 import config as cfg
+import track_charts as tc
+import track_map as tm
+from workspace import reference_rows, render_workspace
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUNDLE = os.path.join(HERE, "results", "prototype_bundle.pkl")
 
 st.title("Coach")
-st.caption("Prototype (Chapter III, Section G.8): coaching from one driver's own laps.")
 
 if not os.path.exists(BUNDLE):
     st.error("No trained model found at results/prototype_bundle.pkl. Run this first:\n\n"
@@ -29,7 +31,6 @@ if not os.path.exists(BUNDLE):
 def run_coach(data: bytes, file_name: str, driver_id: str) -> None:
     """Run coaching_algorithm.py with a live GA chart; store the result (saved on disk)."""
     out = coach_runs.prepare(data, file_name, driver_id)
-    st.subheader("Running the GA")
     bar = st.progress(0.0, text="Starting (a few minutes in all)...")
     chart = st.empty()
     log, best, plan, last = [], {}, None, 0.0
@@ -82,16 +83,17 @@ def run_coach(data: bytes, file_name: str, driver_id: str) -> None:
     st.session_state["result"] = coach_runs.load(out)
 
 
-upload = st.file_uploader("Driver laps (segment-level CSV, same columns as the main dataset)",
-                          type="csv")
+
+ga_slot = st.container()          # always present, so the workspace below keeps its position
+c_up, c_drv, c_run, c_cap = st.columns([3, 1.6, 1.1, 4], vertical_alignment="bottom")
+upload = c_up.file_uploader("Driver laps (segment-level CSV)", type="csv")
+last = coach_runs.current() if upload is None else None
 if upload is None:
     # The uploader resets on page switches and refreshes: show the last saved run instead.
-    result = coach_runs.current()
-    if result is None:
+    if last is None:
+        c_cap.info("Upload a segment-level CSV with the same columns as the main dataset.")
         st.stop()
-    st.info(f"Showing the last coach run: driver **{result['driver']}**, file "
-            f"`{result['file_name']}`. Upload a CSV to coach a driver again.")
-    driver_id, file_hash = result["driver"], result["file_hash"]
+    drivers, file_hash = [last["driver"]], last["file_hash"]
 else:
     data = upload.getvalue()
     file_hash = hashlib.sha1(data).hexdigest()
@@ -101,23 +103,28 @@ else:
     except ValueError as exc:
         st.error(f"This CSV cannot be read: {exc}")
         st.stop()
-    driver_id = st.selectbox("Driver", drivers) if len(drivers) > 1 else drivers[0]
-    if len(drivers) == 1:
-        st.write(f"Driver: **{driver_id}**")
-    if st.button("Run coach", type="primary"):
+driver_id = c_drv.selectbox("Driver", drivers, disabled=len(drivers) < 2)
+if c_run.button("Run coach", type="primary", disabled=upload is None):
+    with ga_slot, st.expander("GA progress", expanded=True):
         run_coach(data, upload.name, driver_id)
 
 result = coach_runs.current()
 if result is None or (result["driver"], result["file_hash"]) != (driver_id, file_hash):
+    c_cap.info("No coach run for this file and driver yet: press Run coach (a few minutes).")
     st.stop()
+s, micro = result["summary"], result["micro"]
+shown = "Showing the last coach run: " if upload is None else "Coach run: "
+c_cap.caption(f"{shown}driver **{result['driver']}**, file `{result['file_name']}`, reference lap "
+              f"**{s['reference_lap_id']}**." + (" Upload a CSV to coach a driver again."
+                                                  if upload is None else ""))
 
-s, micro, targets = result["summary"], result["micro"], result["targets"]
-
-c1, c2, c3 = st.columns(3)
-c1.metric("Your reference lap (predicted)", f"{s['reference_chained_lap_time_s']:.3f} s")
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("Your lap (predicted)", f"{s['reference_chained_lap_time_s']:.3f} s")
 c2.metric("Optimized lap (predicted)", f"{s['optimized_chained_lap_time_s']:.3f} s")
 c3.metric("Predicted gain", f"{s['predicted_total_gain_s']:.3f} s")
-
+c4.metric("Model lap-time error \u03b5", f"{s['epsilon_s']:.3f} s",
+          help="Typical error of the surrogate model on one lap. A gain below this is not "
+               "reliable.")
 if s["out_of_range_share"] > 0:
     st.warning(f"{s['out_of_range_share']:.0%} of your microsector rows have at least one input "
                "outside the range of the training laps. Predictions there are less reliable.")
@@ -127,22 +134,27 @@ if s["total_gain_within_model_error"]:
 if not s["optimized_lap_feasible"]:
     st.warning("The optimized lap does not satisfy the feasibility constraints (G.6).")
 
-st.subheader("Where to gain time")
-chart = micro.assign(microsector=micro["ms"].map("{:02d}".format) + " " + micro["ms_name"])
-st.bar_chart(chart, x="microsector", y="predicted_gain_s", y_label="Predicted gain (s)")
-st.dataframe(micro[["ms", "ms_name", "predicted_gain_s", "test_mae_dt_s",
-                    "gain_within_model_error", "reference_chained_dt", "optimized_chained_dt"]],
-             hide_index=True)
-
-st.subheader("What to change")
-ms = st.selectbox("Microsector", micro["ms"],
-                  format_func=lambda n: f"{n} {cfg.MICROSECTOR_ORDER[n - 1]}")
-st.dataframe(targets[targets["ms"] == ms][["kpi", "unit", "your_reference_lap", "optimized",
-                                           "difference", "instruction"]],
-             hide_index=True)
+render_workspace(result)
 
 with st.expander("Full text report"):
     st.text(result["report"])
-st.download_button("Download report", result["report"], file_name=f"coach_report_{driver_id}.txt")
-st.caption("These targets are judged by the surrogate model only and have not been tested "
-           "by driving them in ACC.")
+    st.download_button("Download report", result["report"],
+                       file_name=f"coach_report_{driver_id}.txt")
+
+with st.expander("All telemetry channels (reference lap)"):
+    ref = reference_rows(result["raw"], s)
+    stats = r"_(Min|Max|Avg|Start|End|Change|Std Dev)$"
+    cols = set(ref.columns)
+    chans = sorted({re.sub(stats, "", c) for c in cols if re.search(stats, c)
+                    if {f"{re.sub(stats, '', c)}_{x}" for x in ("Min", "Avg", "Max")} <= cols})
+    ch = st.selectbox("Channel", chans)
+    st.altair_chart(tc.channel_chart(
+        pd.DataFrame({"ms": range(1, len(ref) + 1), "d0": tm.MS_BOUNDS[:-1],
+                      "d1": tm.MS_BOUNDS[1:], "lo": ref[f"{ch}_Min"], "avg": ref[f"{ch}_Avg"],
+                      "hi": ref[f"{ch}_Max"]}), ch))
+    st.dataframe(ref, hide_index=True)
+
+st.caption(tm.TRACK_SOURCE)
+st.caption("Car positions and brake zones inside a microsector are estimates: the data hold one "
+           "row per microsector. Targets are judged by the surrogate model only and have not "
+           "been driven in ACC.")
