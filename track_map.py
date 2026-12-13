@@ -3,6 +3,8 @@ Brands Hatch GP track geometry for the coach UI (map, car position, brake zones)
 
 Centre line: TUMFTM racetrack-database, tracks/BrandsHatch.csv (LGPL-3.0),
 https://github.com/TUMFTM/racetrack-database, saved as track/BrandsHatch.csv.
+Theoretical line: the same database's racelines/BrandsHatch.csv (minimum summed curvature,
+same coordinates), saved as track/BrandsHatch_raceline.csv. It is computed, not driven.
 It is aligned to the lap distance of the segment-level data (0 = start/finish
 line, microsectors in the order of config.MICROSECTOR_ORDER):
 
@@ -27,8 +29,10 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TRACK_CSV = os.path.join(HERE, "track", "BrandsHatch.csv")
-TRACK_SOURCE = ("Track outline: TUMFTM racetrack-database (BrandsHatch.csv, LGPL-3.0), "
-                "aligned to the lap distance of the telemetry.")
+RACELINE_CSV = os.path.join(HERE, "track", "BrandsHatch_raceline.csv")
+TRACK_SOURCE = ("Track outline and theoretical line: TUMFTM racetrack-database (BrandsHatch.csv, "
+                "LGPL-3.0), aligned to the lap distance of the telemetry. The theoretical line is "
+                "their minimum-curvature race line, computed for the track, not driven by anyone.")
 
 START_OFFSET_M = 11.0          # start/finish line, metres along the file
 LAP_LENGTH_M = 3911.0          # sum of median Sector_Length (data lap distance)
@@ -54,6 +58,11 @@ def load_centerline(path: str = TRACK_CSV) -> pd.DataFrame:
     return (pd.DataFrame({"x": xy[:, 0], "y": xy[:, 1], "d": d,
                           "w_right": pts[:, 2], "w_left": pts[:, 3]})
             .sort_values("d").reset_index(drop=True))
+
+
+def load_raceline(path: str = RACELINE_CSV) -> np.ndarray:
+    """Theoretical (minimum-curvature) race line as (n, 2) x/y points, centre line's frame."""
+    return np.loadtxt(path, delimiter=",", comments="#")[:, :2]
 
 
 def track_edges(line: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
@@ -199,6 +208,15 @@ def _self_check() -> None:
     left, right = track_edges(line)
     width = np.hypot(*(left - right).T)
     assert np.allclose(width, line["w_left"] + line["w_right"], rtol=1e-6)
+    dense_d = np.arange(0.0, LAP_LENGTH_M, 0.5)                 # race line stays on the track
+    dense = position(line, dense_d)
+    half = np.interp(dense_d, line["d"], np.maximum(line["w_left"], line["w_right"]))
+    race = load_raceline()
+    near = np.argmin(((race[:, None, :] - dense[None, :, :]) ** 2).sum(-1), axis=1)
+    off = np.hypot(*(race - dense[near]).T)
+    print(f"theoretical line: max offset from centre line {off.max():.1f} m "
+          f"(half-width there {half[near][off.argmax()]:.1f} m)")
+    assert (off <= half[near] + 0.5).all()
     zones = brake_zones(np.r_[50.0, 30.0, 400.0, np.zeros(16)],
                         np.r_[False, True, False, np.zeros(16, bool)],
                         np.r_[True, False, False, np.zeros(16, bool)])

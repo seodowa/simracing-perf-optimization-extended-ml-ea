@@ -106,7 +106,9 @@ Brands Hatch GP with both laps' estimated car positions and brake zones, stacked
 microsectors ranked by predicted gain, and every input change for the selected
 microsector. The last run is saved under `coach_runs/` and comes back after a refresh.
 
-The track outline (`track/BrandsHatch.csv`) is from the TUMFTM racetrack-database
+The track outline (`track/BrandsHatch.csv`) and the theoretical line
+(`track/BrandsHatch_raceline.csv`, their minimum-curvature race line: computed, not driven)
+are from the TUMFTM racetrack-database
 (<https://github.com/TUMFTM/racetrack-database>, LGPL-3.0). `track_map.py` aligns it to
 the telemetry's lap distance (3904.5 m outline vs 3911.0 m data; heading change per
 microsector matches the recorded yaw rate with RMSE 5.8 deg); `python track_map.py`

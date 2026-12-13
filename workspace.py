@@ -101,6 +101,7 @@ def build_payload(result: dict) -> dict:
     ref = reference_rows(result["raw"], s)
     line = tm.load_centerline()
     left, right = tm.track_edges(line)
+    race = tm.load_raceline()
     on_start, on_end = (ref["BRAKE _Start"] > 0).to_numpy(), (ref["BRAKE _End"] > 0).to_numpy()
     sug_len = targets[targets["kpi"] == "brake_length"].sort_values("ms")["optimized"].to_numpy()
     your_len = ref["Brake_length_Avg"].to_numpy()
@@ -138,6 +139,7 @@ def build_payload(result: dict) -> dict:
         "track": {"x": _r(line.x), "y": _r(line.y), "d": _r(line.d, 3),
                   "lx": _r(left[:, 0]), "ly": _r(left[:, 1]),
                   "rx": _r(right[:, 0]), "ry": _r(right[:, 1]), "length": tm.LAP_LENGTH_M},
+        "raceline": {"x": _r(race[:, 0]), "y": _r(race[:, 1])},
         "bounds": _r(tm.MS_BOUNDS, 3), "sectors": sectors,
         "traces": _traces(ref, micro, targets, s),
         "your_lanes": _lane(line, your_zone, float(line.w_left.max() + 3)),

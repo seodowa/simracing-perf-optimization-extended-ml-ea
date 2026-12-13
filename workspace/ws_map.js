@@ -131,6 +131,10 @@ function drawMap() {
     ctx.beginPath(); poly(s.x, s.y, 0, s.x.length - 1);
     ctx.strokeStyle = s.color; ctx.lineWidth = Math.max(1.5 * V.s, 2); ctx.stroke();
   }
+  const R = P.raceline;                                              // theoretical line
+  ctx.beginPath(); poly(R.x, R.y, 0, R.x.length - 1); ctx.closePath();
+  ctx.setLineDash([6, 5]); ctx.strokeStyle = INK; ctx.lineWidth = 1.25; ctx.stroke();
+  ctx.setLineDash([]);
   const sel = sector(S.sel), ia = ringD.findIndex(d => d >= sel.d0);
   const ib = ringD.findIndex(d => d > sel.d1) - 1;
   ctx.beginPath(); poly(T.lx, T.ly, ia, ib);                         // selected outline

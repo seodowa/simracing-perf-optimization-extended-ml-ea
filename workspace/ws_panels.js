@@ -101,6 +101,7 @@ function buildLegend() {
     '<i class="bd"></i>Recorded min-max', '<i class="dsh"></i>Fast-driver median',
     `Gain (predicted): ${fmt(lo.gain, 2)} s <i class="sw" style="width:48px;height:6px;` +
       `background:linear-gradient(90deg,${lo.color},${hi.color})"></i> ${fmt(hi.gain, 2)} s`,
+    '<i class="rl"></i>Theoretical line (minimum curvature, not driven)',
     sw(P.colors.you) + "Estimated brake zone: yours (outer left lane)",
     sw(P.colors.opt) + "Suggested (outer right lane)",
     dot(P.colors.you) + dot(P.colors.opt) + "Cars (estimated positions)",
