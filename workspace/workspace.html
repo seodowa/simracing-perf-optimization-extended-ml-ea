@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+/* Tokens shared with .streamlit/config.toml: one system on both sides of the iframe. */
+:root{--canvas:#F7F7F8;--card:#fff;--fill:#F2F2F4;--bd:#E4E4E7;--bd2:#D4D4D8;
+ --t1:#18181B;--t2:#52525B;--t3:#71717A;--you:#E8590C;--opt:#1C6FD8;
+ --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font:12px/1.4 var(--font);color:var(--t1);background:var(--canvas);
+ font-variant-numeric:tabular-nums}
+#app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);
+ grid-template-rows:auto minmax(0,1fr) minmax(300px,32%);gap:12px;height:100vh;min-height:1060px;
+ padding:2px;outline:none}
+button{font:inherit;color:var(--t1);cursor:pointer;-webkit-tap-highlight-color:transparent}
+button,input[type=range]{transition:transform 120ms ease-out,background-color 120ms ease-out,
+ border-color 120ms ease-out}
+button:active:not(:focus-visible){transform:scale(.97)}
+:focus-visible{outline:2px solid var(--t1);outline-offset:2px}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;
+ stroke-linejoin:round;display:block}
+.ib{width:32px;height:32px;display:grid;place-items:center;padding:0;border-radius:8px;
+ border:1px solid var(--bd2);background:var(--card)}
+#play{background:var(--t1);border-color:var(--t1);color:#fff}
+#play svg{fill:currentColor;stroke:none}
+#play .i-pause,#play[data-p="1"] .i-play{display:none}#play[data-p="1"] .i-pause{display:block}
+.ghost{height:28px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--t2)}
+.zb{width:24px;height:24px;border-radius:6px}
+.seg{display:inline-flex;gap:2px;padding:2px;background:var(--fill);border-radius:8px}
+.seg button{height:26px;padding:0 10px;border:0;border-radius:6px;background:transparent;
+ color:var(--t2);white-space:nowrap}
+.seg button[aria-checked=true]{background:var(--card);color:var(--t1);
+ box-shadow:0 0 0 1px var(--bd),0 1px 2px rgba(0,0,0,.06)}
+@media (hover:hover) and (pointer:fine){
+ .ib:hover{background:var(--fill)}#play:hover{background:#3f3f46}
+ .ghost:hover,.seg button:hover:not([aria-checked=true]){background:var(--bd);color:var(--t1)}
+ .row:hover{background:var(--fill)}}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:16px;
+ margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;
+ background:linear-gradient(90deg,var(--t1) var(--p,0%),var(--bd) var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;
+ margin-top:-5px;border-radius:50%;background:var(--t1);border:2px solid #fff;
+ box-shadow:0 0 0 1px var(--t1)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--bd)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--t1)}
+input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--t1);
+ border:2px solid #fff;box-shadow:0 0 0 1px var(--t1)}
+.card,.panel{background:var(--card);border:1px solid var(--bd);border-radius:10px;
+ box-shadow:0 1px 2px rgba(0,0,0,.04)}
+#top{grid-column:1/3;display:flex;flex-direction:column;gap:8px;padding:12px}
+#bar{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap}
+.grp{display:flex;gap:4px}
+#scrub{flex:1;min-width:200px}
+#tt{font-weight:600;min-width:72px;text-align:right}
+#leg{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border:1px solid var(--bd);
+ border-radius:999px;font-size:11px;color:var(--t2);background:var(--card);white-space:nowrap}
+.sw{width:14px;height:3px;border-radius:2px;flex:none}
+.bd{width:14px;height:8px;border-radius:2px;background:var(--bd);border:1px solid var(--bd2);flex:none}
+.dsh{width:14px;border-top:2px dashed var(--t3);flex:none}
+.rl{width:14px;border-top:1.5px dashed var(--t1);flex:none}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.hint{color:var(--t3);font-size:11px}
+.panel{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+.ph{display:flex;gap:2px 12px;align-items:baseline;flex-wrap:wrap;padding:12px 12px 8px}
+.ph h2{margin:0;font-size:13px;font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:0 12px 8px}
+.zoom{display:flex;gap:6px;align-items:center}#zoom{width:64px}
+#zv{width:62px;color:var(--t3);font-size:11px}
+#wrap,#twrap{flex:1;min-height:0;position:relative;background:#FAFAFA;
+ border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+#twrap{background:var(--card);border-bottom:0}
+canvas{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none}
+#cv{cursor:grab}#tc{cursor:crosshair}
+#ro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:8px 12px}
+.rc .l{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--t3)}
+.rc .v{font-size:18px;font-weight:600;line-height:1.3;white-space:nowrap}
+.rc .v small{font-size:11px;font-weight:400;color:var(--t3)}
+.rc .s{font-size:12px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note{font-size:11px;color:var(--t3);padding:0 12px 10px}
+#cur{padding:6px 12px}
+#cur table{border-collapse:collapse;width:100%;font-size:12px}
+#cur th{font-weight:600;text-align:left;color:var(--t2);font-size:11px;padding:2px 8px 2px 0}
+#cur td{padding:2px 8px 2px 0;white-space:nowrap}#cur small{color:var(--t3);font-size:11px}
+#cur th .dot{display:inline-block;margin-right:6px}
+#bars{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 8px 8px;
+ border-top:1px solid var(--bd)}
+.row{flex:1;min-height:12px;display:grid;grid-template-columns:128px 1fr 190px 36px;gap:8px;
+ align-items:center;cursor:pointer;font-size:11px;border-radius:6px;padding:0 6px}
+.row.sel{border-radius:0 6px 6px 0;background:var(--fill);box-shadow:inset 2px 0 0 var(--t1)}
+.row .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--t2)}
+.row .trk{height:8px}.row .bar{height:100%;border-radius:4px}
+.row .val{white-space:nowrap;overflow:hidden;color:var(--t1)}.val small{color:var(--t3);font-size:11px}
+.mk{display:flex;gap:4px;justify-content:flex-end}
+.mk i{width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1.5px #fff}
+#brk{padding:0 12px 8px;font-size:12px;color:var(--t2)}
+#tblw{flex:1;min-height:0;overflow:auto;border-top:1px solid var(--bd)}
+#tbl{border-collapse:collapse;width:100%;font-size:12px}
+#tbl th{position:sticky;top:0;background:var(--fill);text-align:left;font-weight:600;
+ font-size:11px;color:var(--t2);padding:4px 8px;border-bottom:1px solid var(--bd)}
+#tbl td{padding:3px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+#tbl td.n{text-align:right}#tbl td.ins{color:var(--t2);min-width:150px}
+#err,#warn{display:none;padding:6px 10px;border-radius:8px;white-space:pre-wrap;
+ font:12px var(--mono)}
+#err{background:#FEF3F2;color:#7A271A;border:1px solid #FDA29B}
+#warn{background:var(--fill);color:var(--t1);border:1px solid var(--bd2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><div id="app" tabindex="0">
+<div id="top" class="card">
+ <div id="err"></div><div id="warn"></div>
+ <div id="bar">
+  <button id="play" class="ib" data-p="1" aria-label="Pause">
+   <svg class="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>
+   <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z"/></svg></button>
+  <div class="grp">
+   <button id="bk" class="ib" aria-label="Back 0.1 s" title="-0.1 s (Left; Shift 1 s)">
+    <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+   <button id="fw" class="ib" aria-label="Forward 0.1 s" title="+0.1 s (Right; Shift 1 s)">
+    <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="seg" id="speed" role="radiogroup" aria-label="Speed">
+   <button role="radio" data-v="0.25">0.25&times;</button><button role="radio" data-v="0.5">0.5&times;</button>
+   <button role="radio" data-v="1">1&times;</button><button role="radio" data-v="2">2&times;</button>
+   <button role="radio" data-v="4">4&times;</button></div>
+  <input id="scrub" type="range" min="0" step="0.01" value="0" aria-label="Time">
+  <span id="tt"></span>
+ </div>
+ <div id="leg"></div>
+ <div class="hint">Space = play/pause, arrows = step. Click a trace to put your car there.</div>
+</div>
+<section class="panel" id="map">
+ <div class="ph"><h2>Track map</h2>
+  <span class="hint">Click a sector to select it. Colour = predicted gain.</span></div>
+ <div class="ctl">
+  <div class="seg" id="cam" role="radiogroup" aria-label="Camera">
+   <button role="radio" data-v="whole">Whole track</button>
+   <button role="radio" data-v="follow-you">Follow you</button>
+   <button role="radio" data-v="follow-opt">Follow optimized</button>
+   <button role="radio" data-v="selected" title="Selected microsector">Selected</button></div>
+  <div class="zoom"><button id="zout" class="ib zb" aria-label="Zoom out">
+    <svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+   <input id="zoom" type="range" min="-0.824" max="1.398" step="0.001" aria-label="Zoom">
+   <button id="zin" class="ib zb" aria-label="Zoom in">
+    <svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button>
+   <span id="zv"></span></div>
+  <button id="reset" class="ghost">Reset view</button></div>
+ <div id="wrap"><canvas id="cv"></canvas></div>
+ <div id="ro"></div>
+ <div class="note">Estimate only: the data hold one row per lap &times; microsector and no position
+  channel, so car positions are estimated, cars ride the track centre line and the driver's actual
+  line is not shown. The dashed line is TUMFTM's computed minimum-curvature line for the track,
+  a theoretical reference, not anyone's driven line. Wheel = zoom, drag = pan.</div>
+</section>
+<section class="panel" id="traces">
+ <div class="ph"><h2>Traces along the lap</h2>
+  <span class="hint">Click or drag to move your car. Shaded band = selected microsector.</span></div>
+ <div id="cur"></div>
+ <div id="twrap"><canvas id="tc"></canvas></div>
+</section>
+<section class="panel" id="gain">
+ <div class="ph"><h2>Where to gain time</h2>
+  <span class="hint" id="gh"></span></div>
+ <div id="bars"></div>
+</section>
+<section class="panel" id="inp">
+ <div class="ph"><h2 id="it"></h2>
+  <span class="hint">Your reference lap vs the optimized target. Judged by the surrogate model only,
+   not driven in ACC.</span></div>
+ <div id="brk"></div>
+ <div id="tblw"><table id="tbl"><thead><tr><th>Input</th><th>Unit</th><th>Yours</th>
+  <th>Optimized</th><th>Fast median</th><th>Difference</th><th>Instruction</th></tr></thead>
+  <tbody></tbody></table></div>
+</section>
+</div>
+<script>
+const P = __PAYLOAD__;
+__SCRIPT__
+</script></body></html>

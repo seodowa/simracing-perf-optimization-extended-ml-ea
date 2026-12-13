@@ -97,6 +97,24 @@ python coach.py --driver my_laps.csv --model results/prototype_bundle.pkl --out 
 python coach.py --driver all_laps.csv --driver-id D_071      # file with several drivers
 ```
 
+Or in the browser: `streamlit run app.py`, upload the CSV, choose the driver and
+click Run coach. The app runs `coaching_algorithm.py` (a copy of `coach.py` that
+reports each GA generation) with the default options and shows the report and a live
+convergence chart. After a run, the same page shows a MoTeC-style workspace: a map of
+Brands Hatch GP with both laps' estimated car positions and brake zones, stacked traces
+(speed, brake, throttle, steering, time gained) with a cursor synced to the map, the
+microsectors ranked by predicted gain, and every input change for the selected
+microsector. The last run is saved under `coach_runs/` and comes back after a refresh.
+
+The track outline (`track/BrandsHatch.csv`) and the theoretical line
+(`track/BrandsHatch_raceline.csv`, their minimum-curvature race line: computed, not driven)
+are from the TUMFTM racetrack-database
+(<https://github.com/TUMFTM/racetrack-database>, LGPL-3.0). `track_map.py` aligns it to
+the telemetry's lap distance (3904.5 m outline vs 3911.0 m data; heading change per
+microsector matches the recorded yaw rate with RMSE 5.8 deg); `python track_map.py`
+repeats that check. Positions and brake zones inside a microsector are estimates,
+because the data hold one row per microsector.
+
 The input is a segment-level CSV with the same columns as the main dataset,
 exported and processed like the external test set (Section B.2). Give the full
 path if the file is not in the code folder. A run takes about a minute on four
