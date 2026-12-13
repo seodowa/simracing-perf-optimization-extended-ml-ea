@@ -100,7 +100,16 @@ python coach.py --driver all_laps.csv --driver-id D_071      # file with several
 Or in the browser: `streamlit run app.py`, upload the CSV, choose the driver and
 click Run coach. The app runs `coaching_algorithm.py` (a copy of `coach.py` that
 reports each GA generation) with the default options and shows the report and a live
-convergence chart.
+convergence chart. After a run, the **Track** page shows the result on a map of Brands
+Hatch GP (time slider with both laps' car positions, estimated brake zones, every input
+change per microsector) and the per-microsector telemetry along the lap.
+
+The track outline (`track/BrandsHatch.csv`) is from the TUMFTM racetrack-database
+(<https://github.com/TUMFTM/racetrack-database>, LGPL-3.0). `track_map.py` aligns it to
+the telemetry's lap distance (3904.5 m outline vs 3911.0 m data; heading change per
+microsector matches the recorded yaw rate with RMSE 5.8 deg); `python track_map.py`
+repeats that check. Positions and brake zones inside a microsector are estimates,
+because the data hold one row per microsector.
 
 The input is a segment-level CSV with the same columns as the main dataset,
 exported and processed like the external test set (Section B.2). Give the full

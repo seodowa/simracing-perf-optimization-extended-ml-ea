@@ -1,17 +1,17 @@
+import hashlib
 import io
-import json
 import os
 import re
 import signal
 import subprocess
 import sys
-import tempfile
 import time
 
 import altair as alt
 import pandas as pd
 import streamlit as st
 
+import coach_runs
 import config as cfg
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,91 +25,90 @@ if not os.path.exists(BUNDLE):
              "`python main.py --data \"segment level data behaviour.csv\" --out results`")
     st.stop()
 
+
+def run_coach(data: bytes, file_name: str, driver_id: str) -> None:
+    """Run coaching_algorithm.py with a live GA chart; store the result (saved on disk)."""
+    out = coach_runs.prepare(data, file_name, driver_id)
+    st.subheader("Running the GA")
+    bar = st.progress(0.0, text="Starting (a few minutes in all)...")
+    chart = st.empty()
+    log, best, plan, last = [], {}, None, 0.0
+
+    def draw():
+        curves = pd.DataFrame(best)
+        done = curves.notna().sum().sum()
+        finished = (curves.notna().sum() == plan[1] + 1).sum()
+        bar.progress(done / (plan[0] * (plan[1] + 1)),
+                     text=f"Runs finished: {finished} of {plan[0]}")
+        runs = (curves.rename_axis("Generation").reset_index()
+                .melt("Generation", var_name="Seed", value_name="Best fitness").dropna())
+        y = alt.Y("Best fitness:Q", scale=alt.Scale(zero=False))
+        layers = alt.Chart(runs).mark_line(opacity=0.35, strokeWidth=1).encode(
+            x="Generation:Q", y=y, detail="Seed:N")
+        if finished == plan[0]:
+            median = curves.median(axis=1).rename("Best fitness").rename_axis("Generation")
+            layers += alt.Chart(median.reset_index()).mark_line(
+                color="red", strokeWidth=3).encode(x="Generation:Q", y=y)
+        chart.altair_chart(layers)
+
+    proc = subprocess.Popen([sys.executable, "-u", "coaching_algorithm.py",
+                             "--driver", os.path.join(out, "laps.csv"), "--driver-id", driver_id,
+                             "--model", BUNDLE, "--out", out],
+                            cwd=HERE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            text=True, start_new_session=True)
+    try:
+        for line in proc.stdout:
+            if not line.startswith("GEN "):
+                log.append(line)
+                found = re.search(r"GA: (\d+) seeds x (\d+) generations", line)
+                if found:
+                    plan = tuple(map(int, found.groups()))
+                continue
+            _, seed, generation, value = line.split()
+            best.setdefault(int(seed), {})[int(generation)] = float(value)
+            if time.monotonic() - last > 2:
+                last = time.monotonic()
+                draw()
+    except BaseException:
+        os.killpg(proc.pid, signal.SIGTERM)
+        raise
+    if proc.wait() != 0:
+        st.session_state.pop("result", None)
+        st.error("The coach failed.")
+        st.code("".join(log))
+        st.stop()
+    draw()
+    st.caption("Thin lines: best fitness of each seed. Red line: median across seeds.")
+    st.session_state["result"] = coach_runs.load(out)
+
+
 upload = st.file_uploader("Driver laps (segment-level CSV, same columns as the main dataset)",
                           type="csv")
 if upload is None:
-    st.session_state.pop("result", None)
-    st.stop()
+    # The uploader resets on page switches and refreshes: show the last saved run instead.
+    result = coach_runs.current()
+    if result is None:
+        st.stop()
+    st.info(f"Showing the last coach run: driver **{result['driver']}**, file "
+            f"`{result['file_name']}`. Upload a CSV to coach a driver again.")
+    driver_id, file_hash = result["driver"], result["file_hash"]
+else:
+    data = upload.getvalue()
+    file_hash = hashlib.sha1(data).hexdigest()
+    try:
+        drivers = sorted(pd.read_csv(io.BytesIO(data), usecols=[cfg.COL_DRIVER])[cfg.COL_DRIVER]
+                         .astype(str).str.strip().unique())
+    except ValueError as exc:
+        st.error(f"This CSV cannot be read: {exc}")
+        st.stop()
+    driver_id = st.selectbox("Driver", drivers) if len(drivers) > 1 else drivers[0]
+    if len(drivers) == 1:
+        st.write(f"Driver: **{driver_id}**")
+    if st.button("Run coach", type="primary"):
+        run_coach(data, upload.name, driver_id)
 
-data = upload.getvalue()
-try:
-    drivers = sorted(pd.read_csv(io.BytesIO(data), usecols=[cfg.COL_DRIVER])[cfg.COL_DRIVER]
-                     .astype(str).str.strip().unique())
-except ValueError as exc:
-    st.error(f"This CSV cannot be read: {exc}")
-    st.stop()
-
-driver_id = st.selectbox("Driver", drivers) if len(drivers) > 1 else drivers[0]
-if len(drivers) == 1:
-    st.write(f"Driver: **{driver_id}**")
-
-if st.button("Run coach", type="primary"):
-    with tempfile.TemporaryDirectory() as tmp:
-        laps = os.path.join(tmp, "laps.csv")
-        out = os.path.join(tmp, "out")
-        with open(laps, "wb") as fh:
-            fh.write(data)
-        st.subheader("Running the GA")
-        bar = st.progress(0.0, text="Starting (a few minutes in all)...")
-        chart = st.empty()
-        log, best, plan, last = [], {}, None, 0.0
-
-        def draw():
-            curves = pd.DataFrame(best)
-            done = curves.notna().sum().sum()
-            finished = (curves.notna().sum() == plan[1] + 1).sum()
-            bar.progress(done / (plan[0] * (plan[1] + 1)),
-                         text=f"Runs finished: {finished} of {plan[0]}")
-            runs = (curves.rename_axis("Generation").reset_index()
-                    .melt("Generation", var_name="Seed", value_name="Best fitness").dropna())
-            y = alt.Y("Best fitness:Q", scale=alt.Scale(zero=False))
-            layers = alt.Chart(runs).mark_line(opacity=0.35, strokeWidth=1).encode(
-                x="Generation:Q", y=y, detail="Seed:N")
-            if finished == plan[0]:
-                median = curves.median(axis=1).rename("Best fitness").rename_axis("Generation")
-                layers += alt.Chart(median.reset_index()).mark_line(
-                    color="red", strokeWidth=3).encode(x="Generation:Q", y=y)
-            chart.altair_chart(layers)
-
-        proc = subprocess.Popen([sys.executable, "-u", "coaching_algorithm.py", "--driver", laps,
-                                 "--driver-id", driver_id, "--model", BUNDLE, "--out", out],
-                                cwd=HERE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                text=True, start_new_session=True)
-        try:
-            for line in proc.stdout:
-                if not line.startswith("GEN "):
-                    log.append(line)
-                    found = re.search(r"GA: (\d+) seeds x (\d+) generations", line)
-                    if found:
-                        plan = tuple(map(int, found.groups()))
-                    continue
-                _, seed, generation, value = line.split()
-                best.setdefault(int(seed), {})[int(generation)] = float(value)
-                if time.monotonic() - last > 2:
-                    last = time.monotonic()
-                    draw()
-        except BaseException:
-            os.killpg(proc.pid, signal.SIGTERM)
-            raise
-        if proc.wait() != 0:
-            st.session_state.pop("result", None)
-            st.error("The coach failed.")
-            st.code("".join(log))
-            st.stop()
-        draw()
-        st.caption("Thin lines: best fitness of each seed. Red line: median across seeds.")
-        with open(os.path.join(out, "coach_report.txt"), encoding="utf-8") as fh:
-            report = fh.read()
-        with open(os.path.join(out, "coach_summary.json"), encoding="utf-8") as fh:
-            summary = json.load(fh)
-        st.session_state["result"] = {
-            "driver": driver_id, "report": report, "summary": summary,
-            "micro": pd.read_csv(os.path.join(out, "coach_microsectors.csv")),
-            "targets": pd.read_csv(os.path.join(out, "coach_targets.csv")).fillna({"unit": ""}),
-        }
-
-result = st.session_state.get("result")
-if result is None or result["driver"] != driver_id:
+result = coach_runs.current()
+if result is None or (result["driver"], result["file_hash"]) != (driver_id, file_hash):
     st.stop()
 
 s, micro, targets = result["summary"], result["micro"], result["targets"]
