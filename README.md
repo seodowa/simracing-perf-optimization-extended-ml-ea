@@ -97,6 +97,9 @@ python coach.py --driver my_laps.csv --model results/prototype_bundle.pkl --out 
 python coach.py --driver all_laps.csv --driver-id D_071      # file with several drivers
 ```
 
+Or in the browser: `streamlit run app.py`, upload the CSV, choose the driver and
+click Run coach. The app runs `coach.py` with the default options and shows the report.
+
 The input is a segment-level CSV with the same columns as the main dataset,
 exported and processed like the external test set (Section B.2). Give the full
 path if the file is not in the code folder. A run takes about a minute on four
