@@ -7,7 +7,7 @@
 .stratum/worker
 .stratum/models.json
 graphify-out/
-results_quick/
+runs/
 **/.claude/settings.local.json
 .stratum/advisor/
 .stratum/approve/
