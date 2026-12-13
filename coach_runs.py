@@ -87,7 +87,7 @@ def current() -> dict | None:
     Runs made with an older Coach model (or before runs recorded their model) are not shown.
     """
     result = st.session_state.get("result")
-    if result is None or result["model_id"] != model_id():
+    if result is None or result.get("model_id") != model_id():  # older sessions lack the key
         path = latest()
         if path is None:
             st.session_state.pop("result", None)

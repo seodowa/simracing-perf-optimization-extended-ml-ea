@@ -66,13 +66,15 @@ function buildBars() {
   const rows = P.sectors.slice().sort((a, b) => b.gain - a.gain);
   for (const s of rows) {
     const el = document.createElement("div"), mk = document.createElement("span");
-    el.className = "row" + (s.within_error ? " grey" : ""); el.onclick = () => selectMs(s.ms);
+    el.className = "row"; el.onclick = () => selectMs(s.ms);
     const parts = ["lab", "trk", "val"].map(c => { const d = document.createElement("span"); d.className = c; return d; });
     parts[0].textContent = `${s.ms} ${s.name}`;
     const bar = document.createElement("div"); bar.className = "bar";
     bar.style.width = Math.max(s.gain / P.max_gain * 100, 1) + "%";
-    bar.style.background = s.within_error ? "#bdbdbd" : s.color; parts[1].appendChild(bar);
-    parts[2].textContent = `+${fmt(s.gain, 2)} s` + (s.within_error ? " within model error" : "");
+    bar.style.background = s.within_error ? "#D4D4D8" : s.color; parts[1].appendChild(bar);
+    parts[2].textContent = `+${fmt(s.gain, 2)} s`;
+    if (s.within_error) { const m = document.createElement("small");
+      m.textContent = " within model error"; parts[2].appendChild(m); }
     mk.className = "mk";
     const dots = ["you", "opt"].map(k => { const i = document.createElement("i");
       i.style.background = P.colors[k]; i.style.display = "none";
@@ -90,29 +92,29 @@ function updateLive() {                // mark where each car is right now
     r.dots[1].style.display = r.ms === b ? "" : "none"; }
 }
 function buildLegend() {
-  const sw = c => `<span class="sw" style="background:${c}"></span>`;
-  const dot = c => `<span class="dot" style="background:${c}"></span>`;
+  const sw = c => `<i class="sw" style="background:${c}"></i>`;
+  const dot = c => `<i class="dot" style="background:${c}"></i>`;
+  const chip = h => `<span class="chip">${h}</span>`;
   const by = P.sectors.slice().sort((a, b) => a.gain - b.gain), lo = by[0], hi = by[by.length - 1];
-  $("leg").innerHTML =
-    `<span>${sw(P.colors.you)}You</span><span>${sw(P.colors.opt)}Optimized</span>` +
-    `<span><span class="bd"></span>Recorded min-max</span>` +
-    `<span>${sw("#555")}Fast-driver median</span>` +
-    `<span>Gain (predicted): ${fmt(lo.gain, 2)} s <span class="sw" style="width:60px;` +
-    `background:linear-gradient(90deg,${lo.color},${hi.color})"></span> ${fmt(hi.gain, 2)} s</span>` +
-    `<span>${sw(P.colors.you)}Estimated brake zone: yours (outer left lane)</span>` +
-    `<span>${sw(P.colors.opt)}Suggested (outer right lane)</span>` +
-    `<span>${dot(P.colors.you)}${dot(P.colors.opt)}Cars (estimated positions)</span>` +
-    `<span>Lap times (predicted): you ${fmt(P.laps.you.time, 3)} s, optimized ${fmt(P.laps.opt.time, 3)} s</span>`;
+  $("leg").innerHTML = [
+    sw(P.colors.you) + "You", sw(P.colors.opt) + "Optimized",
+    '<i class="bd"></i>Recorded min-max', '<i class="dsh"></i>Fast-driver median',
+    `Gain (predicted): ${fmt(lo.gain, 2)} s <i class="sw" style="width:48px;height:6px;` +
+      `background:linear-gradient(90deg,${lo.color},${hi.color})"></i> ${fmt(hi.gain, 2)} s`,
+    sw(P.colors.you) + "Estimated brake zone: yours (outer left lane)",
+    sw(P.colors.opt) + "Suggested (outer right lane)",
+    dot(P.colors.you) + dot(P.colors.opt) + "Cars (estimated positions)",
+    `Lap times (predicted): you ${fmt(P.laps.you.time, 3)} s, optimized ${fmt(P.laps.opt.time, 3)} s`,
+  ].map(chip).join("");
 }
 function bindTransport() {
   const pause = () => { S.playing = false; };
   const step = d => { pause(); S.t = clamp(tcl() + d, 0, TMAX); };
   $("play").onclick = () => { S.playing = !S.playing; if (S.t >= TMAX) S.t = 0; };
-  $("speed").onchange = e => { S.speed = +e.target.value; };
+  bindSeg("speed", v => { S.speed = +v; });
   $("bk").onclick = () => step(-0.1); $("fw").onclick = () => step(0.1);
   $("scrub").max = TMAX; $("scrub").oninput = e => { pause(); S.t = +e.target.value; };
   document.addEventListener("keydown", e => {
-    if (e.target.tagName === "SELECT") return;
     const big = e.shiftKey ? 1 : 0.1;
     if (e.key === " ") $("play").click(); else if (e.key === "ArrowLeft") step(-big);
     else if (e.key === "ArrowRight") step(big); else return;
@@ -122,8 +124,7 @@ function bindTransport() {
 function start() {
   const store = openStore();
   S = loadState(store);
-  buildLegend(); buildBars(); buildCur(); bindTransport(); bindMap(); bindTraces();
-  $("speed").value = String(S.speed);
+  buildLegend(); buildBars(); buildReadout(); buildCur(); bindTransport(); bindMap(); bindTraces();
   new ResizeObserver(() => { resizeMap(); resizeTraces(); }).observe($("app"));
   resizeMap(); resizeTraces(); setCam(S.cam, !S.zoomGiven); showSelection();
   setInterval(() => saveState(store), 500);
@@ -134,8 +135,10 @@ function start() {
     if (S.playing) { S.t += dt * S.speed; if (S.t > TMAX + HOLD) S.t = 0; }
     try {
       drawMap(); drawTraces(); readoutMap(); readoutTraces(); updateLive();
-      $("scrub").value = tcl(); $("tt").textContent = `t = ${fmt(tcl(), 2)} s`;
-      $("play").textContent = S.playing ? "Pause" : "Play";
+      $("scrub").value = tcl(); fillRange($("scrub")); syncSeg("speed", S.speed);
+      $("tt").textContent = `t = ${fmt(tcl(), 2)} s`;
+      $("play").dataset.p = S.playing ? "1" : "0";
+      $("play").setAttribute("aria-label", S.playing ? "Pause" : "Play");
     } catch (e) { fail("Draw failed: " + e.stack); return; }
     requestAnimationFrame(frame);
   }

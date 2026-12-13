@@ -1,17 +1,17 @@
 // ---- stacked traces against lap distance (canvas) and the cursor readout table.
 const tc = $("tc"), tctx = tc.getContext("2d");
 const TR = P.traces, B = P.bounds, NS = P.sectors.length;
-const ML = 46, MR = 8, AX = 30, HDR = 14, GREY = "#555", BAND = "rgba(150,150,150,.45)";
-const PURPLE = "#6a51a3";
+const ML = 46, MR = 8, AX = 30, HDR = 18, GREY = MUTED, BAND = "#E4E4E7", GRID = "#F2F2F4";
+const PURPLE = "#6A4CE2";
 const PANELS = [
   { key: "speed", title: "Speed (km/h)", w: 1.8, src: TR.speed,
-    hint: "solid = model prediction, dashed = your recorded lap; grey band = recorded min-max" },
+    hint: "solid = model prediction, dashed = your recorded lap; light band = recorded min-max" },
   { key: "brake", title: "Brake (%)", w: 1, src: TR.brake },
   { key: "throttle", title: "Throttle (%)", w: 1, src: TR.throttle },
   { key: "steer", title: "Steering, absolute (deg)", w: 1, src: TR.steer },
   { key: "gain", title: "Time gained (s)", w: 1.1,
     hint: "predicted time the optimized lap is ahead of yours, summed up to here" }];
-const TICK_HINT = "orange = your recorded avg, blue = optimized target, grey dashes = fast median, " +
+const TICK_HINT = "orange = your recorded avg, blue = optimized target, dashed grey = fast median, " +
   "band = min-max";
 let TW = 0, TH = 0;
 const xOf = d => ML + d / L * (TW - ML - MR), dOf = x => (x - ML) / (TW - ML - MR) * L;
@@ -31,7 +31,7 @@ function layoutTraces() {              // y extents of each panel: header strip 
   let y = 2;
   for (const p of PANELS) {
     const ph = h * p.w / total;
-    p.y0 = y; p.top = y + HDR; p.bot = y + ph - 3; y += ph;
+    p.y0 = y; p.top = y + HDR; p.bot = y + ph - 8; y += ph;
     p.rng = range(p);
   }
 }
@@ -43,57 +43,56 @@ function line(pts, p, color, w, dash) {
 }
 function drawPanel(p) {
   const x0 = xOf(0), x1 = xOf(L), src = p.src;
-  tctx.fillStyle = "#fafafa"; tctx.fillRect(x0, p.top, x1 - x0, p.bot - p.top);
-  tctx.strokeStyle = "#e1e1e1"; tctx.lineWidth = 1;
+  tctx.strokeStyle = GRID; tctx.lineWidth = 1;
   for (const b of B) {
     tctx.beginPath(); tctx.moveTo(xOf(b) + .5, p.top); tctx.lineTo(xOf(b) + .5, p.bot); tctx.stroke();
   }
-  if (p.key === "gain") line([[0, 0], [L, 0]], p, "#999", 1);
+  if (p.key === "gain") line([[0, 0], [L, 0]], p, "#D4D4D8", 1);
   else for (let i = 0; i < NS; i++) {  // recorded min-max band per microsector
     const a = xOf(B[i]), b = xOf(B[i + 1]), hi = yOf(p, src.hi[i]), lo = yOf(p, src.lo[i]);
     tctx.fillStyle = BAND; tctx.fillRect(a + 1, hi, b - a - 2, Math.max(lo - hi, 1));
   }
   if (p.key === "speed") {
     line(src.rec_start.flatMap((v, i) => [[B[i], v], [B[i + 1], src.rec_end[i]]]),
-      p, P.colors.you, 1.6, [5, 4]);
-    line(src.you.map((v, i) => [B[i], v]), p, P.colors.you, 2.2);
-    line(src.opt.map((v, i) => [B[i], v]), p, P.colors.opt, 2.2);
+      p, P.colors.you, 2, [5, 4]);
+    line(src.you.map((v, i) => [B[i], v]), p, P.colors.you, 2);
+    line(src.opt.map((v, i) => [B[i], v]), p, P.colors.opt, 2);
   } else if (p.key === "gain") {
     const pts = TR.gain.map((v, i) => [B[i], v]);
     tctx.beginPath(); tctx.moveTo(xOf(0), yOf(p, 0));
     for (const [d, v] of pts) tctx.lineTo(xOf(d), yOf(p, v));
     tctx.lineTo(xOf(L), yOf(p, 0)); tctx.closePath();
-    tctx.fillStyle = "rgba(106,81,163,.18)"; tctx.fill();
-    line(pts, p, PURPLE, 2.2);
+    tctx.fillStyle = "rgba(106,76,226,.12)"; tctx.fill();
+    line(pts, p, PURPLE, 2);
   } else {
     for (const [arr, color, w, dash] of [[src.rec, P.colors.you, 3], [src.opt, P.colors.opt, 3],
         [src.fast, GREY, 2, [4, 3]]])
       for (let i = 0; i < NS; i++) line([[B[i] + 3, arr[i]], [B[i + 1] - 3, arr[i]]], p, color, w, dash);
   }
-  tctx.font = "10px system-ui,sans-serif"; tctx.textAlign = "right"; tctx.fillStyle = "#555";
+  tctx.font = "11px " + FONT; tctx.textAlign = "right"; tctx.fillStyle = MUTED;
   const dp = p.key === "gain" ? 1 : 0;
   tctx.fillText(fmt(p.rng[1], dp), ML - 4, p.top + 8); tctx.fillText(fmt(p.rng[0], dp), ML - 4, p.bot);
-  tctx.textAlign = "left"; tctx.font = "bold 11.5px system-ui,sans-serif"; tctx.fillStyle = "#222";
-  tctx.fillText(p.title, ML, p.y0 + 11);
+  tctx.textAlign = "left"; tctx.font = "600 12px " + FONT; tctx.fillStyle = INK;
+  tctx.fillText(p.title, ML, p.y0 + 12);
   const tw = tctx.measureText(p.title).width;
-  tctx.font = "10.5px system-ui,sans-serif"; tctx.fillStyle = "#666";
-  tctx.fillText(p.hint || TICK_HINT, ML + tw + 10, p.y0 + 11);
+  tctx.font = "11px " + FONT; tctx.fillStyle = MUTED;
+  tctx.fillText(p.hint || TICK_HINT, ML + tw + 10, p.y0 + 12);
 }
 function drawTraces() {
   const t = tcl();
   tctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); tctx.fillStyle = "#fff"; tctx.fillRect(0, 0, TW, TH);
   const sel = sector(S.sel), bot = PANELS[PANELS.length - 1].bot;
   for (const p of PANELS) {            // selected microsector shaded on every trace
-    drawPanel(p); tctx.fillStyle = "rgba(255,213,79,.32)";
+    drawPanel(p); tctx.fillStyle = "rgba(24,24,27,.06)";
     tctx.fillRect(xOf(sel.d0), p.top, xOf(sel.d1) - xOf(sel.d0), p.bot - p.top);
   }
-  tctx.font = "9.5px system-ui,sans-serif"; tctx.textAlign = "center"; tctx.fillStyle = "#444";
+  tctx.font = "11px " + FONT; tctx.textAlign = "center"; tctx.fillStyle = MUTED;
   for (let i = 0; i < NS; i++) {       // microsector numbers, then lap distance
     const a = xOf(B[i]), b = xOf(B[i + 1]);
-    if (b - a > 11) tctx.fillText(String(i + 1), (a + b) / 2, bot + 11);
+    if (b - a > 11) tctx.fillText(String(i + 1), (a + b) / 2, bot + 12);
   }
-  for (let m = 0; m <= L; m += 500) tctx.fillText(m + (m === 0 ? " m" : ""), xOf(m), bot + 23);
-  for (const [lap, color, w] of [["opt", P.colors.opt, 1.2], ["you", P.colors.you, 2.2]]) {
+  for (let m = 0; m <= L; m += 500) tctx.fillText(m + (m === 0 ? " m" : ""), xOf(m), bot + 25);
+  for (const [lap, color, w] of [["opt", P.colors.opt, 2], ["you", P.colors.you, 2]]) {
     const x = xOf(dAt(lap, t));        // blue = optimized car, orange = your car
     tctx.strokeStyle = color; tctx.lineWidth = w; tctx.beginPath();
     for (const p of PANELS) { tctx.moveTo(x, p.top); tctx.lineTo(x, p.bot); }
@@ -117,8 +116,9 @@ function buildCur() {
   }
   for (const [row, label, color] of [["you", "You", P.colors.you], ["opt", "Optimized", P.colors.opt],
       ["fast", "Fast median", GREY]]) {
-    const tr = tb.insertRow(), th = document.createElement("th");
-    th.textContent = label; th.style.color = color; tr.appendChild(th);
+    const tr = tb.insertRow(), th = document.createElement("th"), sw = document.createElement("i");
+    sw.className = "dot"; sw.style.background = color;       // swatch carries identity, text stays ink
+    th.append(sw, label); tr.appendChild(th);
     for (const c of ["speed", "brake", "throttle", "steer", "gain"]) CELLS[row + c] = tr.insertCell();
   }
   $("cur").appendChild(tb);

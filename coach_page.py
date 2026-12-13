@@ -49,7 +49,7 @@ def run_coach(data: bytes, file_name: str, driver_id: str) -> None:
         if finished == plan[0]:
             median = curves.median(axis=1).rename("Best fitness").rename_axis("Generation")
             layers += alt.Chart(median.reset_index()).mark_line(
-                color="red", strokeWidth=3).encode(x="Generation:Q", y=y)
+                color="#18181B", strokeWidth=3).encode(x="Generation:Q", y=y)
         chart.altair_chart(layers)
 
     proc = subprocess.Popen([sys.executable, "-u", "coaching_algorithm.py",
@@ -79,13 +79,14 @@ def run_coach(data: bytes, file_name: str, driver_id: str) -> None:
         st.code("".join(log))
         st.stop()
     draw()
-    st.caption("Thin lines: best fitness of each seed. Red line: median across seeds.")
+    st.caption("Thin lines: best fitness of each seed. Dark line: median across seeds.")
     st.session_state["result"] = coach_runs.load(out)
 
 
 
 ga_slot = st.container()          # always present, so the workspace below keeps its position
-c_up, c_drv, c_run, c_cap = st.columns([3, 1.6, 1.1, 4], vertical_alignment="bottom")
+controls = st.container(border=True)
+c_up, c_drv, c_run, c_cap = controls.columns([3, 1.6, 1.1, 4], vertical_alignment="bottom")
 upload = c_up.file_uploader("Driver laps (segment-level CSV)", type="csv")
 last = coach_runs.current() if upload is None else None
 if upload is None:
@@ -118,11 +119,13 @@ c_cap.caption(f"{shown}driver **{result['driver']}**, file `{result['file_name']
               f"**{s['reference_lap_id']}**." + (" Upload a CSV to coach a driver again."
                                                   if upload is None else ""))
 
-c1, c2, c3, c4 = st.columns(4)
-c1.metric("Your lap (predicted)", f"{s['reference_chained_lap_time_s']:.3f} s")
-c2.metric("Optimized lap (predicted)", f"{s['optimized_chained_lap_time_s']:.3f} s")
-c3.metric("Predicted gain", f"{s['predicted_total_gain_s']:.3f} s")
+c1, c2, c3, c4 = st.columns(4)  # each metric is a bordered card
+c1.metric("Your lap (predicted)", f"{s['reference_chained_lap_time_s']:.3f} s", border=True)
+c2.metric("Optimized lap (predicted)", f"{s['optimized_chained_lap_time_s']:.3f} s",
+          border=True)
+c3.metric("Predicted gain", f"{s['predicted_total_gain_s']:.3f} s", border=True)
 c4.metric("Model lap-time error \u03b5", f"{s['epsilon_s']:.3f} s",
+          border=True,
           help="Typical error of the surrogate model on one lap. A gain below this is not "
                "reliable.")
 if s["out_of_range_share"] > 0:

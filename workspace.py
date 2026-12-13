@@ -14,14 +14,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import streamlit as st
-from matplotlib import colormaps, colors
+from matplotlib import colors
 
 import config as cfg
 import track_map as tm
 
 HERE = Path(__file__).parent
-YOU, OPT = "#D55E00", "#0072B2"
-HEIGHT = 1000
+YOU, OPT = "#E8590C", "#1C6FD8"
+GAIN_RAMP = ["#A291E8", "#8470DF", "#6A4CE2", "#4B2FB8", "#33208A"]  # light = small gain
+HEIGHT = 1120
 PARTS = ("workspace.html", "ws_map.js", "ws_traces.js", "ws_panels.js")
 
 
@@ -110,8 +111,8 @@ def build_payload(result: dict) -> dict:
         return round(float(z.loc[z["ms"] == n, "length"].sum()), 1)
 
     gain = micro["predicted_gain_s"].to_numpy()
-    cmap = colormaps["Purples"]
-    shade = np.clip(gain / gain.max(), 0.0, 1.0) * 0.7 + 0.3
+    cmap = colors.LinearSegmentedColormap.from_list("gain", GAIN_RAMP)
+    shade = np.clip(gain / gain.max(), 0.0, 1.0)
     sectors = []
     for i, ms in enumerate(micro["ms"]):
         p = tm.path_between(line, tm.MS_BOUNDS[i], tm.MS_BOUNDS[i + 1])

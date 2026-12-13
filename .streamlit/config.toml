@@ -1,0 +1,21 @@
+# One design system for Streamlit and the workspace iframe (see workspace/workspace.html).
+# System fonts only: the thesis defense venue may be offline.
+[theme]
+base = "light"
+primaryColor = "#18181B"
+backgroundColor = "#F7F7F8"
+secondaryBackgroundColor = "#F2F2F4"
+textColor = "#18181B"
+borderColor = "#E4E4E7"
+font = "system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+codeFont = "ui-monospace, SF Mono, Menlo, Consolas, monospace"
+baseFontSize = 14
+baseRadius = "0.5rem"
+buttonRadius = "0.5rem"
+headingFontSizes = ["1.6rem", "1.2rem", "1rem"]
+metricValueFontSize = "1.6rem"
+showSidebarBorder = false
+paddingTop = "1.5rem"
+
+[client]
+toolbarMode = "viewer"
