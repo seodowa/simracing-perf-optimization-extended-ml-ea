@@ -16,8 +16,9 @@ line, microsectors in the order of config.MICROSECTOR_ORDER):
     microsectors (65.7 deg with the file reversed).
 
 The data hold one row per microsector, not a time series, so positions inside a
-microsector (car position, brake zones) are estimates, and cars ride the
-centre line: the data have no position channel, so the driver's line is unknown.
+microsector (car position, brake zones) are estimates. The data have no position
+channel, so the driver's line is unknown; the UI draws cars on the theoretical line
+(an assumption for display, see raceline_by_distance).
 
     python track_map.py      repeats the alignment check on the main dataset
 """
@@ -26,6 +27,7 @@ import os
 
 import numpy as np
 import pandas as pd
+from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TRACK_CSV = os.path.join(HERE, "track", "BrandsHatch.csv")
@@ -63,6 +65,23 @@ def load_centerline(path: str = TRACK_CSV) -> pd.DataFrame:
 def load_raceline(path: str = RACELINE_CSV) -> np.ndarray:
     """Theoretical (minimum-curvature) race line as (n, 2) x/y points, centre line's frame."""
     return np.loadtxt(path, delimiter=",", comments="#")[:, :2]
+
+
+def raceline_by_distance(line: pd.DataFrame, path: str = RACELINE_CSV) -> pd.DataFrame:
+    """
+    Race line points with the lap distance d of the centre line point they sit beside
+    (projection onto the centre line), sorted by d. Indexing by the telemetry's d, not by the
+    race line's own (shorter) length, keeps cars in step with microsectors and brake zones.
+    """
+    race = load_raceline(path)
+    dense_d = np.arange(0.0, LAP_LENGTH_M, 0.5)
+    _, near = cKDTree(position(line, dense_d)).query(race)
+    d = dense_d[near]
+    back = np.diff(np.r_[d, d[0]]) < 0              # file order must run forwards, wrapping once
+    if back.sum() != 1:
+        raise ValueError(f"race line projection is not monotone ({back.sum()} backward steps)")
+    return (pd.DataFrame({"x": race[:, 0], "y": race[:, 1], "d": d})
+            .sort_values("d").reset_index(drop=True))
 
 
 def track_edges(line: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
@@ -217,6 +236,8 @@ def _self_check() -> None:
     print(f"theoretical line: max offset from centre line {off.max():.1f} m "
           f"(half-width there {half[near][off.argmax()]:.1f} m)")
     assert (off <= half[near] + 0.5).all()
+    by_d = raceline_by_distance(line)                          # raises if not monotone
+    assert len(by_d) == len(race) and by_d["d"].is_monotonic_increasing
     zones = brake_zones(np.r_[50.0, 30.0, 400.0, np.zeros(16)],
                         np.r_[False, True, False, np.zeros(16, bool)],
                         np.r_[True, False, False, np.zeros(16, bool)])

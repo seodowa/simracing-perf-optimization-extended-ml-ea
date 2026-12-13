@@ -44,10 +44,12 @@ function tAtDist(lap, d) {            // time the lap reaches distance d (d is m
   return lerp(a.t[i], a.t[i + 1], (d - a.d[i]) / ((a.d[i + 1] - a.d[i]) || 1));
 }
 const ringD = T.d.concat([T.d[0] + L]), ringX = T.x.concat([T.x[0]]), ringY = T.y.concat([T.y[0]]);
+const RL = P.raceline, rlD = RL.d.concat([RL.d[0] + L]);       // cars ride the race line
+const rlX = RL.x.concat([RL.x[0]]), rlY = RL.y.concat([RL.y[0]]);
 function posAt(d) {
-  d = ((d % L) + L) % L; if (d < ringD[0]) d += L;
-  const i = bsearch(ringD, d), f = (d - ringD[i]) / ((ringD[i + 1] - ringD[i]) || 1);
-  return [lerp(ringX[i], ringX[i + 1], f), lerp(ringY[i], ringY[i + 1], f)];
+  d = ((d % L) + L) % L; if (d < rlD[0]) d += L;
+  const i = bsearch(rlD, d), f = (d - rlD[i]) / ((rlD[i + 1] - rlD[i]) || 1);
+  return [lerp(rlX[i], rlX[i + 1], f), lerp(rlY[i], rlY[i + 1], f)];
 }
 const speedAt = (lap, t) => (dAt(lap, t + 0.05) - dAt(lap, t - 0.05)) / 0.1 * 3.6;
 function sectorAt(d) {

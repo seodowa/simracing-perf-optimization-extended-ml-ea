@@ -104,7 +104,7 @@ function buildLegend() {
     '<i class="rl"></i>Theoretical line (minimum curvature, not driven)',
     sw(P.colors.you) + "Estimated brake zone: yours (outer left lane)",
     sw(P.colors.opt) + "Suggested (outer right lane)",
-    dot(P.colors.you) + dot(P.colors.opt) + "Cars (estimated positions)",
+    dot(P.colors.you) + dot(P.colors.opt) + "Cars (estimated positions, drawn on the theoretical line)",
     `Lap times (predicted): you ${fmt(P.laps.you.time, 3)} s, optimized ${fmt(P.laps.opt.time, 3)} s`,
   ].map(chip).join("");
 }
