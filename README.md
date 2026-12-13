@@ -98,7 +98,9 @@ python coach.py --driver all_laps.csv --driver-id D_071      # file with several
 ```
 
 Or in the browser: `streamlit run app.py`, upload the CSV, choose the driver and
-click Run coach. The app runs `coach.py` with the default options and shows the report.
+click Run coach. The app runs `coaching_algorithm.py` (a copy of `coach.py` that
+reports each GA generation) with the default options and shows the report and a live
+convergence chart.
 
 The input is a segment-level CSV with the same columns as the main dataset,
 exported and processed like the external test set (Section B.2). Give the full

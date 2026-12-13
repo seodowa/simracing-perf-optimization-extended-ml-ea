@@ -1,10 +1,14 @@
 import io
 import json
 import os
+import re
+import signal
 import subprocess
 import sys
 import tempfile
+import time
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -46,15 +50,55 @@ if st.button("Run coach", type="primary"):
         out = os.path.join(tmp, "out")
         with open(laps, "wb") as fh:
             fh.write(data)
-        with st.spinner("Running the GA (a few minutes)..."):
-            proc = subprocess.run([sys.executable, "coach.py", "--driver", laps,
-                                   "--driver-id", driver_id, "--model", BUNDLE, "--out", out],
-                                  cwd=HERE, capture_output=True, text=True)
-        if proc.returncode != 0:
+        st.subheader("Running the GA")
+        bar = st.progress(0.0, text="Starting (a few minutes in all)...")
+        chart = st.empty()
+        log, best, plan, last = [], {}, None, 0.0
+
+        def draw():
+            curves = pd.DataFrame(best)
+            done = curves.notna().sum().sum()
+            finished = (curves.notna().sum() == plan[1] + 1).sum()
+            bar.progress(done / (plan[0] * (plan[1] + 1)),
+                         text=f"Runs finished: {finished} of {plan[0]}")
+            runs = (curves.rename_axis("Generation").reset_index()
+                    .melt("Generation", var_name="Seed", value_name="Best fitness").dropna())
+            y = alt.Y("Best fitness:Q", scale=alt.Scale(zero=False))
+            layers = alt.Chart(runs).mark_line(opacity=0.35, strokeWidth=1).encode(
+                x="Generation:Q", y=y, detail="Seed:N")
+            if finished == plan[0]:
+                median = curves.median(axis=1).rename("Best fitness").rename_axis("Generation")
+                layers += alt.Chart(median.reset_index()).mark_line(
+                    color="red", strokeWidth=3).encode(x="Generation:Q", y=y)
+            chart.altair_chart(layers)
+
+        proc = subprocess.Popen([sys.executable, "-u", "coaching_algorithm.py", "--driver", laps,
+                                 "--driver-id", driver_id, "--model", BUNDLE, "--out", out],
+                                cwd=HERE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                text=True, start_new_session=True)
+        try:
+            for line in proc.stdout:
+                if not line.startswith("GEN "):
+                    log.append(line)
+                    found = re.search(r"GA: (\d+) seeds x (\d+) generations", line)
+                    if found:
+                        plan = tuple(map(int, found.groups()))
+                    continue
+                _, seed, generation, value = line.split()
+                best.setdefault(int(seed), {})[int(generation)] = float(value)
+                if time.monotonic() - last > 2:
+                    last = time.monotonic()
+                    draw()
+        except BaseException:
+            os.killpg(proc.pid, signal.SIGTERM)
+            raise
+        if proc.wait() != 0:
             st.session_state.pop("result", None)
             st.error("The coach failed.")
-            st.code(proc.stderr or proc.stdout)
+            st.code("".join(log))
             st.stop()
+        draw()
+        st.caption("Thin lines: best fitness of each seed. Red line: median across seeds.")
         with open(os.path.join(out, "coach_report.txt"), encoding="utf-8") as fh:
             report = fh.read()
         with open(os.path.join(out, "coach_summary.json"), encoding="utf-8") as fh:
