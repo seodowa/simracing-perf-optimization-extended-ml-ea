@@ -1,191 +1,191 @@
 ms,ms_name,kpi,train_min,train_max,active_gene
 1,Str 0-1 (End),throttle_mean,3.0,77.0,True
 1,Str 0-1 (End),brake_mean,0.0,51.0,True
-1,Str 0-1 (End),brake_duration,0.0,9.7,True
 1,Str 0-1 (End),abs_steer_mean,7.38,46.64,True
-1,Str 0-1 (End),throttle_duration,0.0,58.64,True
+1,Str 0-1 (End),brake_duration,0.0,9.7,True
 1,Str 0-1 (End),abs_steer_max,18.74,128.51,True
-1,Str 0-1 (End),brake_length,0.0,309.0,True
+1,Str 0-1 (End),throttle_duration,0.0,58.64,True
 1,Str 0-1 (End),steering_reversal_rate,0.0,0.96,True
 1,Str 0-1 (End),steer_peak_time,0.0,103.325,True
 1,Str 0-1 (End),throttle_release,0.0,2575.0,True
+1,Str 0-1 (End),brake_length,0.0,309.0,True
 2,Turn 1,throttle_mean,0.0,97.0,True
 2,Turn 1,brake_mean,0.0,40.0,True
-2,Turn 1,brake_duration,0.0,13.44,True
 2,Turn 1,abs_steer_mean,20.51,203.33,True
-2,Turn 1,throttle_duration,0.0,9.62,True
+2,Turn 1,brake_duration,0.0,13.44,True
 2,Turn 1,abs_steer_max,34.74,240.0,True
-2,Turn 1,brake_length,0.0,430.0,True
+2,Turn 1,throttle_duration,0.0,9.62,True
 2,Turn 1,steering_reversal_rate,0.0,3.27,True
 2,Turn 1,steer_peak_time,0.0,16.046,True
 2,Turn 1,throttle_release,0.0,391.0,True
+2,Turn 1,brake_length,0.0,430.0,True
 3,Str 1-2,throttle_mean,7.0,98.0,True
 3,Str 1-2,brake_mean,0.0,41.0,True
-3,Str 1-2,brake_duration,0.0,13.965,True
 3,Str 1-2,abs_steer_mean,2.32,68.37,True
-3,Str 1-2,throttle_duration,0.0,17.88,True
+3,Str 1-2,brake_duration,0.0,13.965,True
 3,Str 1-2,abs_steer_max,9.34,240.0,True
-3,Str 1-2,brake_length,0.0,511.0,True
+3,Str 1-2,throttle_duration,0.0,17.88,True
 3,Str 1-2,steering_reversal_rate,0.0,1.97,True
 3,Str 1-2,steer_peak_time,0.0,17.446,True
 3,Str 1-2,throttle_release,0.0,542.0,True
+3,Str 1-2,brake_length,0.0,511.0,True
 4,Turn 2,throttle_mean,11.0,78.0,True
 4,Turn 2,brake_mean,0.0,36.0,True
-4,Turn 2,brake_duration,0.0,13.44,True
 4,Turn 2,abs_steer_mean,45.07,225.3,True
-4,Turn 2,throttle_duration,0.0,57.06,True
+4,Turn 2,brake_duration,0.0,13.44,True
 4,Turn 2,abs_steer_max,79.04,240.0,True
-4,Turn 2,brake_length,0.0,430.0,True
+4,Turn 2,throttle_duration,0.0,57.06,True
 4,Turn 2,steering_reversal_rate,0.88,5.2,True
 4,Turn 2,steer_peak_time,0.0,27.846,True
 4,Turn 2,throttle_release,0.0,2406.0,True
+4,Turn 2,brake_length,0.0,430.0,True
 5,Str 2-3,throttle_mean,5.0,100.0,True
 5,Str 2-3,brake_mean,0.0,29.0,True
-5,Str 2-3,brake_duration,0.0,6.875,True
 5,Str 2-3,abs_steer_mean,5.41,217.22,True
-5,Str 2-3,throttle_duration,0.0,53.77,True
+5,Str 2-3,brake_duration,0.0,6.875,True
 5,Str 2-3,abs_steer_max,12.79,240.0,True
-5,Str 2-3,brake_length,0.0,139.0,True
+5,Str 2-3,throttle_duration,0.0,53.77,True
 5,Str 2-3,steering_reversal_rate,0.0,2.37,True
 5,Str 2-3,steer_peak_time,0.0,33.693,True
 5,Str 2-3,throttle_release,0.0,2087.0,True
+5,Str 2-3,brake_length,0.0,139.0,True
 6,Turn 3,throttle_mean,3.0,85.0,True
 6,Turn 3,brake_mean,0.0,35.0,True
-6,Turn 3,brake_duration,0.0,14.27,True
 6,Turn 3,abs_steer_mean,19.15,179.85,True
-6,Turn 3,throttle_duration,0.0,35.335,True
+6,Turn 3,brake_duration,0.0,14.27,True
 6,Turn 3,abs_steer_max,43.84,240.0,True
-6,Turn 3,brake_length,0.0,330.0,True
+6,Turn 3,throttle_duration,0.0,35.335,True
 6,Turn 3,steering_reversal_rate,0.0,3.13,True
 6,Turn 3,steer_peak_time,0.0,44.205,True
 6,Turn 3,throttle_release,0.0,687.0,True
+6,Turn 3,brake_length,0.0,330.0,True
 7,Str 3-4,throttle_mean,26.0,99.0,True
 7,Str 3-4,brake_mean,0.0,27.0,True
-7,Str 3-4,brake_duration,0.0,9.305,True
 7,Str 3-4,abs_steer_mean,5.37,102.62,True
-7,Str 3-4,throttle_duration,0.0,57.06,True
+7,Str 3-4,brake_duration,0.0,9.305,True
 7,Str 3-4,abs_steer_max,13.01,240.0,True
-7,Str 3-4,brake_length,0.0,357.0,True
+7,Str 3-4,throttle_duration,0.0,57.06,True
 7,Str 3-4,steering_reversal_rate,0.0,4.02,True
 7,Str 3-4,steer_peak_time,0.0,48.17,True
 7,Str 3-4,throttle_release,0.0,2406.0,True
+7,Str 3-4,brake_length,0.0,357.0,True
 8,Turn 4,throttle_mean,4.0,89.0,True
 8,Turn 4,brake_mean,0.0,39.0,True
-8,Turn 4,brake_duration,0.0,20.855,True
 8,Turn 4,abs_steer_mean,20.62,171.7,True
-8,Turn 4,throttle_duration,0.0,17.37,True
+8,Turn 4,brake_duration,0.0,20.855,True
 8,Turn 4,abs_steer_max,48.89,240.0,True
-8,Turn 4,brake_length,0.0,880.0,True
+8,Turn 4,throttle_duration,0.0,17.37,True
 8,Turn 4,steering_reversal_rate,0.03,3.16,True
 8,Turn 4,steer_peak_time,0.0,55.978,True
 8,Turn 4,throttle_release,0.0,786.0,True
+8,Turn 4,brake_length,0.0,880.0,True
 9,Str 4-5,throttle_mean,42.0,98.0,True
 9,Str 4-5,brake_mean,0.0,17.0,True
-9,Str 4-5,brake_duration,0.0,16.98,True
 9,Str 4-5,abs_steer_mean,3.21,21.02,True
-9,Str 4-5,throttle_duration,0.0,66.02,True
+9,Str 4-5,brake_duration,0.0,16.98,True
 9,Str 4-5,abs_steer_max,10.94,189.95,True
-9,Str 4-5,brake_length,0.0,735.0,True
+9,Str 4-5,throttle_duration,0.0,66.02,True
 9,Str 4-5,steering_reversal_rate,0.0,2.31,True
 9,Str 4-5,steer_peak_time,0.0,62.732,True
 9,Str 4-5,throttle_release,0.0,2575.0,True
+9,Str 4-5,brake_length,0.0,735.0,True
 10,Turn 5,throttle_mean,2.0,100.0,True
 10,Turn 5,brake_mean,0.0,43.0,True
-10,Turn 5,brake_duration,0.0,6.255,True
 10,Turn 5,abs_steer_mean,8.92,104.92,True
-10,Turn 5,throttle_duration,0.0,56.08,True
+10,Turn 5,brake_duration,0.0,6.255,True
 10,Turn 5,abs_steer_max,32.63,222.78,True
-10,Turn 5,brake_length,0.0,282.0,True
+10,Turn 5,throttle_duration,0.0,56.08,True
 10,Turn 5,steering_reversal_rate,0.0,2.39,True
 10,Turn 5,steer_peak_time,0.0,73.885,True
 10,Turn 5,throttle_release,0.0,2339.0,True
+10,Turn 5,brake_length,0.0,282.0,True
 11,Str 5-6,throttle_mean,28.0,100.0,True
 11,Str 5-6,brake_mean,0.0,30.0,True
-11,Str 5-6,brake_duration,0.0,5.56,True
 11,Str 5-6,abs_steer_mean,1.57,72.08,True
-11,Str 5-6,throttle_duration,0.0,58.64,True
+11,Str 5-6,brake_duration,0.0,5.56,True
 11,Str 5-6,abs_steer_max,5.49,240.0,True
-11,Str 5-6,brake_length,0.0,246.0,True
+11,Str 5-6,throttle_duration,0.0,58.64,True
 11,Str 5-6,steering_reversal_rate,0.0,2.77,True
 11,Str 5-6,steer_peak_time,0.0,76.12,True
 11,Str 5-6,throttle_release,0.0,2575.0,True
+11,Str 5-6,brake_length,0.0,246.0,True
 12,Turn 6,throttle_mean,1.0,100.0,True
 12,Turn 6,brake_mean,0.0,48.0,True
-12,Turn 6,brake_duration,0.0,51.24,True
 12,Turn 6,abs_steer_mean,14.45,155.35,True
-12,Turn 6,throttle_duration,0.0,35.69,True
+12,Turn 6,brake_duration,0.0,51.24,True
 12,Turn 6,abs_steer_max,36.61,240.0,True
-12,Turn 6,brake_length,0.0,2041.0,True
+12,Turn 6,throttle_duration,0.0,35.69,True
 12,Turn 6,steering_reversal_rate,0.0,2.13,True
 12,Turn 6,steer_peak_time,0.0,82.05,True
 12,Turn 6,throttle_release,0.0,1355.0,True
+12,Turn 6,brake_length,0.0,2041.0,True
 13,Str 6-7,throttle_mean,30.0,100.0,True
 13,Str 6-7,brake_mean,0.0,24.0,True
-13,Str 6-7,brake_duration,0.0,8.96,True
 13,Str 6-7,abs_steer_mean,8.65,35.91,True
-13,Str 6-7,throttle_duration,0.0,57.09,True
+13,Str 6-7,brake_duration,0.0,8.96,True
 13,Str 6-7,abs_steer_max,18.11,183.29,True
-13,Str 6-7,brake_length,0.0,388.0,True
+13,Str 6-7,throttle_duration,0.0,57.09,True
 13,Str 6-7,steering_reversal_rate,0.0,1.43,True
 13,Str 6-7,steer_peak_time,0.0,88.428,True
 13,Str 6-7,throttle_release,0.0,2406.0,True
+13,Str 6-7,brake_length,0.0,388.0,True
 14,Turn 7,throttle_mean,0.0,90.0,True
 14,Turn 7,brake_mean,0.0,64.0,True
-14,Turn 7,brake_duration,0.0,62.485,True
 14,Turn 7,abs_steer_mean,16.14,165.94,True
-14,Turn 7,throttle_duration,0.0,58.64,True
+14,Turn 7,brake_duration,0.0,62.485,True
 14,Turn 7,abs_steer_max,28.19,240.0,True
-14,Turn 7,brake_length,0.0,2294.0,True
+14,Turn 7,throttle_duration,0.0,58.64,True
 14,Turn 7,steering_reversal_rate,0.0,3.01,True
 14,Turn 7,steer_peak_time,0.0,93.828,True
 14,Turn 7,throttle_release,0.0,2575.0,True
+14,Turn 7,brake_length,0.0,2294.0,True
 15,Str 7-8,throttle_mean,0.0,100.0,True
 15,Str 7-8,brake_mean,0.0,48.0,True
-15,Str 7-8,brake_duration,0.0,5.735,True
 15,Str 7-8,abs_steer_mean,0.99,222.9,True
-15,Str 7-8,throttle_duration,0.0,35.69,True
+15,Str 7-8,brake_duration,0.0,5.735,True
 15,Str 7-8,abs_steer_max,2.92,240.0,True
-15,Str 7-8,brake_length,0.0,209.0,True
+15,Str 7-8,throttle_duration,0.0,35.69,True
 15,Str 7-8,steering_reversal_rate,0.0,2.08,True
 15,Str 7-8,steer_peak_time,0.0,92.739,True
 15,Str 7-8,throttle_release,0.0,1355.0,True
+15,Str 7-8,brake_length,0.0,209.0,True
 16,Turn 8,throttle_mean,5.0,87.0,True
 16,Turn 8,brake_mean,0.0,41.0,True
-16,Turn 8,brake_duration,0.0,21.0,True
 16,Turn 8,abs_steer_mean,25.54,176.4,True
-16,Turn 8,throttle_duration,0.0,35.69,True
+16,Turn 8,brake_duration,0.0,21.0,True
 16,Turn 8,abs_steer_max,48.71,240.0,True
-16,Turn 8,brake_length,0.0,738.0,True
+16,Turn 8,throttle_duration,0.0,35.69,True
 16,Turn 8,steering_reversal_rate,0.05,2.94,True
 16,Turn 8,steer_peak_time,0.0,99.555,True
 16,Turn 8,throttle_release,0.0,1355.0,True
+16,Turn 8,brake_length,0.0,738.0,True
 17,Str 8-9,throttle_mean,34.0,100.0,True
 17,Str 8-9,brake_mean,0.0,29.0,True
-17,Str 8-9,brake_duration,0.0,10.905,True
 17,Str 8-9,abs_steer_mean,0.96,81.61,True
-17,Str 8-9,throttle_duration,0.0,58.64,True
+17,Str 8-9,brake_duration,0.0,10.905,True
 17,Str 8-9,abs_steer_max,3.63,240.0,True
-17,Str 8-9,brake_length,0.0,461.0,True
+17,Str 8-9,throttle_duration,0.0,58.64,True
 17,Str 8-9,steering_reversal_rate,0.0,3.56,True
 17,Str 8-9,steer_peak_time,0.0,101.223,True
 17,Str 8-9,throttle_release,0.0,2575.0,True
+17,Str 8-9,brake_length,0.0,461.0,True
 18,Turn 9,throttle_mean,0.0,86.0,True
 18,Turn 9,brake_mean,0.0,57.0,True
-18,Turn 9,brake_duration,0.0,36.54,True
 18,Turn 9,abs_steer_mean,19.39,184.22,True
-18,Turn 9,throttle_duration,0.0,11.61,True
+18,Turn 9,brake_duration,0.0,36.54,True
 18,Turn 9,abs_steer_max,37.51,240.0,True
-18,Turn 9,brake_length,0.0,1415.0,True
+18,Turn 9,throttle_duration,0.0,11.61,True
 18,Turn 9,steering_reversal_rate,0.0,3.89,True
 18,Turn 9,steer_peak_time,0.0,119.905,True
 18,Turn 9,throttle_release,-1932.0,515.0,True
+18,Turn 9,brake_length,0.0,1415.0,True
 19,Str 0-1 (Start),throttle_mean,53.0,100.0,True
 19,Str 0-1 (Start),brake_mean,0.0,6.0,True
-19,Str 0-1 (Start),brake_duration,0.0,4.5,True
 19,Str 0-1 (Start),abs_steer_mean,7.97,77.19,True
-19,Str 0-1 (Start),throttle_duration,0.0,8.54,True
+19,Str 0-1 (Start),brake_duration,0.0,3.42,True
 19,Str 0-1 (Start),abs_steer_max,19.12,240.0,True
-19,Str 0-1 (Start),brake_length,0.0,201.0,True
+19,Str 0-1 (Start),throttle_duration,0.0,8.54,True
 19,Str 0-1 (Start),steering_reversal_rate,0.0,2.74,True
 19,Str 0-1 (Start),steer_peak_time,0.0,90.038,True
 19,Str 0-1 (Start),throttle_release,0.0,397.0,True
+19,Str 0-1 (Start),brake_length,0.0,161.0,True

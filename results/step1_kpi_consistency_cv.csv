@@ -323,9 +323,9 @@ ms,ms_name,kpi,mean_cv,n_drivers,selected
 18,Turn 9,abs_steer_sd,0.3021970207957083,151,False
 18,Turn 9,steering_reversal_rate,0.34533129809917584,151,True
 18,Turn 9,lowest_gear,0.11648699022348488,151,False
-19,Str 0-1 (Start),brake_length,0.3289228870616774,69,True
-19,Str 0-1 (Start),brake_duration,0.35332631948104126,69,True
-19,Str 0-1 (Start),trail_braking_duration,0.31209042984726915,69,False
+19,Str 0-1 (Start),brake_length,2.1178875051390498,6,True
+19,Str 0-1 (Start),brake_duration,2.1180492612720534,6,True
+19,Str 0-1 (Start),trail_braking_duration,2.117887505138722,6,False
 19,Str 0-1 (Start),throttle_duration,2.22890336027319,23,True
 19,Str 0-1 (Start),throttle_application_speed,2.239458141333849,23,False
 19,Str 0-1 (Start),throttle_release,2.228884347163,23,True
