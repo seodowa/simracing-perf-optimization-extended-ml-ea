@@ -8,3 +8,4 @@ deap==1.4.4
 statsmodels==0.15.0
 matplotlib==3.11.2
 streamlit==1.68.0
+streamlit-shadcn-ui==1.6.0

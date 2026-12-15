@@ -23,8 +23,8 @@ BUNDLE = os.path.join(HERE, "results", "prototype_bundle.pkl")
 st.title("Coach")
 
 if not os.path.exists(BUNDLE):
-    st.error("No trained model found at results/prototype_bundle.pkl. Run this first:\n\n"
-             "`python main.py --data \"segment level data behaviour.csv\" --out results`")
+    st.caption("No trained model found at results/prototype_bundle.pkl. Run this first:\n\n"
+               "`python main.py --data \"segment level data behaviour.csv\" --out results`")
     st.stop()
 
 
@@ -75,7 +75,7 @@ def run_coach(data: bytes, file_name: str, driver_id: str) -> None:
         raise
     if proc.wait() != 0:
         st.session_state.pop("result", None)
-        st.error("The coach failed.")
+        st.toast("The coach failed.")
         st.code("".join(log))
         st.stop()
     draw()
@@ -92,7 +92,7 @@ last = coach_runs.current() if upload is None else None
 if upload is None:
     # The uploader resets on page switches and refreshes: show the last saved run instead.
     if last is None:
-        c_cap.info("Upload a segment-level CSV with the same columns as the main dataset.")
+        c_cap.caption("Upload a segment-level CSV with the same columns as the main dataset.")
         st.stop()
     drivers, file_hash = [last["driver"]], last["file_hash"]
 else:
@@ -102,7 +102,7 @@ else:
         drivers = sorted(pd.read_csv(io.BytesIO(data), usecols=[cfg.COL_DRIVER])[cfg.COL_DRIVER]
                          .astype(str).str.strip().unique())
     except ValueError as exc:
-        st.error(f"This CSV cannot be read: {exc}")
+        st.caption(f"This CSV cannot be read: {exc}")
         st.stop()
 driver_id = c_drv.selectbox("Driver", drivers, disabled=len(drivers) < 2)
 if c_run.button("Run coach", type="primary", disabled=upload is None):
@@ -111,7 +111,7 @@ if c_run.button("Run coach", type="primary", disabled=upload is None):
 
 result = coach_runs.current()
 if result is None or (result["driver"], result["file_hash"]) != (driver_id, file_hash):
-    c_cap.info("No coach run for this file and driver yet: press Run coach (a few minutes).")
+    c_cap.caption("No coach run for this file and driver yet: press Run coach (a few minutes).")
     st.stop()
 s, micro = result["summary"], result["micro"]
 shown = "Showing the last coach run: " if upload is None else "Coach run: "
@@ -129,13 +129,13 @@ c4.metric("Model lap-time error \u03b5", f"{s['epsilon_s']:.3f} s",
           help="Typical error of the surrogate model on one lap. A gain below this is not "
                "reliable.")
 if s["out_of_range_share"] > 0:
-    st.warning(f"{s['out_of_range_share']:.0%} of your microsector rows have at least one input "
+    st.caption(f"{s['out_of_range_share']:.0%} of your microsector rows have at least one input "
                "outside the range of the training laps. Predictions there are less reliable.")
 if s["total_gain_within_model_error"]:
-    st.info(f"The total gain is smaller than the model's lap-time error "
-            f"(epsilon = {s['epsilon_s']:.3f} s).")
+    st.caption(f"The total gain is smaller than the model's lap-time error "
+               f"(epsilon = {s['epsilon_s']:.3f} s).")
 if not s["optimized_lap_feasible"]:
-    st.warning("The optimized lap does not satisfy the feasibility constraints (G.6).")
+    st.caption("The optimized lap does not satisfy the feasibility constraints (G.6).")
 
 render_workspace(result)
 
