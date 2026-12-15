@@ -148,16 +148,22 @@ if options:
                     settings = json.load(fh)
                 st.code(shlex.join(["python", "main.py"] + settings["args"]), language=None)
             if sel != "results" and not s["quick_mode"] and os.path.exists(os.path.join(folder, "prototype_bundle.pkl")):
-                if st.button("Use this run's model for the Coach", disabled=running):
-                    shutil.rmtree(os.path.join(HERE, "results"), ignore_errors=True)
-                    shutil.copytree(folder, os.path.join(HERE, "results"),
-                                    ignore=shutil.ignore_patterns("ui_settings.json"))
-                    st.toast(f"Copied {sel}/ to results/. The Coach page now uses this run's model.")
+                with st.popover("Use this run's model for the Coach", disabled=running):
+                    st.caption("Replaces results/, the model the Coach page uses. results/ is tracked in "
+                               "git, so the old model can be restored with git.")
+                    if st.button("Replace results/"):
+                        shutil.rmtree(os.path.join(HERE, "results"), ignore_errors=True)
+                        shutil.copytree(folder, os.path.join(HERE, "results"))
+                        st.toast(f"Copied {sel}/ to results/. The Coach page now uses this run's model.")
 
         if rows:
             with st.container(border=True):
                 st.markdown("###### Compare runs")
-                st.dataframe(pd.DataFrame(rows), hide_index=True)
+                st.dataframe(pd.DataFrame(rows), hide_index=True, column_config={
+                    **{name: st.column_config.NumberColumn(format="%.3f") for name in [
+                        "Difference (s)", "Epsilon (s)", "Median lap time, coupled (s)",
+                        "Median lap time, independent (s)", "Rank-biserial"]},
+                    "Wilcoxon p": st.column_config.NumberColumn(format="%.2e")})
 
         epsilon = s["surrogate"]["epsilon_s"]
         cards = [("Coupled", f"{c['median_chained_lap_time_coupled']:.3f} s",
@@ -241,6 +247,7 @@ if st.session_state.pop("running", False):
         if support is not None:
             cmd += ["--support-percentile", str(support)]
         bar = st.progress(0.0, text="Starting...")
+        st.caption("Leaving this page or closing the tab cancels the run.")
         stop = st.empty()
         stop.button("Stop", on_click=stop_run)
         chart, box = st.empty(), st.empty()

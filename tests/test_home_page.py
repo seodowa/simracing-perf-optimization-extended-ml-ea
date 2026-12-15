@@ -1,4 +1,6 @@
+import json
 import os
+import shutil
 
 import pytest
 from streamlit.testing.v1 import AppTest
@@ -48,3 +50,24 @@ def test_results_tabs_have_readable_names():
     assert not at.exception
     assert [t.label for t in at.tabs] == TABS
     assert not [e for e in at.expander if e.label.endswith(".csv")]
+
+
+def test_use_model_needs_confirm_and_copies_settings(tmp_path):
+    shutil.copy(os.path.join(ROOT, "home_page.py"), tmp_path)
+    run = tmp_path / "runs" / "2026-01-01_000000"
+    run.mkdir(parents=True)
+    summary = json.loads(open(os.path.join(ROOT, "results", "summary.json"), encoding="utf-8").read())
+    (run / "summary.json").write_text(json.dumps(summary | {"quick_mode": False}), encoding="utf-8")
+    (run / "prototype_bundle.pkl").write_bytes(b"")
+    (run / "ui_settings.json").write_text(json.dumps({"args": ["--seeds", "1"]}), encoding="utf-8")
+    at = AppTest.from_file(str(tmp_path / "home_page.py"), default_timeout=60).run()
+    assert not at.exception
+    assert [b.label for b in at.button] == ["Run", "Replace results/"]
+    pop = next(b for b in walk(at.main) if type(b).__name__ == "Block"
+               and b.proto.WhichOneof("type") == "popover")
+    assert pop.proto.popover.label == "Use this run's model for the Coach"
+    assert [e.label for e in walk(pop) if type(e).__name__ == "Button"] == ["Replace results/"]
+    assert not (tmp_path / "results").exists()
+    at.button[1].click().run()
+    assert (tmp_path / "results" / "ui_settings.json").exists()
+    assert at.toast[0].value.startswith("Copied runs/2026-01-01_000000/ to results/.")
