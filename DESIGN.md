@@ -201,7 +201,7 @@ Quiet and precise: controls look like instrument switches, not marketing buttons
 - `st.metric(border=True)` on Streamlit pages, `ui.metric_card` from `streamlit-shadcn-ui` on the Train page. Label in Graphite, value in Metric Value, one caveat line below in Slate.
 
 ### Inputs / Fields
-- **Style:** Fill Grey background, 8px radius, no border at rest (Streamlit theme).
+- **Style:** Fill Grey background, 8px radius, 1px Slate border at rest so the field edge meets 3:1 (WCAG 1.4.11). Set in the `app.py` style block.
 - **Advanced options:** one expander inside the setup card.
 
 ### Tables
