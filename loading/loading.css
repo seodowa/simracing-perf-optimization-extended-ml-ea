@@ -1,0 +1,66 @@
+/* Hallmark · shape: app screen · system: DESIGN.md, locked · posture: restrained · signature: the run's own laps, clusters, KPIs and GA lap times, drawn as main.py writes them */
+:root {
+  --ls-ink: #18181B;
+  --ls-graphite: #52525B;
+  --ls-slate: #71717A;
+  --ls-fill: #F2F2F4;
+  --ls-hairline: #E4E4E7;
+  --ls-hairline-strong: #D4D4D8;
+  --ls-coupled: #1C6FD8;
+  --ls-independent: #71717A;
+  --ls-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ls-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+.ls {
+  display: grid;
+  height: 448px;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  gap: 8px;
+  font: 12px/1.4 var(--ls-font);
+  color: var(--ls-ink);
+  font-variant-numeric: tabular-nums;
+}
+.ls-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; min-width: 0; }
+.ls-title {
+  margin: 0;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ls-clock { margin: 0; font-size: 11px; color: var(--ls-slate); white-space: nowrap; }
+.ls-recap {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 11px;
+  color: var(--ls-slate);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ls canvas { display: block; width: 100%; height: 100%; min-height: 0; }
+.ls-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px 12px;
+  min-height: 34px;
+  margin: 0;
+}
+.ls-facts div { min-width: 0; }
+.ls-facts dt { font-size: 11px; color: var(--ls-slate); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ls-facts dd { margin: 0; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ls-status {
+  margin: 0;
+  min-height: 1.4em;
+  font: 12px/1.4 var(--ls-mono);
+  color: var(--ls-slate);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 640px) {
+  .ls-title { display: -webkit-box; height: 4.2em; white-space: normal; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+  .ls-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 69px; }
+}

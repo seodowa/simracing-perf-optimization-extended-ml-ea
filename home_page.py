@@ -3,7 +3,6 @@ import datetime
 import glob
 import json
 import os
-import re
 import shlex
 import shutil
 import signal
@@ -13,16 +12,15 @@ import tempfile
 import textwrap
 import time
 
-import altair as alt
 import pandas as pd
 import streamlit as st
 
 import config as cfg
+import loading_screen
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUNDLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "prototype_bundle.pkl")
 PARAMS = os.path.join(HERE, "results", "best_params.json")
-GA_RUN = re.compile(r"run (\d+)/(\d+): (\w+)\s+seed\s+(\d+)\s+best fitness \S+\s+chained lap time (\S+) s")
 
 
 def label(name):
@@ -250,21 +248,17 @@ if st.session_state.pop("running", False):
         st.caption("Leaving this page or closing the tab cancels the run.")
         stop = st.empty()
         stop.button("Stop", on_click=stop_run)
-        chart, box = st.empty(), st.empty()
-        log, ga, step, done, total, last = [], [], 0, 0, 0, 0.0
+        chart = st.container(height=loading_screen.HEIGHT, border=False).empty()
+        box = st.expander("Log").empty()
+        log, last, run = [], 0.0, loading_screen.new(out)
 
         def draw():
+            step, done, total = run["step"], len(run["ga"]), run["ga_total"]
             ga_text = f", GA run {done} of {total}" if step == 6 and total else ""
             bar.progress((max(step - 1, 0) + (done / total if step == 6 and total else 0)) / 6,
                          text=f"Step {step} of 6{ga_text}")
-            if ga:
-                chart.altair_chart(alt.Chart(pd.DataFrame(ga)).mark_line(point=True).encode(
-                    x="Seed:O", y=alt.Y("Chained lap time (s):Q", scale=alt.Scale(zero=False),
-                                        axis=alt.Axis(format=".3f")),
-                    color=alt.Color("Variant:N", scale=alt.Scale(
-                        domain=["coupled", "independent"], range=["#1C6FD8", "#71717A"]))
-                ).configure_axis(gridColor="#E4E4E7", domainColor="#E4E4E7", tickColor="#E4E4E7",
-                                 labelColor="#71717A", titleColor="#71717A"))
+            with chart:
+                loading_screen.show(run, folder)
             box.code("".join(log[-20:]), language=None, height=300)
 
         folder = os.path.join(HERE, out)
@@ -279,17 +273,10 @@ if st.session_state.pop("running", False):
             proc = subprocess.Popen(cmd, cwd=HERE, stdout=subprocess.PIPE,
                                     stderr=subprocess.STDOUT, text=True, start_new_session=True)
             st.session_state.pid = proc.pid
+            draw()
             for line in proc.stdout:
                 log.append(line)
-                found = re.search(r"\] Step (\d)", line)
-                if found:
-                    step = max(step, int(found.group(1)))
-                found = GA_RUN.search(line)
-                if found:
-                    done, total = int(found.group(1)), int(found.group(2))
-                    ga.append({"Seed": int(found.group(4)), "Variant": found.group(3),
-                               "Chained lap time (s)": float(found.group(5))})
-                if time.monotonic() - last > 1:
+                if loading_screen.feed(run, line) or time.monotonic() - last > 1:
                     last = time.monotonic()
                     draw()
             st.session_state.pop("pid", None)
