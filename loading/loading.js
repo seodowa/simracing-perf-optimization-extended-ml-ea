@@ -12,6 +12,8 @@ const jit = (i) => { const s = Math.sin(i * 12.9898 + 1) * 43758.5453; return (s
 const median = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const sec = (v) => `${v.toFixed(3)} s`;
+const chunk = (d) => (d.facts.grid.seconds - (d.grid.at(-4) ?? 0)) / Math.min(3, d.facts.grid.done);
+const DASH = { coupled: [8, 4], independent: [2, 3] };
 
 function reset(run) {
   Object.assign(S, { run, tick: -1, data: null, at: 0, clock: 0, scene: null, prev: null, newest: undefined, since: 0, seen: new Map(), dom: null });
@@ -54,7 +56,7 @@ function gridText(d, now) {
   const g = d.facts.grid;
   if (!g) return '';
   if (g.done >= g.total) return `grid search ${g.total} of ${g.total} done, fitting the model`;
-  const left = (g.seconds / g.done) * (g.total - g.done) - since(now);
+  const left = chunk(d) * (g.total - g.done) - since(now);
   return `grid search ${g.done} of ${g.total} done, ${left > 60 ? `about ${Math.round(left / 60)} min left` : 'under a minute left'} (estimate)`;
 }
 
@@ -167,19 +169,26 @@ function drawClusters(c, col, d, t, w, h, alpha) {
     const bx = Math.round(sc.x((tiers[i].max + tier.min) / 2));
     const len = (h - 22 - top) * ease((t - 1.2 - 0.3 * i) / 0.5);
     c.globalAlpha = alpha;
-    c.fillStyle = col['hairline-strong'];
+    c.fillStyle = col.slate;
     c.fillRect(bx, h - 22 - len, 1, len);
   });
   const tierOf = (v) => tiers.find((tier) => v <= tier.max) || tiers.at(-1);
-  const shade = { [fast.tier]: col.ink };
-  tiers.forEach((tier, i) => { if (tier !== fast) shade[tier.tier] = i === tiers.length - 1 ? col['hairline-strong'] : col.slate; });
+  const slow = tiers.at(-1);
   d.laps.time.forEach((v, i) => {
     const x = sc.x(v);
     const y0 = splitY(d, i, h, 99);
     const y1 = mid + 12 + jit(i) * h * 0.2;
+    const tier = x <= sweep ? tierOf(v) : null;
     c.globalAlpha = alpha;
-    c.fillStyle = x <= sweep ? shade[tierOf(v).tier] : col.slate;
     c.beginPath();
+    if (tier === slow && tier !== fast) {
+      c.strokeStyle = col.slate;
+      c.lineWidth = 1.2;
+      c.arc(x, y0 + (y1 - y0) * merge, 1.9, 0, 7);
+      c.stroke();
+      return;
+    }
+    c.fillStyle = tier === fast ? col.ink : col.slate;
     c.arc(x, y0 + (y1 - y0) * merge, 2.5, 0, 7);
     c.fill();
   });
@@ -213,12 +222,15 @@ function drawFeatures(c, col, d, t, w, h, alpha) {
       text(c, 'failed Pearson filter', lw, y(i) + 4, col.slate);
       return;
     }
-    const len = bw * (r.importance / max) * ease((t - 0.04 * i) / 0.5);
-    c.fillStyle = col['hairline-strong'];
-    c.fillRect(lw, y(i) - 3.5, len, 7);
+    const len = Math.round(bw * (r.importance / max) * ease((t - 0.04 * i) / 0.5));
+    if (len < 1) return;
+    const [bx, by] = [Math.round(lw), Math.round(y(i) - 3.5)];
+    c.strokeStyle = col.slate;
+    c.lineWidth = 1;
+    c.strokeRect(bx + 0.5, by + 0.5, len - 1, 6);
     c.globalAlpha = alpha * (r.selected ? 1 : 1 - cut);
     c.fillStyle = col.ink;
-    c.fillRect(lw, y(i) - 3.5, len, 7);
+    c.fillRect(bx, by, len, 7);
     c.globalAlpha = alpha;
   });
   c.globalAlpha = alpha * cut;
@@ -286,15 +298,11 @@ function drawGa(c, col, d, now, w, h, alpha) {
   Object.entries(bySeed).forEach(([s, v]) => {
     if (v.coupled === undefined || v.independent === undefined) return;
     const [a, b] = [y(v.coupled), y(v.independent)].sort((m, n) => m - n);
-    c.fillRect(Math.round(x(+s)), a, 1, b - a);
+    if (b - a > 7) c.fillRect(Math.round(x(+s)), a + 3.5, 1, b - a - 7);
   });
   d.ga.forEach((p) => {
     const r = 3.5 * pop(p);
-    if (r <= 0) return;
-    c.fillStyle = col[p.variant] || col.slate;
-    c.beginPath();
-    c.arc(x(p.seed), y(p.time), r, 0, 7);
-    c.fill();
+    if (r > 0) mark(c, col, p.variant, x(p.seed), y(p.time), r);
   });
   const meds = ['coupled', 'independent'].map((v) => {
     const own = d.ga.filter((p) => p.variant === v).map((p) => p.time);
@@ -307,16 +315,40 @@ function drawGa(c, col, d, now, w, h, alpha) {
     loM.ly = mid + 7;
   }
   meds.forEach(({ v, m, ly }) => {
-    c.fillStyle = col[v];
-    for (let px = L; px < R; px += 8) c.fillRect(px, Math.round(y(m)), 4, 1);
+    dash(c, col[v], DASH[v], L, R, Math.round(y(m)) + 0.5);
     if (wide) text(c, `median ${sec(m)}`, R + 8, ly + 4, col[v]);
   });
-  [['coupled', L], ['independent', L + 92]].forEach(([v, lx]) => {
-    c.fillStyle = col[v];
-    c.fillRect(lx, 8, 14, 3);
-    text(c, v, lx + 20, 13, col.graphite);
+  [['coupled', L], ['independent', L + 104]].forEach(([v, lx]) => {
+    mark(c, col, v, lx + 4, 9, 3.5);
+    dash(c, col[v], DASH[v], lx + 12, lx + 30, 9.5);
+    text(c, v, lx + 36, 13, col.graphite);
   });
   c.globalAlpha = alpha;
+}
+
+function mark(c, col, v, x, y, r) {
+  c.beginPath();
+  if (v === 'independent') {
+    c.strokeStyle = col[v];
+    c.lineWidth = 1.5;
+    c.arc(x, y, Math.max(r - 0.75, 0), 0, 7);
+    c.stroke();
+    return;
+  }
+  c.fillStyle = col[v] || col.slate;
+  c.arc(x, y, r, 0, 7);
+  c.fill();
+}
+
+function dash(c, color, pattern, x0, x1, y) {
+  c.strokeStyle = color;
+  c.lineWidth = 1;
+  c.setLineDash(pattern);
+  c.beginPath();
+  c.moveTo(x0, y);
+  c.lineTo(x1, y);
+  c.stroke();
+  c.setLineDash([]);
 }
 
 function drawStrip(c, col, d, now, w, y) {
@@ -327,11 +359,17 @@ function drawStrip(c, col, d, now, w, y) {
   const cw = (w - gap * (g.total - 1)) / g.total;
   for (let i = 0; i < g.total; i++) {
     const cx = i * (cw + gap);
-    c.fillStyle = i < g.done ? col.ink : col.fill;
-    c.fillRect(cx, y + 22, cw, 6);
+    if (i < g.done) {
+      c.fillStyle = col.ink;
+      c.fillRect(cx, y + 22, cw, 6);
+    } else {
+      c.strokeStyle = col.slate;
+      c.lineWidth = 1;
+      c.strokeRect(Math.round(cx) + 0.5, y + 22.5, Math.round(cw) - 1, 5);
+    }
     if (i === g.done) {
-      c.fillStyle = col['hairline-strong'];
-      c.fillRect(cx, y + 22, cw * clamp(since(now) / (g.seconds / g.done), 0, 0.95), 6);
+      c.fillStyle = col.slate;
+      c.fillRect(cx, y + 22, cw * clamp(since(now) / chunk(d), 0, 0.95), 6);
     }
   }
 }
@@ -362,7 +400,7 @@ function frame(ui, now) {
   };
   const idle = d.step ? 'Reading the data' : 'Starting main.py';
   if (!S.scene) text(c, idle, w / 2, sh / 2, col.slate, 'center');
-  else if (S.prev && t < FADE && !reduce.matches) {
+  else if (S.prev && t < FADE && !reduce.matches && available(d).includes(S.prev)) {
     draw(S.prev, 99, 1 - t / FADE);
     draw(S.scene, t, t / FADE);
   } else draw(S.scene, reduce.matches ? 99 : t, 1);
@@ -415,8 +453,9 @@ const watch = new MutationObserver(() => {
 });
 
 export default function ({ data, parentElement }) {
+  if (!parentElement.isConnected) return () => {};
   if (data.run !== S.run) reset(data.run);
-  if (data.tick !== S.tick) {
+  if (data.tick > S.tick) {
     if (data.elapsed !== S.data?.elapsed) S.at = performance.now();
     Object.assign(S, { data, tick: data.tick });
   }

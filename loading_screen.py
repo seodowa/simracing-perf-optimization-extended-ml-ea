@@ -24,7 +24,7 @@ FACTS = {
 
 def new(run):
     return {"run": run, "tick": 0, "step": 0, "elapsed": 0, "status": "", "ga": [], "ga_total": 0,
-            "facts": {}, "tables": {}}
+            "grid": [], "facts": {}, "tables": {}}
 
 
 def feed(state, line):
@@ -44,6 +44,8 @@ def feed(state, line):
         fact = pattern.search(message)
         if fact:
             state["facts"][name] = {k: float(v) for k, v in fact.groupdict().items()}
+            if name == "grid":
+                state["grid"].append(int(fact["seconds"]))
     return True
 
 
@@ -81,7 +83,7 @@ def payload(state, folder):
             except (OSError, KeyError, ValueError, pd.errors.EmptyDataError):
                 state["tables"][name] = None
     state["tick"] += 1
-    return {k: state[k] for k in ("run", "tick", "step", "elapsed", "status", "ga", "ga_total", "facts")} | state["tables"]
+    return {k: state[k] for k in ("run", "tick", "step", "elapsed", "status", "ga", "ga_total", "grid", "facts")} | state["tables"]
 
 
 def show(state, folder):

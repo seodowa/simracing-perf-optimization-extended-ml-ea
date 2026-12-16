@@ -26,9 +26,11 @@
   min-width: 0;
   font-size: 13px;
   font-weight: 600;
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
+  text-wrap: balance;
 }
 .ls-clock { margin: 0; font-size: 11px; color: var(--ls-slate); white-space: nowrap; }
 .ls-recap {
@@ -61,6 +63,6 @@
   text-overflow: ellipsis;
 }
 @media (max-width: 640px) {
-  .ls-title { display: -webkit-box; height: 4.2em; white-space: normal; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+  .ls-title { height: 4.2em; -webkit-line-clamp: 3; }
   .ls-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 69px; }
 }

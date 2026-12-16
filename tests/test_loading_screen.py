@@ -70,6 +70,7 @@ def test_mid_ga_payload(tmp_path):
                  {"kpi": "steer_rate", "importance": None, "selected": False}],
         "candidates": 3, "passed": 2, "ms": [1, 2], "importance": [[0.5, 0.25]]}
     assert data["facts"]["grid"] == {"done": 2, "total": 2, "seconds": 58}
+    assert data["grid"] == [29, 58]
     assert data["facts"]["epsilon"] == {"s": 2.013}
     assert data["ga"] == [{"seed": 1, "variant": "coupled", "time": 85.446},
                           {"seed": 1, "variant": "independent", "time": 87.077}]
