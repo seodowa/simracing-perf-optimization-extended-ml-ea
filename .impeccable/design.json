@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T15:10:00+08:00",
+  "title": "Design System: Sim racing coach",
+  "extensions": {
+    "colorMeta": {
+      "ink": { "role": "primary", "displayName": "Pit-Wall Ink", "tonalRamp": ["#09090B", "#18181B", "#27272A", "#3F3F46", "#52525B", "#71717A", "#A1A1AA", "#E4E4E7"] },
+      "slate": { "role": "neutral", "displayName": "Slate", "tonalRamp": ["#27272A", "#3F3F46", "#52525B", "#71717A", "#A1A1AA", "#D4D4D8", "#E4E4E7", "#F4F4F5"] },
+      "canvas": { "role": "neutral", "displayName": "Pale Canvas" },
+      "card": { "role": "neutral", "displayName": "Card White" },
+      "fill": { "role": "neutral", "displayName": "Fill Grey" },
+      "hairline": { "role": "neutral", "displayName": "Hairline" },
+      "your-lap": { "role": "data", "displayName": "Your-Lap Orange", "tonalRamp": ["#5C2004", "#8A3006", "#B84309", "#E8590C", "#F27A3A", "#F7A072", "#FBC6A8", "#FDE7DA"] },
+      "optimized-lap": { "role": "data", "displayName": "Optimized Blue", "tonalRamp": ["#0B2C57", "#114283", "#1658AE", "#1C6FD8", "#4A8DE2", "#7EADEB", "#B3CFF4", "#E3EEFB"] },
+      "gain-3": { "role": "data", "displayName": "Gain Violet", "tonalRamp": ["#1E1352", "#33208A", "#4B2FB8", "#6A4CE2", "#8470DF", "#A291E8", "#C8BDF2", "#ECE8FB"] }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "Page title, once per page." },
+      "panel-title": { "displayName": "Panel Title", "purpose": "Heading at the top of a card or workspace panel." },
+      "dense": { "displayName": "Dense", "purpose": "Tables, readouts and logs inside panels." },
+      "mono": { "displayName": "Mono", "purpose": "Logs and commands only." }
+    },
+    "shadows": [
+      { "name": "card-rest", "value": "0 1px 2px rgba(0,0,0,.04)", "purpose": "Every card and panel." },
+      { "name": "segment-selected", "value": "0 0 0 1px #E4E4E7, 0 1px 2px rgba(0,0,0,.06)", "purpose": "Active option in a segmented control." }
+    ],
+    "motion": [
+      { "name": "press", "value": "transform 120ms ease-out", "purpose": "Pressed buttons scale to 0.97; removed under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "stack", "value": "900px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "One per card: Run, Coach.",
+      "html": "<button class=\"ds-btn-primary\">Run</button>",
+      "css": ".ds-btn-primary{background:#18181B;color:#fff;border:1px solid #18181B;border-radius:8px;padding:6px 14px;font:14px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer;transition:transform 120ms ease-out,background-color 120ms ease-out}.ds-btn-primary:hover{background:#3F3F46}.ds-btn-primary:focus-visible{outline:2px solid #18181B;outline-offset:2px}.ds-btn-primary:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Stop, Use this run's model.",
+      "html": "<button class=\"ds-btn-secondary\">Stop</button>",
+      "css": ".ds-btn-secondary{background:#fff;color:#18181B;border:1px solid #E4E4E7;border-radius:8px;padding:6px 14px;font:14px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer;transition:transform 120ms ease-out,background-color 120ms ease-out}.ds-btn-secondary:hover{background:#F2F2F4}.ds-btn-secondary:focus-visible{outline:2px solid #18181B;outline-offset:2px}.ds-btn-secondary:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "One-level panel with a Panel Title.",
+      "html": "<section class=\"ds-card\"><h2 class=\"ds-card-title\">Live run</h2><p class=\"ds-card-note\">Step 3 of 6</p></section>",
+      "css": ".ds-card{background:#fff;border:1px solid #E4E4E7;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:12px;font:12px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#18181B}.ds-card-title{margin:0 0 8px;font-size:13px;font-weight:600}.ds-card-note{margin:0;font-size:11px;color:#71717A}"
+    },
+    {
+      "name": "Metric Card",
+      "kind": "card",
+      "refersTo": "metric-card",
+      "description": "Label, value with unit, one caveat line.",
+      "html": "<div class=\"ds-metric\"><div class=\"ds-metric-l\">Median lap time, coupled</div><div class=\"ds-metric-v\">84.512 s</div><div class=\"ds-metric-s\">within model error ε</div></div>",
+      "css": ".ds-metric{background:#fff;border:1px solid #E4E4E7;border-radius:10px;padding:12px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums}.ds-metric-l{font-size:12px;color:#52525B}.ds-metric-v{font-size:1.6rem;font-weight:600;color:#18181B}.ds-metric-s{font-size:11px;color:#71717A}"
+    },
+    {
+      "name": "Legend Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Series key with its colour swatch.",
+      "html": "<span class=\"ds-chip\"><i class=\"ds-sw\"></i>Coupled</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border:1px solid #E4E4E7;border-radius:999px;font:11px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#52525B;background:#fff}.ds-sw{width:14px;height:3px;border-radius:2px;background:#1C6FD8}"
+    },
+    {
+      "name": "Data Table",
+      "kind": "custom",
+      "refersTo": "table-header",
+      "description": "Dense table with readable headers and right-aligned numbers.",
+      "html": "<table class=\"ds-tbl\"><thead><tr><th>Seed</th><th>Coupled (s)</th></tr></thead><tbody><tr><td>1</td><td class=\"n\">84.512</td></tr></tbody></table>",
+      "css": ".ds-tbl{border-collapse:collapse;width:100%;font:12px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums;color:#18181B}.ds-tbl th{background:#F2F2F4;text-align:left;font-weight:600;font-size:11px;color:#52525B;padding:4px 8px;border-bottom:1px solid #E4E4E7}.ds-tbl td{padding:3px 8px;border-bottom:1px solid #E4E4E7}.ds-tbl td.n{text-align:right}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Race Engineer's Workspace",
+    "overview": "A race engineer's data workspace: dense, quiet panels where only the data has colour. The app reads like MoTeC on a pit wall. The UI is ink and zinc greys on a pale canvas, so the eye goes to the lap times, the traces and the gain bars. Colour is a key to the data and never decoration.\n\nThe voice is plain and factual, like an engineer's notes. Labels are short, every number has its unit (`s`, `%`, `m`), and there are no marketing words. A caveat (estimate, model error ε, out of range) is one short line under the item it is about.\n\nPages start with the work, not with an introduction. The top navigation names the pages. Setup sits beside its output, so a run and its result are visible together.",
+    "keyCharacteristics": [
+      "Ink and zinc greys for all UI; colour only for data series and status.",
+      "One elevation level: white cards with a hairline border on the canvas.",
+      "Workspace density: wide layout, 12px gaps, 12px dense text, tabular numbers.",
+      "System fonts only, so the app works offline at the thesis defense.",
+      "Streamlit's own widgets in bordered containers; `streamlit-shadcn-ui` for text-only parts on the Train page (trial, keep or drop later)."
+    ],
+    "rules": [
+      { "name": "The Data-Only Colour Rule", "body": "Hue is reserved for data series. A button, heading, card or icon is never orange, blue or violet.", "section": "colors" },
+      { "name": "The Status-Is-An-Event Rule", "body": "Events (run finished, run stopped, model copied, a failed `main.py`) are `st.toast`. The app uses no banners: no `st.success`, `st.warning`, `st.error` or `st.info` boxes. A state that must stay on screen (no trained model yet, the failed run's log, an out-of-range or below-ε caveat) is a short Slate caption inside its card.", "section": "colors" },
+      { "name": "The Same-Series-Same-Colour Rule", "body": "A series keeps its colour on every page and chart: coupled is always Optimized Blue, independent always Slate.", "section": "colors" },
+      { "name": "The Unit-Always Rule", "body": "Every number shows its unit or is a named ratio (p, rank-biserial). Times use 3 decimals in seconds.", "section": "typography" },
+      { "name": "The One-Level Rule", "body": "No card in a card. Expanders, tabs and tables inside a card are flat.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** keep all UI chrome in Pit-Wall Ink and zinc greys.",
+      "**Do** put each group of widgets in `st.container(border=True)` with a Panel Title.",
+      "**Do** report events with `st.toast` and keep lasting states as a Slate caption in their card.",
+      "**Do** show units on every number and 3 decimals for times in seconds.",
+      "**Do** mirror any token change in both `.streamlit/config.toml` and `workspace/workspace.html`."
+    ],
+    "donts": [
+      "**Don't** use `st.success`, `st.warning`, `st.error` or `st.info` banners.",
+      "**Don't** colour a button, heading or icon with a data hue.",
+      "**Don't** put a card inside a card.",
+      "**Don't** load web fonts or CDN assets; the defense room may be offline.",
+      "**Don't** add an intro paragraph above the work; the navigation already names the page."
+    ]
+  }
+}
